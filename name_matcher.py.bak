@@ -1,0 +1,94 @@
+"""选手名模糊匹配"""
+from config import NAME_MATCH_THRESHOLD
+
+
+def normalize_name(name):
+    if not name:
+        return ""
+    s = name.lower().strip()
+    for ch in [".", ",", "'"]:
+        s = s.replace(ch, " ")
+    return " ".join(s.split())
+
+
+def get_full_words(name):
+    norm = normalize_name(name)
+    return [w for w in norm.split() if len(w) > 2]
+
+
+def similarity(a, b):
+    a_norm = normalize_name(a)
+    b_norm = normalize_name(b)
+    if not a_norm or not b_norm:
+        return 0
+    if a_norm == b_norm:
+        return 100
+
+    a_full = set(get_full_words(a))
+    b_full = set(get_full_words(b))
+    if not a_full or not b_full:
+        return 0
+
+    common = a_full & b_full
+    if common:
+        if a_full.issubset(b_full) or b_full.issubset(a_full):
+            return 95
+        ratio = len(common) / min(len(a_full), len(b_full))
+        return int(85 * ratio)
+
+    # 前缀匹配：要求一个词是另一个词的严格前缀（长度必须不同）
+    for wa in a_full:
+        for wb in b_full:
+            if len(wa) == len(wb):
+                continue
+            shorter = wa if len(wa) < len(wb) else wb
+            longer = wb if len(wa) < len(wb) else wa
+            if len(shorter) >= 5 and longer.startswith(shorter):
+                return 80
+    return 0
+
+
+def find_pinnacle_match(pm_asset_name, pinnacle_games, opponent_hint=None):
+    best_score = 0
+    best_prob = None
+    best_game = None
+
+    for game in pinnacle_games:
+        outcomes = game.get("outcomes", {})
+        outcome_names = list(outcomes.keys())
+
+        if opponent_hint and len(outcome_names) >= 2:
+            scores_self = [similarity(pm_asset_name, n) for n in outcome_names]
+            scores_opp = [similarity(opponent_hint, n) for n in outcome_names]
+            if max(scores_self) < NAME_MATCH_THRESHOLD or max(scores_opp) < NAME_MATCH_THRESHOLD:
+                continue
+            if scores_self.index(max(scores_self)) == scores_opp.index(max(scores_opp)):
+                continue
+
+        for pinn_name, prob in outcomes.items():
+            score = similarity(pm_asset_name, pinn_name)
+            if score > best_score:
+                best_score = score
+                best_prob = prob
+                best_game = game
+
+    if best_score >= NAME_MATCH_THRESHOLD:
+        return best_prob, best_game
+    return None, None
+
+
+if __name__ == "__main__":
+    tests = [
+        ("Gabriel Diallo", "Diallo G.", True),
+        ("Ben Shelton", "Shelton B.", True),
+        ("Cameron Norrie", "Norrie C", True),
+        ("Mattia Bellucci", "Bellucci M.", True),
+        ("Gabriel Diallo", "Vitaliy Sachko", False),
+        ("Jack Draper", "Tomas Etcheverry", False),
+        ("Los Angeles Lakers", "Lakers", True),
+        ("Diallo Gabriel", "Gabriel Diallo", True),
+    ]
+    for a, b, should in tests:
+        s = similarity(a, b)
+        ok = (s >= NAME_MATCH_THRESHOLD) == should
+        print(f"{'✓' if ok else '✗'} {a:<22} <-> {b:<22} = {s}")

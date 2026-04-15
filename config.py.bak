@@ -1,0 +1,50 @@
+"""
+配置文件 - 所有 API Key 和参数集中在这里
+部署时只需要修改此文件，其他文件不用动
+"""
+
+# ============ API Keys ============
+ODDS_API_KEY = "c000cc3e5017cc3dd685888ae8e932da"
+TELEGRAM_BOT_TOKEN = "8644145247:AAHQyGi7QHcSEtWyvkaXpkEd-4Ta3-tpFLs"
+TELEGRAM_CHAT_ID = "6504220208"
+
+# ============ 资金管理 ============
+# 本金，每天跑之前可以手动改这里
+BANKROLL = 300.00
+
+# ============ v7.2 策略参数 ============
+FEE = 0.00                  # 免手续费
+MIN_EDGE = 0.10             # Edge 最低门槛 10%
+MAX_EXPOSURE = 0.30         # 总敞口上限 30%
+
+# 校准惩罚（AI/Pinnacle 都会略微乐观，基于历史战绩反推）
+CALIBRATION = {
+    "NBA": -0.03,           # Pinnacle 相对客观，惩罚较小
+    "TENNIS": -0.03,
+}
+
+# 价格分档参数
+TIER_PARAMS = {
+    "NBA": {
+        "deep":   {"lo": 0.15, "hi": 0.40, "min_ev": 0.08, "k": 0.14, "cap": 0.04},
+        "mid":    {"lo": 0.40, "hi": 0.62, "min_ev": 0.06, "k": 0.22, "cap": 0.09},
+        "stable": {"lo": 0.62, "hi": 0.82, "min_ev": 0.03, "k": 0.32, "cap": 0.13},
+    },
+    "TENNIS": {
+        "deep":   {"lo": 0.15, "hi": 0.40, "min_ev": 0.08, "k": 0.14, "cap": 0.04},
+        "mid":    {"lo": 0.40, "hi": 0.62, "min_ev": 0.06, "k": 0.22, "cap": 0.09},
+        "stable": {"lo": 0.62, "hi": 0.82, "min_ev": 0.03, "k": 0.32, "cap": 0.13},
+    },
+}
+
+# ============ 抓取范围 ============
+# 只抓"北京时间今天"内未开赛的比赛
+# 截止时间 = 今天 23:59:59 (Asia/Shanghai)
+# 起始时间 = 当前时刻 + MIN_MINUTES_BEFORE_START
+MIN_MINUTES_BEFORE_START = 30   # 开赛前至少还有 30 分钟才分析
+
+# 只抓这些运动
+SPORTS_WHITELIST = ["tennis", "basketball_nba"]
+
+# ============ 选手名匹配 ============
+NAME_MATCH_THRESHOLD = 75   # 模糊匹配相似度阈值（0-100），低于此值认为不匹配
