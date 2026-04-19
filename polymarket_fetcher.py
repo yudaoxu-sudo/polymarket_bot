@@ -16,10 +16,10 @@ SEASONAL_KEYWORDS = ["champion", "mvp", "draft", "rookie of the year",
 
 
 def _polymarket_today_window_utc():
-    now_et = datetime.now(ET_TZ)
-    start_et = now_et.replace(hour=0, minute=0, second=0, microsecond=0)
-    end_et = now_et.replace(hour=23, minute=59, second=59, microsecond=0)
-    return start_et.astimezone(timezone.utc), end_et.astimezone(timezone.utc)
+    """从当前时刻往后看 30 小时（覆盖跨时区 + 次日早场）"""
+    now_utc = datetime.now(timezone.utc)
+    end_utc = now_utc + timedelta(hours=30)
+    return now_utc, end_utc
 
 
 def _is_real_match(title):

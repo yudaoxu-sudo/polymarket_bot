@@ -13,6 +13,7 @@ from api_tennis_fetcher import fetch_odds as fetch_tennis_odds, get_expiry_days_
 from pinnacle_fetcher import fetch_pinnacle_odds
 from name_matcher import find_pinnacle_match
 from engine import analyze
+from db_logger import log_run, init_db
 from telegram_push import send, send_error, format_report
 
 
@@ -129,6 +130,14 @@ def main():
     # ========== Step 4: v7.2 引擎 ==========
     print("Step 4: v7.2 引擎分析...")
     result = analyze(candidates, BANKROLL)
+
+    # ========== Step 4.5: 写入影子账本 ==========
+    try:
+        init_db()
+        written = log_run(result)
+        print(f"  影子账本: 已记录 {written} 条")
+    except Exception as e:
+        print(f"  ⚠️ 影子账本写入失败（不影响推送）: {e}")
 
     # ========== Step 5: 推送 ==========
     print("Step 5: 推送 Telegram...")

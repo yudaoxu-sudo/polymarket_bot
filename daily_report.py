@@ -1,0 +1,211 @@
+"""
+daily_report.py - 每日影子账本简报
+每天 08:00 由 cron 触发，推送 Telegram
+报告昨天结算情况：影子 ROI、各 Tier/Sport 表现、拦截质量
+"""
+import sys
+import sqlite3
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from collections import defaultdict
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from db_logger import _get_conn
+from telegram_push import send
+
+# 时区：北京时间
+CN_TZ = timezone(timedelta(hours=8))
+
+
+def _yesterday_window():
+    """返回昨天北京时间 00:00 到今天 00:00 的 UTC 时间字符串"""
+    now_cn = datetime.now(CN_TZ)
+    today_cn = now_cn.replace(hour=0, minute=0, second=0, microsecond=0)
+    yesterday_cn = today_cn - timedelta(days=1)
+    return yesterday_cn.astimezone(timezone.utc).isoformat(), today_cn.astimezone(timezone.utc).isoformat()
+
+
+def _calc_pnl_per_unit(price, outcome):
+    """
+    每 $1 投入的盈亏（不考虑实际下注金额，只看单位收益）：
+    - WIN: 赢得 (1-price)/price 美元（投 $price 拿回 $1）
+    - LOSS: 亏 -1 美元
+    - REFUND: 0
+    - PENDING: 跳过
+    """
+    if outcome == "WIN":
+        return (1 - price) / price if price > 0 else 0
+    if outcome == "LOSS":
+        return -1.0
+    return 0.0
+
+
+def build_report():
+    start_iso, end_iso = _yesterday_window()
+    yesterday_label = (datetime.now(CN_TZ) - timedelta(days=1)).strftime("%m-%d")
+    
+    conn = _get_conn()
+    cur = conn.cursor()
+    
+    # 关键升级：同场比赛去重 - 用窗口函数取每个 (event_title, asset) 最近一次记录
+    rows = cur.execute("""
+        SELECT status, gate, sport, tier, price, edge, ev, fraction, outcome, asset, event_title, p_source
+        FROM candidates
+        WHERE id IN (
+            SELECT MAX(id) FROM candidates
+            WHERE settle_time IS NOT NULL
+              AND settle_time >= ?
+              AND settle_time < ?
+            GROUP BY event_title, asset
+        )
+    """, (start_iso, end_iso)).fetchall()
+    
+    total_in_db = cur.execute("SELECT COUNT(*) FROM candidates").fetchone()[0]
+    settled_total = cur.execute("SELECT COUNT(DISTINCT event_title || '|' || asset) FROM candidates WHERE outcome != 'PENDING'").fetchone()[0]
+    pending_total = cur.execute("SELECT COUNT(DISTINCT event_title || '|' || asset) FROM candidates WHERE outcome = 'PENDING'").fetchone()[0]
+    
+    conn.close()
+    
+    if not rows:
+        return (
+            f"📊 影子账本日报 | {yesterday_label}\n\n"
+            f"昨天无新结算记录（数据还在积累中）。\n\n"
+            f"📦 数据库累计（去重后）：\n"
+            f"• 已结算标的：{settled_total}\n"
+            f"• 待结算标的：{pending_total}\n"
+            f"• 总写库次数：{total_in_db}（含同场重复抓取）"
+        )
+    
+    # 4 大桶分类
+    bucket_approved = []      # 系统推送下注
+    bucket_pending_manual = []  # 赔率缺失审查列表
+    bucket_rejected_g1 = []   # 价格门拦截
+    bucket_rejected_g2 = []   # Edge 门拦截
+    bucket_rejected_g3 = []   # EV 门拦截
+    by_sport = defaultdict(list)
+    by_tier = defaultdict(list)
+    
+    for status, gate, sport, tier, price, edge, ev, fraction, outcome, asset, event_title, p_source in rows:
+        rec = {
+            "status": status, "gate": gate, "sport": sport, "tier": tier,
+            "price": price or 0, "edge": edge or 0, "ev": ev or 0,
+            "fraction": fraction or 0, "outcome": outcome,
+            "asset": asset, "event_title": event_title, "p_source": p_source,
+            "pnl_unit": _calc_pnl_per_unit(price or 0, outcome)
+        }
+        if status == "APPROVED":
+            bucket_approved.append(rec)
+        elif status == "PENDING_MANUAL":
+            bucket_pending_manual.append(rec)
+        elif status == "REJECTED":
+            if gate == "G1":
+                bucket_rejected_g1.append(rec)
+            elif gate == "G2":
+                bucket_rejected_g2.append(rec)
+            elif gate == "G3":
+                bucket_rejected_g3.append(rec)
+        # 只统计 APPROVED 的 sport/tier 分布（其他类别不太有意义）
+        if status == "APPROVED":
+            by_sport[sport].append(rec)
+            if tier:
+                by_tier[tier].append(rec)
+    
+    def _stats(bucket):
+        if not bucket:
+            return None
+        valid = [r for r in bucket if r["outcome"] in ("WIN", "LOSS")]
+        if not valid:
+            return None
+        wins = sum(1 for r in valid if r["outcome"] == "WIN")
+        losses = sum(1 for r in valid if r["outcome"] == "LOSS")
+        refund = sum(1 for r in bucket if r["outcome"] == "REFUND")
+        pnl_total = sum(r["pnl_unit"] for r in valid)
+        roi = pnl_total / len(valid) * 100 if valid else 0
+        return {
+            "n": len(valid), "wins": wins, "losses": losses, "refund": refund,
+            "win_rate": wins / len(valid) * 100 if valid else 0,
+            "pnl_total": pnl_total, "roi": roi
+        }
+    
+    lines = []
+    lines.append(f"📊 影子账本日报 | {yesterday_label}")
+    lines.append(f"窗口：{yesterday_label} 全天结算 | 同场已去重")
+    lines.append("")
+    
+    # ============ 1. 系统推送 (APPROVED) - 真金白银 ============
+    s = _stats(bucket_approved)
+    lines.append("【1️⃣ 系统推送下注 (APPROVED)】")
+    if s:
+        lines.append(f"  {s['n']}单 | 胜{s['wins']} 负{s['losses']}" + (f" 退款{s['refund']}" if s['refund'] else ""))
+        lines.append(f"  胜率 {s['win_rate']:.0f}% | 影子 ROI {s['roi']:+.1f}%")
+    else:
+        lines.append("  （昨天无 APPROVED 结算）")
+    lines.append("")
+    
+    # ============ 2. 三关拦截 - 检验门槛对不对 ============
+    lines.append("【2️⃣ 三关拦截 (REJECTED) 影子表现】")
+    has_any_gate = False
+    for gate_name, bucket in [("G1 价格门", bucket_rejected_g1),
+                                ("G2 Edge 门", bucket_rejected_g2),
+                                ("G3 EV 门", bucket_rejected_g3)]:
+        s = _stats(bucket)
+        if s:
+            has_any_gate = True
+            sign = "✓拦对" if s['roi'] < -2 else ("⚠️漏钱" if s['roi'] > 2 else "≈中性")
+            lines.append(f"  {gate_name}：{s['n']}单 胜率{s['win_rate']:.0f}% ROI{s['roi']:+.1f}% {sign}")
+    if not has_any_gate:
+        lines.append("  （昨天无 REJECTED 结算）")
+    lines.append("")
+    
+    # ============ 3. 审查列表 (PENDING_MANUAL) - 决定是否扩源 ============
+    s = _stats(bucket_pending_manual)
+    lines.append("【3️⃣ 赔率缺失审查 (PENDING_MANUAL)】")
+    if s:
+        verdict = "💰扩源有价值" if s['roi'] > 5 else ("🚫别扩源" if s['roi'] < -5 else "≈中性观望")
+        lines.append(f"  {s['n']}单 胜率{s['win_rate']:.0f}% ROI{s['roi']:+.1f}% {verdict}")
+    else:
+        lines.append("  （昨天无 PENDING_MANUAL 结算）")
+    lines.append("")
+    
+    # ============ 4. APPROVED 内部细分 ============
+    if by_sport or by_tier:
+        lines.append("【4️⃣ APPROVED 细分】")
+        for sport in sorted(by_sport.keys()):
+            s = _stats(by_sport[sport])
+            if s:
+                lines.append(f"  🎾🏀 {sport}: {s['n']}单 ROI{s['roi']:+.1f}%")
+        for tier in ["deep", "mid", "stable"]:
+            if tier in by_tier:
+                s = _stats(by_tier[tier])
+                if s:
+                    lines.append(f"  📊 {tier:7s}: {s['n']}单 胜率{s['win_rate']:.0f}% ROI{s['roi']:+.1f}%")
+        lines.append("")
+    
+    # ============ 累计数据 ============
+    lines.append(f"📦 累计（去重后）：已结算 {settled_total} | 待结算 {pending_total}")
+    
+    return "\n".join(lines)
+
+
+def main():
+    print(f"[{datetime.now().isoformat(timespec='seconds')}] 生成日报")
+    try:
+        report = build_report()
+        print("=" * 60)
+        print(report)
+        print("=" * 60)
+        send(report)
+        print("✅ 已推送 Telegram")
+    except Exception as e:
+        import traceback
+        err = f"daily_report 失败: {e}\n{traceback.format_exc()}"
+        print(err)
+        try:
+            send(f"⚠️ 影子账本日报生成失败：\n{e}")
+        except Exception:
+            pass
+
+
+if __name__ == "__main__":
+    main()
