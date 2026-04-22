@@ -64,3 +64,13 @@
   网球: WIN/LOSS 158 | REFUND 20 | 仍 PENDING 46
   NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-04-22T17:00:01] 赛果回填开始
+  待回填总数 54: 网球 44, NBA 10
+  [网球] 待回填 44 条，查询 5 天 fixtures
+  [网球] 拉到 853 场比赛
+  [NBA] 待回填 10 条
+  [NBA] 拉到 18 场比赛
+[完成] 耗时 12.0s
+  网球: WIN/LOSS 18 | REFUND 0 | 仍 PENDING 26
+  NBA:  WIN/LOSS 10 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
