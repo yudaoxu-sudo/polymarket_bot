@@ -45,7 +45,76 @@ def _expand_initials(name):
     return tuple(parts)
 
 
+
+
 def _name_similarity(a, b):
+    """
+    V3：支持双姓（西语/葡语常见）。
+    规则：
+    - 完全相同 / 子串：高分
+    - 姓的集合有交集（至少 1 个姓词相同，长度 >=2）→ 结合首字母判断
+    - 拉丁双姓场景：例如 "Ruth Roura" vs "R. Roura Llaverias"，Roura 在双方都出现 → 算同一人
+    """
+    na, nb = _normalize_name(a), _normalize_name(b)
+    if not na or not nb:
+        return 0.0
+    if na == nb:
+        return 1.0
+    if na in nb or nb in na:
+        return 0.92
+    
+    parts_a = _expand_initials(a)
+    parts_b = _expand_initials(b)
+    if not parts_a or not parts_b:
+        return 0.0
+    
+    # 把"姓"定义为去掉首字母缩写之后的所有词
+    # 首字母缩写 = 长度 1 或者 长度 2 且以 "." 结尾（但点已被 normalize 去掉，所以只看长度 1）
+    def surnames(parts):
+        return set(p for p in parts if len(p) >= 2)
+    def initials(parts):
+        return [p for p in parts if len(p) == 1]
+    
+    sur_a = surnames(parts_a)
+    sur_b = surnames(parts_b)
+    init_a = initials(parts_a)
+    init_b = initials(parts_b)
+    
+    # 姓集合交集 —— 最关键的判断
+    common = sur_a & sur_b
+    if not common:
+        # 兜底：退回旧逻辑（最后一个词相等）
+        if parts_a[-1] == parts_b[-1] and len(parts_a[-1]) >= 2:
+            common = {parts_a[-1]}
+    
+    if common:
+        # 姓能对上 → 再看名/首字母
+        # 构造"名"集合（排除 common 里的词）
+        first_a_words = [p for p in parts_a if p not in common]
+        first_b_words = [p for p in parts_b if p not in common]
+        
+        # 取首字母
+        fa = "".join(p[0] for p in first_a_words if p)
+        fb = "".join(p[0] for p in first_b_words if p)
+        
+        if not fa or not fb:
+            return 0.88  # 一方只有姓
+        if fa == fb:
+            return 0.95
+        if fa[0] == fb[0]:
+            return 0.90
+        # 首字母不一致 → 可能同姓不同人
+        return 0.55
+    
+    # 词集合交集（兜底）
+    words_a = set(parts_a)
+    words_b = set(parts_b)
+    inter = words_a & words_b
+    if inter and any(len(w) >= 3 for w in inter):
+        return 0.75
+    return 0.0
+
+def _name_similarity_OLD(a, b):
     """
     名字相似度，0~1。考虑首字母缩写：
     - "Fajing Sun" vs "F. Sun" → 高分（姓相同 + 名首字母相同）
@@ -102,21 +171,33 @@ def _extract_opponent(event_title, asset):
 
 # ========== 数据库 ==========
 def _fetch_pending_rows():
+    """
+    捞所有 PENDING 记录，在 Python 层用 datetime 对象过滤 start_time。
+    原本用 SQL 字符串比较 start_time，字符串里带时区/小数秒时排序不可靠，
+    会漏掉本该回填的记录。改用 datetime 对象比较，100% 可靠。
+    """
     conn = _get_conn()
     cur = conn.cursor()
-    cutoff = (datetime.now(timezone.utc) - timedelta(hours=MIN_HOURS_AFTER_START)).isoformat()
     cur.execute("""
         SELECT id, sport, event_title, asset, start_time, token_id
         FROM candidates
         WHERE outcome = 'PENDING'
           AND start_time IS NOT NULL
-          AND start_time < ?
-        ORDER BY start_time
-    """, (cutoff,))
-    rows = [{"id": r[0], "sport": r[1], "event_title": r[2],
-             "asset": r[3], "start_time": r[4], "token_id": r[5]}
-            for r in cur.fetchall()]
+    """)
+    all_rows = cur.fetchall()
     conn.close()
+    
+    cutoff_dt = datetime.now(timezone.utc) - timedelta(hours=MIN_HOURS_AFTER_START)
+    rows = []
+    for r in all_rows:
+        try:
+            st_dt = datetime.fromisoformat(r[4].replace("Z", "+00:00"))
+            if st_dt < cutoff_dt:
+                rows.append({"id": r[0], "sport": r[1], "event_title": r[2],
+                             "asset": r[3], "start_time": r[4], "token_id": r[5]})
+        except Exception:
+            continue
+    rows.sort(key=lambda x: x["start_time"])
     return rows
 
 
@@ -290,6 +371,43 @@ def settle_nba(rows):
     return {"settled": settled, "refund": refund, "still": still}
 
 
+
+# ========== 48 小时兜底：长期 PENDING 标 REFUND ==========
+def settle_timeout_pending():
+    """
+    任何 PENDING 记录，如果开赛已超过 48 小时，自动标记为 REFUND。
+    处理场景：比赛取消、延期超 7 天、API 不再收录、名字严重错配。
+    REFUND 对影子 ROI 影响 = 0（不计入胜负），保持数据干净。
+    """
+    cutoff_dt = datetime.now(timezone.utc) - timedelta(hours=48)
+    cutoff_iso = cutoff_dt.isoformat()
+    
+    conn = _get_conn()
+    cur = conn.cursor()
+    rows = cur.execute("""
+        SELECT id, sport, asset, event_title, start_time
+        FROM candidates
+        WHERE outcome = 'PENDING'
+          AND start_time IS NOT NULL
+          AND start_time < ?
+    """, (cutoff_iso,)).fetchall()
+    conn.close()
+    
+    if not rows:
+        return 0
+    
+    print(f"  [兜底] 发现 {len(rows)} 条开赛超48h仍 PENDING，标记为 REFUND")
+    for r in rows[:5]:
+        print(f"    id={r[0]} | {r[1]} | {r[2]} | 开赛={r[4]}")
+    if len(rows) > 5:
+        print(f"    ... 还有 {len(rows)-5} 条")
+    
+    for row in rows:
+        _update_outcome(row[0], "REFUND", note="AUTO_REFUND_TIMEOUT_48H")
+    
+    return len(rows)
+
+
 # ========== 主流程 ==========
 def main():
     start = datetime.now()
@@ -303,10 +421,12 @@ def main():
     print(f"  待回填总数 {len(rows)}: 网球 {len(tennis_rows)}, NBA {len(nba_rows)}")
     t = settle_tennis(tennis_rows)
     n = settle_nba(nba_rows)
+    timeout_count = settle_timeout_pending()
     elapsed = (datetime.now() - start).total_seconds()
     print(f"[完成] 耗时 {elapsed:.1f}s")
     print(f"  网球: WIN/LOSS {t['settled']} | REFUND {t['refund']} | 仍 PENDING {t['still']}")
     print(f"  NBA:  WIN/LOSS {n['settled']} | REFUND {n['refund']} | 仍 PENDING {n['still']}")
+    print(f"  兜底: 超48h强制 REFUND {timeout_count} 条")
 
 
 if __name__ == "__main__":

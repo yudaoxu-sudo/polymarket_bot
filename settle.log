@@ -1,0 +1,66 @@
+[2026-04-19T23:00:01] 赛果回填开始
+  待回填总数 12: 网球 12, NBA 0
+  [网球] 待回填 12 条，查询 3 天 fixtures
+  [网球] 拉到 199 场比赛
+[完成] 耗时 8.8s
+  网球: WIN/LOSS 12 | REFUND 0 | 仍 PENDING 0
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+[2026-04-20T09:00:01] 赛果回填开始
+  待回填总数 24: 网球 16, NBA 8
+  [网球] 待回填 16 条，查询 3 天 fixtures
+  [网球] 拉到 275 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 16 场比赛
+[完成] 耗时 9.5s
+  网球: WIN/LOSS 16 | REFUND 0 | 仍 PENDING 0
+  NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
+[2026-04-20T17:00:01] 赛果回填开始
+  待回填总数 82: 网球 74, NBA 8
+  [网球] 待回填 74 条，查询 3 天 fixtures
+  [网球] 拉到 266 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 18 场比赛
+[完成] 耗时 5.7s
+  网球: WIN/LOSS 6 | REFUND 0 | 仍 PENDING 68
+  NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
+[2026-04-20T23:00:01] 赛果回填开始
+  待回填总数 200: 网球 200, NBA 0
+  [网球] 待回填 200 条，查询 3 天 fixtures
+  [网球] 拉到 315 场比赛
+[完成] 耗时 6.6s
+  网球: WIN/LOSS 130 | REFUND 14 | 仍 PENDING 56
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+[2026-04-21T09:00:02] 赛果回填开始
+  待回填总数 190: 网球 190, NBA 0
+  [网球] 待回填 190 条，查询 3 天 fixtures
+  [网球] 拉到 424 场比赛
+[完成] 耗时 7.7s
+  网球: WIN/LOSS 114 | REFUND 12 | 仍 PENDING 64
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+[2026-04-21T17:00:01] 赛果回填开始
+  待回填总数 162: 网球 148, NBA 14
+  [网球] 待回填 148 条，查询 4 天 fixtures
+  ⚠️ API-Tennis 2026-04-19: HTTPSConnectionPool(host='api.api-tennis.com', port=443): Read timed out. (read timeout=30)
+  [网球] 拉到 422 场比赛
+  [NBA] 待回填 14 条
+  [NBA] 拉到 19 场比赛
+[完成] 耗时 54.6s
+  网球: WIN/LOSS 106 | REFUND 2 | 仍 PENDING 40
+  NBA:  WIN/LOSS 14 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-21T23:00:01] 赛果回填开始
+  待回填总数 250: 网球 250, NBA 0
+  [网球] 待回填 250 条，查询 4 天 fixtures
+  [网球] 拉到 565 场比赛
+[完成] 耗时 10.3s
+  网球: WIN/LOSS 178 | REFUND 6 | 仍 PENDING 66
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-22T09:00:01] 赛果回填开始
+  待回填总数 224: 网球 224, NBA 0
+  [网球] 待回填 224 条，查询 4 天 fixtures
+  [网球] 拉到 771 场比赛
+[完成] 耗时 11.4s
+  网球: WIN/LOSS 158 | REFUND 20 | 仍 PENDING 46
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
