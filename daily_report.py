@@ -49,17 +49,37 @@ def build_report():
     cur = conn.cursor()
     
     # 关键升级：同场比赛去重 - 用窗口函数取每个 (event_title, asset) 最近一次记录
-    rows = cur.execute("""
-        SELECT status, gate, sport, tier, price, edge, ev, fraction, outcome, asset, event_title, p_source
+    # 新逻辑：每个 (event_title, asset) 只要"曾经"是 APPROVED 就算 APPROVED（反映真实下单）
+    # 分两步：1) 找出所有曾 APPROVED 的 (event_title, asset) 2) 其余的按最新 status
+    rows_raw = cur.execute("""
+        SELECT status, gate, sport, tier, price, edge, ev, fraction, outcome, asset, event_title, p_source,
+               run_timestamp, id,
+               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_approved
         FROM candidates
-        WHERE id IN (
-            SELECT MAX(id) FROM candidates
-            WHERE settle_time IS NOT NULL
-              AND settle_time >= ?
-              AND settle_time < ?
-            GROUP BY event_title, asset
-        )
+        WHERE settle_time IS NOT NULL
+          AND settle_time >= ?
+          AND settle_time < ?
     """, (start_iso, end_iso)).fetchall()
+    
+    # 为每个 (event_title, asset) 选择一条记录：
+    # - 如果 ever_approved=1，选 status='APPROVED' 中 id 最小的那条（首次推送信息最真实）
+    # - 否则选 id 最大的那条（最新状态）
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for r in rows_raw:
+        key = (r[10], r[9])  # event_title, asset
+        groups[key].append(r)
+    
+    rows = []
+    for key, records in groups.items():
+        ever_approved = records[0][14]
+        if ever_approved:
+            approved_records = [r for r in records if r[0] == 'APPROVED']
+            chosen = min(approved_records, key=lambda x: x[13])
+        else:
+            chosen = max(records, key=lambda x: x[13])
+        # 回退到原字段格式（去掉新增的 run_timestamp / id / ever_approved）
+        rows.append(chosen[:12])
     
     total_in_db = cur.execute("SELECT COUNT(*) FROM candidates").fetchone()[0]
     settled_total = cur.execute("SELECT COUNT(DISTINCT event_title || '|' || asset) FROM candidates WHERE outcome != 'PENDING'").fetchone()[0]

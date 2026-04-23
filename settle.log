@@ -74,3 +74,43 @@
   网球: WIN/LOSS 18 | REFUND 0 | 仍 PENDING 26
   NBA:  WIN/LOSS 10 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-04-22T20:00:01] 赛果回填开始
+  待回填总数 60: 网球 60, NBA 0
+  [网球] 待回填 60 条，查询 5 天 fixtures
+  [网球] 拉到 869 场比赛
+  [兜底] 发现 4 条开赛超48h仍 PENDING，标记为 REFUND
+    id=257 | TENNIS | Elmer Moeller | 开赛=2026-04-20T09:30:00+00:00
+    id=258 | TENNIS | Hugo Gaston | 开赛=2026-04-20T09:30:00+00:00
+    id=451 | TENNIS | Elmer Moeller | 开赛=2026-04-20T09:30:00+00:00
+    id=452 | TENNIS | Hugo Gaston | 开赛=2026-04-20T09:30:00+00:00
+[完成] 耗时 12.2s
+  网球: WIN/LOSS 12 | REFUND 4 | 仍 PENDING 44
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 4 条
+[2026-04-23T00:00:02] 赛果回填开始
+  待回填总数 226: 网球 226, NBA 0
+  [网球] 待回填 226 条，查询 5 天 fixtures
+  [网球] 拉到 928 场比赛
+  [兜底] 发现 2 条开赛超48h仍 PENDING，标记为 REFUND
+    id=189 | TENNIS | Adolfo Vallejo | 开赛=2026-04-20T12:30:00+00:00
+    id=351 | TENNIS | Adolfo Vallejo | 开赛=2026-04-20T12:30:00+00:00
+[完成] 耗时 14.7s
+  网球: WIN/LOSS 130 | REFUND 6 | 仍 PENDING 90
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 2 条
+[2026-04-23T06:00:02] 赛果回填开始
+  待回填总数 294: 网球 294, NBA 0
+  [网球] 待回填 294 条，查询 4 天 fixtures
+  [网球] 拉到 910 场比赛
+[完成] 耗时 13.4s
+  网球: WIN/LOSS 222 | REFUND 2 | 仍 PENDING 70
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-23T10:00:01] 赛果回填开始
+  待回填总数 78: 网球 78, NBA 0
+  [网球] 待回填 78 条，查询 4 天 fixtures
+  [网球] 拉到 940 场比赛
+[完成] 耗时 10.6s
+  网球: WIN/LOSS 18 | REFUND 0 | 仍 PENDING 60
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
