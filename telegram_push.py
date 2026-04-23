@@ -108,6 +108,68 @@ def _format_health_block(health):
     return "\n".join(lines)
 
 
+
+
+# ===== 重复推送检测（v8.6 新增）=====
+def _check_prior_push(asset, event_title):
+    """
+    查询这个标的过去 72 小时内是否被 APPROVED 推送过。
+    返回 (has_prior, prior_info_dict) 或 (False, None)
+    """
+    import sqlite3
+    from datetime import datetime, timezone, timedelta
+    try:
+        conn = sqlite3.connect("/root/polymarket_data/shadow_book.db", timeout=5.0)
+        cur = conn.cursor()
+        cutoff = (datetime.now(timezone.utc) - timedelta(hours=72)).isoformat()
+        row = cur.execute("""
+            SELECT run_timestamp, price, edge
+            FROM candidates
+            WHERE asset = ? AND event_title = ?
+              AND status = 'APPROVED'
+              AND run_timestamp >= ?
+            ORDER BY run_timestamp DESC LIMIT 1
+        """, (asset, event_title, cutoff)).fetchone()
+        conn.close()
+        if row:
+            return True, {"run_ts": row[0], "price": row[1], "edge": row[2]}
+    except Exception:
+        pass
+    return False, None
+
+
+def _fmt_prior_time(run_ts_str):
+    """
+    智能时间格式（北京时间显示）：
+    - <60 分钟：'X 分钟前'
+    - 60 分钟 ~ 4 小时：'X 小时前'
+    - 当日（北京时间）：'今日 HH:MM'
+    - 其他：'MM-DD HH:MM'
+    
+    注：run_timestamp 在数据库里是无时区 naive 字符串（datetime.now().isoformat()），
+    实际代表的是服务器本地时间（Asia/Shanghai = 北京时间）。
+    """
+    from datetime import datetime, timezone, timedelta
+    try:
+        # 数据库里存的 run_timestamp 就是北京时间的 naive 字符串
+        run_cn_naive = datetime.fromisoformat(run_ts_str)
+        CN_TZ = timezone(timedelta(hours=8))
+        # 绑定上北京时区
+        run_cn = run_cn_naive.replace(tzinfo=CN_TZ)
+        now_cn = datetime.now(CN_TZ)
+        delta = now_cn - run_cn
+        total_min = delta.total_seconds() / 60
+        if 0 < total_min < 60:
+            return f"{int(total_min)}分钟前"
+        if 60 <= total_min < 240:
+            return f"{int(total_min/60)}小时前"
+        if run_cn.date() == now_cn.date():
+            return f"今日 {run_cn.strftime('%H:%M')}"
+        return run_cn.strftime("%m-%d %H:%M")
+    except Exception:
+        return run_ts_str[:16]
+
+
 def format_report(result, bankroll, quota_info=None, health=None):
     """格式化执行报告（B 款详细 + 数据源状态）"""
     from datetime import datetime
@@ -141,6 +203,12 @@ def format_report(result, bankroll, quota_info=None, health=None):
             src = t.get("p_source", "?")
 
             out.append(f"*#{i} {t['asset']}* ({t['sport']} · {tier_zh} · {cents}¢)")
+            # 检测是否重复推送
+            has_prior, prior = _check_prior_push(t['asset'], t.get('event_title', ''))
+            if has_prior and prior:
+                prior_cents = int(prior['price'] * 100)
+                prior_edge_str = f"{prior['edge']:.1%}" if prior['edge'] is not None else "?"
+                out.append(f"🔁 _上次推送：{_fmt_prior_time(prior['run_ts'])} @ {prior_cents}¢ (Edge {prior_edge_str})_")
             out.append(f"比赛：{t.get('event_title', '?')}")
             out.append(f"开赛：{_fmt_time(t.get('start_time'))}")
             out.append(f"• 数据来源：{src}")

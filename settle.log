@@ -114,3 +114,20 @@
   网球: WIN/LOSS 18 | REFUND 0 | 仍 PENDING 60
   NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-04-23T20:00:01] 赛果回填开始
+  待回填总数 168: 网球 150, NBA 18
+  [网球] 待回填 150 条，查询 5 天 fixtures
+  [网球] 拉到 1027 场比赛
+  [NBA] 待回填 18 条
+  [NBA] 拉到 16 场比赛
+  [兜底] 发现 6 条开赛超48h仍 PENDING，标记为 REFUND
+    id=614 | TENNIS | Adolfo Vallejo | 开赛=2026-04-21T12:00:00+00:00
+    id=683 | TENNIS | Pablo Llamas Ruiz | 开赛=2026-04-21T09:00:00+00:00
+    id=684 | TENNIS | Elmer Moeller | 开赛=2026-04-21T09:00:00+00:00
+    id=786 | TENNIS | Adolfo Vallejo | 开赛=2026-04-21T12:00:00+00:00
+    id=927 | TENNIS | Pablo Llamas Ruiz | 开赛=2026-04-21T09:00:00+00:00
+    ... 还有 1 条
+[完成] 耗时 15.2s
+  网球: WIN/LOSS 96 | REFUND 0 | 仍 PENDING 54
+  NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 6 条
