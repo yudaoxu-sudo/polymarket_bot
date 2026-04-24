@@ -5,3 +5,17 @@ M	settle.log
 M	shadow_book.db
 M	telegram_push.py
 Your branch is up to date with 'origin/main'.
+[main e1aebaa] auto backup 2026-04-23 23:30
+ 6 files changed, 143 insertions(+)
+ rewrite __pycache__/telegram_push.cpython-38.pyc (80%)
+ create mode 100644 push.log
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   0fb3802..e1aebaa  HEAD -> main
+[2026-04-23 23:30:05] 推送完成
+[2026-04-24 23:30:01] 数据库已复制到项目目录
+M	daily_report.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.
