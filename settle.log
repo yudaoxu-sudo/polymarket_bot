@@ -165,3 +165,51 @@
   网球: WIN/LOSS 32 | REFUND 0 | 仍 PENDING 19
   NBA:  WIN/LOSS 32 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-04-25T00:00:01] 赛果回填开始
+  待回填总数 377: 网球 377, NBA 0
+  [网球] 待回填 377 条，查询 5 天 fixtures
+  [网球] 拉到 1069 场比赛
+  [兜底] 发现 6 条开赛超48h仍 PENDING，标记为 REFUND
+    id=1071 | TENNIS | Elmer Moeller | 开赛=2026-04-22T13:30:45+00:00
+    id=1072 | TENNIS | Federico Cina | 开赛=2026-04-22T13:30:45+00:00
+    id=1245 | TENNIS | Elmer Moeller | 开赛=2026-04-22T13:30:45+00:00
+    id=1246 | TENNIS | Federico Cina | 开赛=2026-04-22T13:30:45+00:00
+    id=1437 | TENNIS | Elmer Moeller | 开赛=2026-04-22T13:30:45+00:00
+    ... 还有 1 条
+[完成] 耗时 18.3s
+  网球: WIN/LOSS 238 | REFUND 14 | 仍 PENDING 125
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 6 条
+[2026-04-25T06:00:01] 赛果回填开始
+  待回填总数 251: 网球 251, NBA 0
+  [网球] 待回填 251 条，查询 4 天 fixtures
+  [网球] 拉到 862 场比赛
+[完成] 耗时 12.5s
+  网球: WIN/LOSS 208 | REFUND 6 | 仍 PENDING 37
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-25T10:00:01] 赛果回填开始
+  待回填总数 61: 网球 61, NBA 0
+  [网球] 待回填 61 条，查询 4 天 fixtures
+  [网球] 拉到 872 场比赛
+[完成] 耗时 10.7s
+  网球: WIN/LOSS 16 | REFUND 0 | 仍 PENDING 45
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-25T20:00:01] 赛果回填开始
+  待回填总数 81: 网球 55, NBA 26
+  [网球] 待回填 55 条，查询 5 天 fixtures
+  [网球] 拉到 897 场比赛
+  [NBA] 待回填 26 条
+  [NBA] 拉到 16 场比赛
+  [兜底] 发现 13 条开赛超48h仍 PENDING，标记为 REFUND
+    id=1204 | TENNIS | Darja Semenistaja | 开赛=2026-04-23T09:00:00+00:00
+    id=1205 | TENNIS | Carole Monnet | 开赛=2026-04-23T09:00:00+00:00
+    id=1271 | TENNIS | Adolfo Vallejo | 开赛=2026-04-23T09:00:00+00:00
+    id=1396 | TENNIS | Darja Semenistaja | 开赛=2026-04-23T09:00:00+00:00
+    id=1397 | TENNIS | Carole Monnet | 开赛=2026-04-23T09:00:00+00:00
+    ... 还有 8 条
+[完成] 耗时 12.0s
+  网球: WIN/LOSS 4 | REFUND 6 | 仍 PENDING 45
+  NBA:  WIN/LOSS 26 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 13 条
