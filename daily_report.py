@@ -203,6 +203,49 @@ def build_report():
         lines.append("")
     
     # ============ 累计数据 ============
+    # ============ 累计 APPROVED 战绩（v8.7 新增）============
+    # 用独立连接，避免主连接早已关闭
+    _conn2 = _get_conn()
+    _cur2 = _conn2.cursor()
+    cum_rows = _cur2.execute("""
+        WITH ever_approved AS (
+            SELECT event_title, asset, MIN(id) as first_id
+            FROM candidates
+            WHERE status = 'APPROVED'
+            GROUP BY event_title, asset
+        )
+        SELECT c.price, c.tier, c.outcome
+        FROM candidates c
+        JOIN ever_approved ea ON c.id = ea.first_id
+    """).fetchall()
+    _conn2.close()
+    
+    cum_settled = [r for r in cum_rows if r[2] in ('WIN', 'LOSS')]
+    if cum_settled:
+        cum_wins = sum(1 for r in cum_settled if r[2] == 'WIN')
+        cum_pnl = sum(((1-r[0])/r[0] if r[2]=='WIN' and r[0]>0 else (-1.0 if r[2]=='LOSS' else 0)) for r in cum_settled)
+        cum_roi = cum_pnl / len(cum_settled) * 100
+        cum_refund = sum(1 for r in cum_rows if r[2] == 'REFUND')
+        cum_pending = sum(1 for r in cum_rows if r[2] == 'PENDING')
+        lines.append(f"📈 历史累计 APPROVED：{len(cum_settled)}已结 | {cum_wins}胜{len(cum_settled)-cum_wins}负 | 胜率{cum_wins/len(cum_settled)*100:.0f}% | ROI{cum_roi:+.1f}%")
+        if cum_refund or cum_pending:
+            lines.append(f"   待结算: {cum_pending} | 退款: {cum_refund}")
+        # 按 Tier 拆累计
+        from collections import defaultdict as _dd
+        cum_by_tier = _dd(list)
+        for r in cum_settled:
+            if r[1]: cum_by_tier[r[1]].append(r)
+        tier_lines = []
+        for tier in ['deep', 'mid', 'stable']:
+            if tier in cum_by_tier:
+                rs = cum_by_tier[tier]
+                w = sum(1 for r in rs if r[2]=='WIN')
+                p = sum(((1-r[0])/r[0] if r[2]=='WIN' and r[0]>0 else -1.0) for r in rs)
+                tier_lines.append(f"{tier} {len(rs)}单 ROI{p/len(rs)*100:+.0f}%")
+        if tier_lines:
+            lines.append("   分档: " + " | ".join(tier_lines))
+        lines.append("")
+    
     lines.append(f"📦 累计（去重后）：已结算 {settled_total} | 待结算 {pending_total}")
     
     return "\n".join(lines)

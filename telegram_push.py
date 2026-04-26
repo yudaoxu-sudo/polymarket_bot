@@ -121,15 +121,21 @@ def _check_prior_push(asset, event_title):
     try:
         conn = sqlite3.connect("/root/polymarket_data/shadow_book.db", timeout=5.0)
         cur = conn.cursor()
-        cutoff = (datetime.now(timezone.utc) - timedelta(hours=72)).isoformat()
+        # 时间窗口：过去 72 小时内，但排除最近 5 分钟（避开本次推送自己）
+        # 注：run_timestamp 在数据库里是服务器本地时间（北京时间）的 naive 字符串
+        from datetime import datetime as _dt
+        now_local = _dt.now()
+        cutoff_old = (now_local - timedelta(hours=72)).isoformat(timespec="seconds")
+        cutoff_recent = (now_local - timedelta(minutes=5)).isoformat(timespec="seconds")
         row = cur.execute("""
             SELECT run_timestamp, price, edge
             FROM candidates
             WHERE asset = ? AND event_title = ?
               AND status = 'APPROVED'
               AND run_timestamp >= ?
+              AND run_timestamp <= ?
             ORDER BY run_timestamp DESC LIMIT 1
-        """, (asset, event_title, cutoff)).fetchone()
+        """, (asset, event_title, cutoff_old, cutoff_recent)).fetchone()
         conn.close()
         if row:
             return True, {"run_ts": row[0], "price": row[1], "edge": row[2]}
