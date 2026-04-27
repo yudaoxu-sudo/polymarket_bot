@@ -122,6 +122,10 @@ def main():
                 "event_title": ev["title"],
                 "start_time": ev["start_time"],
                 "token_id": asset.get("token_id", ""),
+                "best_bid": asset.get("best_bid"),
+                "best_ask": asset.get("best_ask"),
+                "spread": asset.get("spread"),
+                "liquidity": asset.get("liquidity"),
             })
 
     covered = sum(1 for c in candidates if c["p_source"] != "missing")

@@ -63,35 +63,59 @@ def build_weekly():
     now_cn = datetime.now(CN_TZ)
     week_ago = now_cn - timedelta(days=7)
 
+    from collections import defaultdict as _dd_w
     start_iso = week_ago.astimezone(timezone.utc).isoformat()
     now_iso = now_cn.astimezone(timezone.utc).isoformat()
 
     conn = _get_conn()
     cur = conn.cursor()
 
-    # 本周数据（去重）
-    week_rows = cur.execute("""
-        SELECT status, gate, sport, tier, price, outcome, asset, event_title
+    # 本周数据：APPROVED 用 EVER_APPROVED
+    week_raw = cur.execute("""
+        SELECT status, gate, sport, tier, price, outcome, asset, event_title, run_timestamp, id,
+               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_approved
         FROM candidates
-        WHERE id IN (
-            SELECT MAX(id) FROM candidates
-            WHERE settle_time IS NOT NULL
-              AND settle_time >= ?
-              AND settle_time < ?
-            GROUP BY event_title, asset
-        )
+        WHERE settle_time IS NOT NULL
+          AND settle_time >= ?
+          AND settle_time < ?
     """, (start_iso, now_iso)).fetchall()
+    
+    _wgroups = _dd_w(list)
+    for r in week_raw:
+        _wgroups[(r[7], r[6])].append(r)
+    
+    week_rows = []
+    for key, recs in _wgroups.items():
+        ever_app = recs[0][10]
+        if ever_app:
+            app_recs = [r for r in recs if r[0] == "APPROVED"]
+            chosen = min(app_recs, key=lambda x: x[9])
+        else:
+            chosen = max(recs, key=lambda x: x[9])
+        week_rows.append(chosen[:8])
 
-    # 累计数据（去重）
-    all_rows = cur.execute("""
-        SELECT status, gate, sport, tier, price, outcome
+    # 累计数据：APPROVED 用 EVER_APPROVED（曾经被推就算下注）
+    # 其他 status（REJECTED / PENDING_MANUAL）按最新 id 取
+    all_rows_raw = cur.execute("""
+        SELECT status, gate, sport, tier, price, outcome, run_timestamp, id, event_title, asset,
+               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_approved
         FROM candidates
-        WHERE id IN (
-            SELECT MAX(id) FROM candidates
-            WHERE settle_time IS NOT NULL
-            GROUP BY event_title, asset
-        )
+        WHERE settle_time IS NOT NULL
     """).fetchall()
+    
+    _groups = _dd_w(list)
+    for r in all_rows_raw:
+        _groups[(r[8], r[9])].append(r)
+    
+    all_rows = []
+    for key, recs in _groups.items():
+        ever_app = recs[0][10]
+        if ever_app:
+            app_recs = [r for r in recs if r[0] == "APPROVED"]
+            chosen = min(app_recs, key=lambda x: x[7])
+        else:
+            chosen = max(recs, key=lambda x: x[7])
+        all_rows.append(chosen[:6])  # 只保留前 6 列，匹配旧格式
 
     total = cur.execute("SELECT COUNT(*) FROM candidates").fetchone()[0]
     pending = cur.execute("SELECT COUNT(*) FROM candidates WHERE outcome = 'PENDING'").fetchone()[0]
@@ -162,8 +186,8 @@ def build_weekly():
             lines.append(f"{name}: 无数据")
     lines.append("")
     
-    # 3. PENDING_MANUAL 扩源决策
-    lines.append("═══ ③ PENDING_MANUAL 扩源决策 ═══")
+    # 3. PENDING\_MANUAL 扩源决策
+    lines.append("═══ ③ PENDING\_MANUAL 扩源决策 ═══")
     s = _stats(bc["pending_manual"])
     if s:
         verdict = "💰 扩源有价值" if s['roi'] > 5 else ("🚫 别扩源" if s['roi'] < -5 else "≈ 中性观望")
@@ -193,14 +217,14 @@ def build_weekly():
     g2 = _stats(bc["g2"])
     if g2 and g2["n"] >= 50:
         if g2["roi"] > 5:
-            lines.append(f"• MIN_EDGE: 考虑 3% → 2.5%（G2 漏钱）")
+            lines.append(f"• MIN\_EDGE: 考虑 3% → 2.5%（G2 漏钱）")
         elif -2 < g2["roi"] < 2:
-            lines.append(f"• MIN_EDGE: 维持 3%（G2 精准）")
+            lines.append(f"• MIN\_EDGE: 维持 3%（G2 精准）")
         else:
-            lines.append(f"• MIN_EDGE: 维持 3%（G2 拦对）")
+            lines.append(f"• MIN\_EDGE: 维持 3%（G2 拦对）")
     else:
         need = 50 - (g2["n"] if g2 else 0)
-        lines.append(f"• MIN_EDGE: 样本不足（再需 {need} 单）")
+        lines.append(f"• MIN\_EDGE: 样本不足（再需 {need} 单）")
     
     # G3 建议
     g3 = _stats(bc["g3"])

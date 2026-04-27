@@ -258,3 +258,52 @@
   网球: WIN/LOSS 6 | REFUND 0 | 仍 PENDING 38
   NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 24 条
+[2026-04-27T00:00:02] 赛果回填开始
+  待回填总数 156: 网球 156, NBA 0
+  [网球] 待回填 156 条，查询 5 天 fixtures
+  [网球] 拉到 727 场比赛
+[完成] 耗时 12.0s
+  网球: WIN/LOSS 86 | REFUND 0 | 仍 PENDING 70
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-27T06:00:01] 赛果回填开始
+  待回填总数 134: 网球 124, NBA 10
+  [网球] 待回填 124 条，查询 5 天 fixtures
+  [网球] 拉到 755 场比赛
+  [NBA] 待回填 10 条
+  [NBA] 拉到 19 场比赛
+  [兜底] 发现 8 条开赛超48h仍 PENDING，标记为 REFUND
+    id=2451 | TENNIS | Joao Fonseca | 开赛=2026-04-24T18:30:00+00:00
+    id=2452 | TENNIS | Marin Cilic | 开赛=2026-04-24T18:30:00+00:00
+    id=2539 | TENNIS | Joao Fonseca | 开赛=2026-04-24T18:30:00+00:00
+    id=2540 | TENNIS | Marin Cilic | 开赛=2026-04-24T18:30:00+00:00
+    id=2649 | TENNIS | Joao Fonseca | 开赛=2026-04-24T18:30:00+00:00
+    ... 还有 3 条
+[完成] 耗时 13.1s
+  网球: WIN/LOSS 68 | REFUND 14 | 仍 PENDING 42
+  NBA:  WIN/LOSS 10 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 8 条
+[2026-04-27T10:00:01] 赛果回填开始
+  待回填总数 60: 网球 50, NBA 10
+  [网球] 待回填 50 条，查询 4 天 fixtures
+  [网球] 拉到 494 场比赛
+  [NBA] 待回填 10 条
+  [NBA] 拉到 18 场比赛
+[完成] 耗时 9.4s
+  网球: WIN/LOSS 22 | REFUND 0 | 仍 PENDING 28
+  NBA:  WIN/LOSS 10 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-27T20:00:01] 赛果回填开始
+  待回填总数 174: 网球 156, NBA 18
+  [网球] 待回填 156 条，查询 5 天 fixtures
+  [网球] 拉到 595 场比赛
+  [NBA] 待回填 18 条
+  [NBA] 拉到 19 场比赛
+  [兜底] 发现 3 条开赛超48h仍 PENDING，标记为 REFUND
+    id=2574 | TENNIS | Adolfo Vallejo | 开赛=2026-04-25T09:00:00+00:00
+    id=2688 | TENNIS | Adolfo Vallejo | 开赛=2026-04-25T09:00:00+00:00
+    id=2776 | TENNIS | Adolfo Vallejo | 开赛=2026-04-25T09:00:00+00:00
+[完成] 耗时 12.3s
+  网球: WIN/LOSS 66 | REFUND 12 | 仍 PENDING 78
+  NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 3 条

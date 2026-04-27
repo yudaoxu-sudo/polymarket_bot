@@ -223,6 +223,22 @@ def format_report(result, bankroll, quota_info=None, health=None):
             out.append(f"• Edge：{t['edge']:.1%}")
             out.append(f"• 净 EV：{t['ev']:+.3f}")
             out.append(f"• 盈亏比：1 : {t['b']:.2f}")
+            # 流动性信息（v8.8 新增）
+            ba = t.get("best_ask"); bb = t.get("best_bid"); sp = t.get("spread"); lq = t.get("liquidity")
+            if ba is not None and bb is not None:
+                ba_c = int(ba * 100); bb_c = int(bb * 100)
+                sp_c = int(sp * 100) if sp is not None else (ba_c - bb_c)
+                lq_str = f"${int(lq):,}" if lq is not None else "?"
+                # 流动性级别
+                if sp_c <= 5:
+                    flag = "🟢"  # 主流深市，挂进容易
+                elif sp_c <= 10:
+                    flag = "🟡"  # 中等流动性，挂限价单可能等砸盘
+                elif sp_c <= 20:
+                    flag = "🟠"  # 边缘市场，挂单需耐心
+                else:
+                    flag = "🔴"  # 极薄流动性，挂单大概率不成交
+                out.append(f"• 流动性：{flag} bestBid={bb_c}¢ / bestAsk={ba_c}¢ / spread={sp_c}¢ / 池={lq_str}")
             out.append(f"💰 *下注 ${t['bet_amount']:.2f} ({t['fraction']:.2%}) @ {cents}¢ {action}*")
             out.append("")
 

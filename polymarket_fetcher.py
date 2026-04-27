@@ -122,6 +122,15 @@ def _extract_markets(ev):
         except (ValueError, TypeError):
             continue
         
+        # 抓流动性字段（v8.8 新增）
+        try:
+            best_bid = float(m.get("bestBid")) if m.get("bestBid") is not None else None
+            best_ask = float(m.get("bestAsk")) if m.get("bestAsk") is not None else None
+            mkt_spread = float(m.get("spread")) if m.get("spread") is not None else None
+            mkt_liquidity = float(m.get("liquidity")) if m.get("liquidity") is not None else None
+        except (ValueError, TypeError):
+            best_bid = best_ask = mkt_spread = mkt_liquidity = None
+        
         pair = []
         for i, (name, price) in enumerate(zip(outcomes, prices)):
             try:
@@ -131,6 +140,10 @@ def _extract_markets(ev):
                         "asset": name.strip(),
                         "price": p,
                         "token_id": token_ids[i] if i < len(token_ids) else "",
+                        "best_bid": best_bid,
+                        "best_ask": best_ask,
+                        "spread": mkt_spread,
+                        "liquidity": mkt_liquidity,
                     })
             except (ValueError, TypeError):
                 continue
