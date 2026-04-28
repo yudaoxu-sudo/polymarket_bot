@@ -307,3 +307,48 @@
   网球: WIN/LOSS 66 | REFUND 12 | 仍 PENDING 78
   NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 3 条
+[2026-04-28T00:00:01] 赛果回填开始
+  待回填总数 255: 网球 255, NBA 0
+  [网球] 待回填 255 条，查询 5 天 fixtures
+  [网球] 拉到 633 场比赛
+  [兜底] 发现 3 条开赛超48h仍 PENDING，标记为 REFUND
+    id=2854 | TENNIS | Adolfo Vallejo | 开赛=2026-04-25T13:30:00+00:00
+    id=2920 | TENNIS | Adolfo Vallejo | 开赛=2026-04-25T13:30:00+00:00
+    id=3004 | TENNIS | Adolfo Vallejo | 开赛=2026-04-25T13:30:00+00:00
+[完成] 耗时 13.5s
+  网球: WIN/LOSS 130 | REFUND 0 | 仍 PENDING 125
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 3 条
+[2026-04-28T06:00:01] 赛果回填开始
+  待回填总数 236: 网球 236, NBA 0
+  [网球] 待回填 236 条，查询 4 天 fixtures
+  [网球] 拉到 586 场比赛
+[完成] 耗时 11.5s
+  网球: WIN/LOSS 153 | REFUND 0 | 仍 PENDING 83
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-28T10:00:01] 赛果回填开始
+  待回填总数 105: 网球 105, NBA 0
+  [网球] 待回填 105 条，查询 4 天 fixtures
+  [网球] 拉到 621 场比赛
+[完成] 耗时 9.6s
+  网球: WIN/LOSS 22 | REFUND 0 | 仍 PENDING 83
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-28T20:00:01] 赛果回填开始
+  待回填总数 490: 网球 438, NBA 52
+  [网球] 待回填 438 条，查询 5 天 fixtures
+  [网球] 拉到 756 场比赛
+  [NBA] 待回填 52 条
+  [NBA] 拉到 18 场比赛
+  [兜底] 发现 16 条开赛超48h仍 PENDING，标记为 REFUND
+    id=2957 | TENNIS | Linda Noskova | 开赛=2026-04-26T09:00:00+00:00
+    id=2958 | TENNIS | Liudmila Samsonova | 开赛=2026-04-26T09:00:00+00:00
+    id=2983 | TENNIS | Jannik Sinner | 开赛=2026-04-26T09:00:00+00:00
+    id=2984 | TENNIS | Elmer Moeller | 开赛=2026-04-26T09:00:00+00:00
+    id=3053 | TENNIS | Linda Noskova | 开赛=2026-04-26T09:00:00+00:00
+    ... 还有 11 条
+[完成] 耗时 16.1s
+  网球: WIN/LOSS 171 | REFUND 18 | 仍 PENDING 249
+  NBA:  WIN/LOSS 52 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 16 条

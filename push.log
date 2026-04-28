@@ -65,3 +65,16 @@ M	shadow_book.db
 M	telegram_push.py
 M	weekly_export.py
 Your branch is up to date with 'origin/main'.
+[main 50e42dc] auto backup 2026-04-27 23:30
+ 14 files changed, 281 insertions(+), 26 deletions(-)
+ create mode 100644 weekly.log
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   bbeaf9a..50e42dc  HEAD -> main
+[2026-04-27 23:30:04] 推送完成
+[2026-04-28 23:30:01] 数据库已复制到项目目录
+M	daily_report.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.
