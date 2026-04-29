@@ -352,3 +352,51 @@
   网球: WIN/LOSS 171 | REFUND 18 | 仍 PENDING 249
   NBA:  WIN/LOSS 52 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 16 条
+[2026-04-29T00:00:01] 赛果回填开始
+  待回填总数 507: 网球 507, NBA 0
+  [网球] 待回填 507 条，查询 5 天 fixtures
+  [网球] 拉到 790 场比赛
+  [兜底] 发现 6 条开赛超48h仍 PENDING，标记为 REFUND
+    id=3203 | TENNIS | Jannik Sinner | 开赛=2026-04-26T14:00:00+00:00
+    id=3204 | TENNIS | Elmer Moeller | 开赛=2026-04-26T14:00:00+00:00
+    id=3287 | TENNIS | Jannik Sinner | 开赛=2026-04-26T14:00:00+00:00
+    id=3288 | TENNIS | Elmer Moeller | 开赛=2026-04-26T14:00:00+00:00
+    id=3379 | TENNIS | Jannik Sinner | 开赛=2026-04-26T14:00:00+00:00
+    ... 还有 1 条
+[完成] 耗时 18.3s
+  网球: WIN/LOSS 278 | REFUND 6 | 仍 PENDING 223
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 6 条
+[2026-04-29T06:00:01] 赛果回填开始
+  待回填总数 363: 网球 363, NBA 0
+  [网球] 待回填 363 条，查询 4 天 fixtures
+  [网球] 拉到 842 场比赛
+[完成] 耗时 14.5s
+  网球: WIN/LOSS 178 | REFUND 18 | 仍 PENDING 167
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-29T10:00:02] 赛果回填开始
+  待回填总数 215: 网球 215, NBA 0
+  [网球] 待回填 215 条，查询 4 天 fixtures
+  [网球] 拉到 917 场比赛
+[完成] 耗时 12.5s
+  网球: WIN/LOSS 36 | REFUND 14 | 仍 PENDING 165
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-29T20:00:01] 赛果回填开始
+  待回填总数 368: 网球 342, NBA 26
+  [网球] 待回填 342 条，查询 5 天 fixtures
+  [网球] 拉到 985 场比赛
+  [NBA] 待回填 26 条
+  [NBA] 拉到 16 场比赛
+  [兜底] 发现 33 条开赛超48h仍 PENDING，标记为 REFUND
+    id=3141 | TENNIS | Alex Bolt | 开赛=2026-04-27T03:00:00+00:00
+    id=3187 | TENNIS | Giles Hussey | 开赛=2026-04-27T03:00:00+00:00
+    id=3188 | TENNIS | Jason Jung | 开赛=2026-04-27T03:00:00+00:00
+    id=3189 | TENNIS | Aoran Wang | 开赛=2026-04-27T03:00:00+00:00
+    id=3190 | TENNIS | Adam Walton | 开赛=2026-04-27T03:00:00+00:00
+    ... 还有 28 条
+[完成] 耗时 17.3s
+  网球: WIN/LOSS 139 | REFUND 12 | 仍 PENDING 191
+  NBA:  WIN/LOSS 26 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 33 条
