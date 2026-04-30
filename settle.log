@@ -400,3 +400,42 @@
   网球: WIN/LOSS 139 | REFUND 12 | 仍 PENDING 191
   NBA:  WIN/LOSS 26 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 33 条
+[2026-04-30T00:00:02] 赛果回填开始
+  待回填总数 322: 网球 322, NBA 0
+  [网球] 待回填 322 条，查询 5 天 fixtures
+  [网球] 拉到 1037 场比赛
+  [兜底] 发现 4 条开赛超48h仍 PENDING，标记为 REFUND
+    id=3526 | TENNIS | Adolfo Vallejo | 开赛=2026-04-27T16:00:00+00:00
+    id=3665 | TENNIS | Adolfo Vallejo | 开赛=2026-04-27T16:00:00+00:00
+    id=3827 | TENNIS | Adolfo Vallejo | 开赛=2026-04-27T16:00:00+00:00
+    id=3943 | TENNIS | Adolfo Vallejo | 开赛=2026-04-27T16:00:00+00:00
+[完成] 耗时 21.2s
+  网球: WIN/LOSS 252 | REFUND 14 | 仍 PENDING 56
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 4 条
+[2026-04-30T06:00:01] 赛果回填开始
+  待回填总数 152: 网球 152, NBA 0
+  [网球] 待回填 152 条，查询 4 天 fixtures
+  [网球] 拉到 1013 场比赛
+[完成] 耗时 11.9s
+  网球: WIN/LOSS 110 | REFUND 18 | 仍 PENDING 24
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-30T10:00:01] 赛果回填开始
+  待回填总数 40: 网球 40, NBA 0
+  [网球] 待回填 40 条，查询 3 天 fixtures
+  [网球] 拉到 932 场比赛
+[完成] 耗时 7.9s
+  网球: WIN/LOSS 16 | REFUND 0 | 仍 PENDING 24
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-04-30T20:00:02] 赛果回填开始
+  待回填总数 257: 网球 189, NBA 68
+  [网球] 待回填 189 条，查询 4 天 fixtures
+  [网球] 拉到 968 场比赛
+  [NBA] 待回填 68 条
+  [NBA] 拉到 15 场比赛
+[完成] 耗时 13.9s
+  网球: WIN/LOSS 129 | REFUND 0 | 仍 PENDING 60
+  NBA:  WIN/LOSS 68 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
