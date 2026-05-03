@@ -513,3 +513,46 @@
   网球: WIN/LOSS 28 | REFUND 0 | 仍 PENDING 4
   NBA:  WIN/LOSS 28 | REFUND 0 | 仍 PENDING 2
   兜底: 超48h强制 REFUND 0 条
+[2026-05-03T00:00:01] 赛果回填开始
+  待回填总数 46: 网球 44, NBA 2
+  [网球] 待回填 44 条，查询 3 天 fixtures
+  [网球] 拉到 291 场比赛
+  [NBA] 待回填 2 条
+  [NBA] 拉到 14 场比赛
+[完成] 耗时 6.5s
+  网球: WIN/LOSS 44 | REFUND 0 | 仍 PENDING 0
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 2
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-03T06:00:01] 赛果回填开始
+  待回填总数 34: 网球 32, NBA 2
+  [网球] 待回填 32 条，查询 3 天 fixtures
+  [网球] 拉到 323 场比赛
+  [NBA] 待回填 2 条
+  [NBA] 拉到 14 场比赛
+[完成] 耗时 6.2s
+  网球: WIN/LOSS 32 | REFUND 0 | 仍 PENDING 0
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 2
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-03T10:00:02] 赛果回填开始
+  待回填总数 10: 网球 8, NBA 2
+  [网球] 待回填 8 条，查询 3 天 fixtures
+  [网球] 拉到 343 场比赛
+  [NBA] 待回填 2 条
+  [NBA] 拉到 12 场比赛
+[完成] 耗时 6.3s
+  网球: WIN/LOSS 0 | REFUND 8 | 仍 PENDING 0
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 2
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-03T20:00:01] 赛果回填开始
+  待回填总数 48: 网球 14, NBA 34
+  [网球] 待回填 14 条，查询 3 天 fixtures
+  [网球] 拉到 192 场比赛
+  [NBA] 待回填 34 条
+  [NBA] 拉到 12 场比赛
+  [兜底] 发现 2 条开赛超48h仍 PENDING，标记为 REFUND
+    id=5425 | NBA | Thunder | 开赛=2026-05-01T04:00:00+00:00
+    id=5426 | NBA | Suns | 开赛=2026-05-01T04:00:00+00:00
+[完成] 耗时 5.2s
+  网球: WIN/LOSS 14 | REFUND 0 | 仍 PENDING 0
+  NBA:  WIN/LOSS 32 | REFUND 0 | 仍 PENDING 2
+  兜底: 超48h强制 REFUND 2 条
