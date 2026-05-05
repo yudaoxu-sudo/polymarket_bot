@@ -151,3 +151,15 @@ M	settle.log
 M	shadow_book.db
 M	weekly.log
 Your branch is up to date with 'origin/main'.
+[main a5c9f34] auto backup 2026-05-04 23:30
+ 6 files changed, 180 insertions(+)
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   45dd878..a5c9f34  HEAD -> main
+[2026-05-04 23:30:06] 推送完成
+[2026-05-05 23:30:01] 数据库已复制到项目目录
+M	daily_report.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.
