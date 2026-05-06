@@ -630,3 +630,40 @@
   网球: WIN/LOSS 276 | REFUND 20 | 仍 PENDING 36
   NBA:  WIN/LOSS 22 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-05-06T00:00:01] 赛果回填开始
+  待回填总数 280: 网球 280, NBA 0
+  [网球] 待回填 280 条，查询 4 天 fixtures
+  [网球] 拉到 632 场比赛
+[完成] 耗时 12.8s
+  网球: WIN/LOSS 190 | REFUND 4 | 仍 PENDING 86
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-06T06:00:01] 赛果回填开始
+  待回填总数 260: 网球 260, NBA 0
+  [网球] 待回填 260 条，查询 4 天 fixtures
+  [网球] 拉到 785 场比赛
+[完成] 耗时 12.6s
+  网球: WIN/LOSS 188 | REFUND 8 | 仍 PENDING 64
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-06T10:00:02] 赛果回填开始
+  待回填总数 114: 网球 114, NBA 0
+  [网球] 待回填 114 条，查询 4 天 fixtures
+  [网球] 拉到 846 场比赛
+[完成] 耗时 10.9s
+  网球: WIN/LOSS 60 | REFUND 8 | 仍 PENDING 46
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-06T20:00:01] 赛果回填开始
+  待回填总数 130: 网球 114, NBA 16
+  [网球] 待回填 114 条，查询 5 天 fixtures
+  [网球] 拉到 924 场比赛
+  [NBA] 待回填 16 条
+  [NBA] 拉到 10 场比赛
+  [兜底] 发现 2 条开赛超48h仍 PENDING，标记为 REFUND
+    id=6300 | TENNIS | Sarah Rakotomanga | 开赛=2026-05-04T08:30:00+00:00
+    id=6422 | TENNIS | Sarah Rakotomanga | 开赛=2026-05-04T08:30:00+00:00
+[完成] 耗时 13.3s
+  网球: WIN/LOSS 66 | REFUND 4 | 仍 PENDING 44
+  NBA:  WIN/LOSS 16 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 2 条
