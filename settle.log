@@ -667,3 +667,49 @@
   网球: WIN/LOSS 66 | REFUND 4 | 仍 PENDING 44
   NBA:  WIN/LOSS 16 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 2 条
+[2026-05-07T00:00:01] 赛果回填开始
+  待回填总数 400: 网球 400, NBA 0
+  [网球] 待回填 400 条，查询 5 天 fixtures
+  [网球] 拉到 976 场比赛
+  [兜底] 发现 6 条开赛超48h仍 PENDING，标记为 REFUND
+    id=6641 | TENNIS | Adolfo Vallejo | 开赛=2026-05-04T15:00:00+00:00
+    id=6731 | TENNIS | Elmer Moeller | 开赛=2026-05-04T14:05:00+00:00
+    id=6732 | TENNIS | Nikoloz Basilashvili | 开赛=2026-05-04T14:05:00+00:00
+    id=6754 | TENNIS | Adolfo Vallejo | 开赛=2026-05-04T15:00:00+00:00
+    id=6853 | TENNIS | Elmer Moeller | 开赛=2026-05-04T15:15:00+00:00
+    ... 还有 1 条
+[完成] 耗时 24.3s
+  网球: WIN/LOSS 232 | REFUND 24 | 仍 PENDING 144
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 6 条
+[2026-05-07T06:00:01] 赛果回填开始
+  待回填总数 336: 网球 336, NBA 0
+  [网球] 待回填 336 条，查询 4 天 fixtures
+  [网球] 拉到 1032 场比赛
+[完成] 耗时 16.2s
+  网球: WIN/LOSS 214 | REFUND 38 | 仍 PENDING 84
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-07T10:00:01] 赛果回填开始
+  待回填总数 96: 网球 96, NBA 0
+  [网球] 待回填 96 条，查询 4 天 fixtures
+  [网球] 拉到 1062 场比赛
+[完成] 耗时 10.9s
+  网球: WIN/LOSS 4 | REFUND 0 | 仍 PENDING 92
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-07T20:00:01] 赛果回填开始
+  待回填总数 184: 网球 166, NBA 18
+  [网球] 待回填 166 条，查询 5 天 fixtures
+  [网球] 拉到 1114 场比赛
+  [NBA] 待回填 18 条
+  [NBA] 拉到 10 场比赛
+  [兜底] 发现 4 条开赛超48h仍 PENDING，标记为 REFUND
+    id=6924 | TENNIS | Pablo Carreno Busta | 开赛=2026-05-05T08:00:00+00:00
+    id=6925 | TENNIS | Stan Wawrinka | 开赛=2026-05-05T08:00:00+00:00
+    id=7100 | TENNIS | Pablo Carreno Busta | 开赛=2026-05-05T08:00:00+00:00
+    id=7101 | TENNIS | Stan Wawrinka | 开赛=2026-05-05T08:00:00+00:00
+[完成] 耗时 16.0s
+  网球: WIN/LOSS 84 | REFUND 0 | 仍 PENDING 82
+  NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 4 条
