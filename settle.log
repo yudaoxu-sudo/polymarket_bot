@@ -713,3 +713,42 @@
   网球: WIN/LOSS 84 | REFUND 0 | 仍 PENDING 82
   NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 4 条
+[2026-05-08T00:00:01] 赛果回填开始
+  待回填总数 346: 网球 346, NBA 0
+  [网球] 待回填 346 条，查询 4 天 fixtures
+  [网球] 拉到 1046 场比赛
+[完成] 耗时 15.2s
+  网球: WIN/LOSS 204 | REFUND 14 | 仍 PENDING 128
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-08T06:00:01] 赛果回填开始
+  待回填总数 354: 网球 354, NBA 0
+  [网球] 待回填 354 条，查询 4 天 fixtures
+  [网球] 拉到 1129 场比赛
+[完成] 耗时 16.4s
+  网球: WIN/LOSS 308 | REFUND 26 | 仍 PENDING 20
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-08T10:00:01] 赛果回填开始
+  待回填总数 36: 网球 36, NBA 0
+  [网球] 待回填 36 条，查询 4 天 fixtures
+  [网球] 拉到 1136 场比赛
+[完成] 耗时 10.0s
+  网球: WIN/LOSS 16 | REFUND 0 | 仍 PENDING 20
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-08T20:00:01] 赛果回填开始
+  待回填总数 131: 网球 109, NBA 22
+  [网球] 待回填 109 条，查询 5 天 fixtures
+  [网球] 拉到 1161 场比赛
+  [NBA] 待回填 22 条
+  [NBA] 拉到 10 场比赛
+  [兜底] 发现 4 条开赛超48h仍 PENDING，标记为 REFUND
+    id=7711 | TENNIS | Quang Duong | 开赛=2026-05-06T09:00:00+00:00
+    id=7712 | TENNIS | Nuno Borges | 开赛=2026-05-06T09:00:00+00:00
+    id=7903 | TENNIS | Quang Duong | 开赛=2026-05-06T09:00:00+00:00
+    id=7904 | TENNIS | Nuno Borges | 开赛=2026-05-06T09:00:00+00:00
+[完成] 耗时 14.6s
+  网球: WIN/LOSS 93 | REFUND 0 | 仍 PENDING 16
+  NBA:  WIN/LOSS 22 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 4 条

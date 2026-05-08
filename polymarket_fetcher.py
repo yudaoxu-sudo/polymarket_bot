@@ -171,7 +171,10 @@ def _fetch_one_sport(tag_id):
         r = requests.get(GAMMA_API, params=params, timeout=30)
         r.raise_for_status()
         data = r.json()
-        return data if isinstance(data, list) else data.get("events", [])
+        events = data if isinstance(data, list) else data.get("events", [])
+        # v8.9: 过滤已结束/进行中的比赛(2026-05-07 事故修复)
+        events = [e for e in events if not e.get("ended") and not e.get("live")]
+        return events
     except Exception as e:
         raise RuntimeError(f"tag_id={tag_id} 请求失败: {e}")
 
@@ -215,6 +218,7 @@ def fetch_polymarket_events():
             "sport": ev.get("_sport", "TENNIS"),
             "start_time": start,
             "markets": markets,
+            "slug": ev.get("slug", ""),
         })
 
     results.sort(key=lambda x: x["start_time"])

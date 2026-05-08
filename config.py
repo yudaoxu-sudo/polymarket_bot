@@ -8,7 +8,7 @@
 ODDS_API_KEY = "c000cc3e5017cc3dd685888ae8e932da"
 
 # API-Tennis（主力赔率源，覆盖 ATP/WTA/Challenger/ITF）
-# 🚨 试用期到期日：2026-04-29，到期前 Telegram 推送会倒计时提醒
+# 🚨 试用期到期日见下方 API_TENNIS_EXPIRES,到期前 Telegram 推送会倒计时提醒
 API_TENNIS_KEY = "587212e0e8a15288a4c1a016995d39657e9013d8b557945104f6f251e707e45d"
 API_TENNIS_EXPIRES = "2026-05-12"
 

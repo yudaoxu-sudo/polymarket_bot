@@ -217,6 +217,10 @@ def format_report(result, bankroll, quota_info=None, health=None):
                 out.append(f"🔁 _上次推送：{_fmt_prior_time(prior['run_ts'])} @ {prior_cents}¢ (Edge {prior_edge_str})_")
             out.append(f"比赛：{t.get('event_title', '?')}")
             out.append(f"开赛：{_fmt_time(t.get('start_time'))}")
+            # v8.9: Polymarket 直达链接
+            slug = t.get("slug", "")
+            if slug:
+                out.append(f"🔗 [Polymarket 直达](https://polymarket.com/event/{slug})")
             out.append(f"• 数据来源：{src}")
             out.append(f"• 原始 p：{t['p_raw']:.3f}")
             out.append(f"• 校准后 p：{t['p_calibrated']:.3f}")

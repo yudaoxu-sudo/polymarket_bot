@@ -126,6 +126,7 @@ def main():
                 "best_ask": asset.get("best_ask"),
                 "spread": asset.get("spread"),
                 "liquidity": asset.get("liquidity"),
+                "slug": ev.get("slug", ""),
             })
 
     covered = sum(1 for c in candidates if c["p_source"] != "missing")

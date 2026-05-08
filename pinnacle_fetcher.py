@@ -9,8 +9,59 @@ from config import ODDS_API_KEY
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
 
 # 运动代码映射（The Odds API 的命名）
+# v8.9: The Odds API 的 tennis 是按赛事分别 key,旧的 _singles 已不存在
+# 列出所有可能的 tennis key,运行时由 _resolve_active_keys 过滤出当前活跃的
+TENNIS_ATP_CANDIDATES = [
+    "tennis_atp_italian_open", "tennis_atp_french_open", "tennis_atp_madrid_open",
+    "tennis_atp_monte_carlo_masters", "tennis_atp_miami_open", "tennis_atp_indian_wells",
+    "tennis_atp_canadian_open", "tennis_atp_cincinnati_open", "tennis_atp_us_open",
+    "tennis_atp_china_open", "tennis_atp_shanghai_masters", "tennis_atp_paris_masters",
+    "tennis_atp_aus_open_singles", "tennis_atp_wimbledon",
+    "tennis_atp_dubai", "tennis_atp_qatar_open", "tennis_atp_munich",
+    "tennis_atp_barcelona_open",
+]
+TENNIS_WTA_CANDIDATES = [
+    "tennis_wta_italian_open", "tennis_wta_french_open", "tennis_wta_madrid_open",
+    "tennis_wta_miami_open", "tennis_wta_indian_wells", "tennis_wta_charleston_open",
+    "tennis_wta_canadian_open", "tennis_wta_cincinnati_open", "tennis_wta_us_open",
+    "tennis_wta_china_open", "tennis_wta_wuhan_open",
+    "tennis_wta_aus_open_singles", "tennis_wta_wimbledon",
+    "tennis_wta_dubai", "tennis_wta_qatar_open", "tennis_wta_stuttgart_open",
+]
+
+_active_keys_cache = None
+
+def _resolve_active_keys():
+    """调一次 sports list,返回当前赛季活跃的 sport_key 集合"""
+    global _active_keys_cache
+    if _active_keys_cache is not None:
+        return _active_keys_cache
+    try:
+        r = requests.get(f"{ODDS_API_BASE}", 
+                         params={"apiKey": ODDS_API_KEY, "all": "false"}, timeout=20)
+        if r.status_code == 200:
+            _active_keys_cache = {s["key"] for s in r.json() if s.get("active")}
+            return _active_keys_cache
+    except Exception as e:
+        print(f"[警告] sports list 拉取失败: {e}")
+    _active_keys_cache = set()
+    return _active_keys_cache
+
+def _get_sport_keys(sport):
+    """返回当前活跃的 sport_key 列表"""
+    if sport == "NBA":
+        return ["basketball_nba"]
+    if sport == "TENNIS":
+        active = _resolve_active_keys()
+        if not active:
+            return []
+        candidates = TENNIS_ATP_CANDIDATES + TENNIS_WTA_CANDIDATES
+        return [k for k in candidates if k in active]
+    return []
+
+# 老 SPORT_KEYS 保留只为向后兼容,新代码不再使用
 SPORT_KEYS = {
-    "TENNIS": ["tennis_atp_singles", "tennis_wta_singles"],
+    "TENNIS": [],  # 改用 _get_sport_keys("TENNIS")
     "NBA": ["basketball_nba"],
 }
 
@@ -29,9 +80,9 @@ def fetch_pinnacle_odds(sport):
         }, ...
     ]
     """
-    sport_keys = SPORT_KEYS.get(sport, [])
+    sport_keys = _get_sport_keys(sport)
     if not sport_keys:
-        return []
+        return [], None
 
     all_games = []
     for key in sport_keys:
