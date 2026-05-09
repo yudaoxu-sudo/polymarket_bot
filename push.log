@@ -208,3 +208,16 @@ M	settle.log
 M	shadow_book.db
 M	telegram_push.py
 Your branch is up to date with 'origin/main'.
+[main 46990aa] auto backup 2026-05-08 23:30
+ 14 files changed, 214 insertions(+), 5 deletions(-)
+ rewrite __pycache__/pinnacle_fetcher.cpython-38.pyc (70%)
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   3a3d561..46990aa  HEAD -> main
+[2026-05-08 23:30:05] 推送完成
+[2026-05-09 23:30:01] 数据库已复制到项目目录
+M	daily_report.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.
