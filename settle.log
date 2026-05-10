@@ -786,3 +786,42 @@
   网球: WIN/LOSS 18 | REFUND 0 | 仍 PENDING 10
   NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-05-10T00:00:01] 赛果回填开始
+  待回填总数 226: 网球 226, NBA 0
+  [网球] 待回填 226 条，查询 4 天 fixtures
+  [网球] 拉到 606 场比赛
+[完成] 耗时 10.4s
+  网球: WIN/LOSS 136 | REFUND 0 | 仍 PENDING 90
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-10T06:00:01] 赛果回填开始
+  待回填总数 170: 网球 170, NBA 0
+  [网球] 待回填 170 条，查询 4 天 fixtures
+  [网球] 拉到 668 场比赛
+[完成] 耗时 10.6s
+  网球: WIN/LOSS 128 | REFUND 16 | 仍 PENDING 26
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-10T10:00:01] 赛果回填开始
+  待回填总数 44: 网球 34, NBA 10
+  [网球] 待回填 34 条，查询 4 天 fixtures
+  [网球] 拉到 680 场比赛
+  [NBA] 待回填 10 条
+  [NBA] 拉到 9 场比赛
+[完成] 耗时 9.1s
+  网球: WIN/LOSS 22 | REFUND 0 | 仍 PENDING 12
+  NBA:  WIN/LOSS 10 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-10T20:00:01] 赛果回填开始
+  待回填总数 30: 网球 22, NBA 8
+  [网球] 待回填 22 条，查询 5 天 fixtures
+  [网球] 拉到 746 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 10 场比赛
+  [兜底] 发现 2 条开赛超48h仍 PENDING，标记为 REFUND
+    id=8954 | TENNIS | Tomas Machac | 开赛=2026-05-08T09:00:00+00:00
+    id=8955 | TENNIS | Daniil Medvedev | 开赛=2026-05-08T09:00:00+00:00
+[完成] 耗时 11.3s
+  网球: WIN/LOSS 10 | REFUND 0 | 仍 PENDING 12
+  NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 2 条

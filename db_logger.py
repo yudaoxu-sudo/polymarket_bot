@@ -53,7 +53,12 @@ def init_db():
             outcome         TEXT    DEFAULT 'PENDING',
             settle_time     TEXT,
             note            TEXT,
-            created_at      TEXT    DEFAULT CURRENT_TIMESTAMP
+            created_at      TEXT    DEFAULT CURRENT_TIMESTAMP,
+            best_bid        REAL,
+            best_ask        REAL,
+            spread          REAL,
+            liquidity       REAL,
+            slug            TEXT
         )
     """)
     cur.execute("CREATE INDEX IF NOT EXISTS idx_run_ts ON candidates(run_timestamp)")
@@ -101,8 +106,9 @@ def log_run(result, run_timestamp=None):
             INSERT INTO candidates (
                 run_timestamp, sport, event_title, asset, start_time, token_id,
                 price, p_source, p_raw, p_calibrated, edge, ev, tier,
-                fraction, alpha, bet_amount, status, gate, reason
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                fraction, alpha, bet_amount, status, gate, reason,
+                best_bid, best_ask, spread, liquidity, slug
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, rows)
         conn.commit()
         conn.close()
@@ -141,6 +147,11 @@ def _build_row(s, run_timestamp, status):
         status,
         s.get("gate"),
         s.get("reason"),
+        float(s["best_bid"]) if s.get("best_bid") is not None else None,
+        float(s["best_ask"]) if s.get("best_ask") is not None else None,
+        float(s["spread"]) if s.get("spread") is not None else None,
+        float(s["liquidity"]) if s.get("liquidity") is not None else None,
+        s.get("slug", ""),
     )
 
 
