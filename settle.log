@@ -902,3 +902,44 @@
   网球: WIN/LOSS 77 | REFUND 4 | 仍 PENDING 117
   NBA:  WIN/LOSS 26 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-05-13T00:00:01] 赛果回填开始
+  待回填总数 423: 网球 423, NBA 0
+  [网球] 待回填 423 条，查询 4 天 fixtures
+  [网球] 拉到 690 场比赛
+[完成] 耗时 15.2s
+  网球: WIN/LOSS 267 | REFUND 20 | 仍 PENDING 136
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-13T06:00:02] 赛果回填开始
+  待回填总数 386: 网球 386, NBA 0
+  [网球] 待回填 386 条，查询 4 天 fixtures
+  [网球] 拉到 846 场比赛
+[完成] 耗时 15.4s
+  网球: WIN/LOSS 256 | REFUND 20 | 仍 PENDING 110
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-13T10:00:01] 赛果回填开始
+  待回填总数 126: 网球 126, NBA 0
+  [网球] 待回填 126 条，查询 4 天 fixtures
+  [网球] 拉到 887 场比赛
+[完成] 耗时 11.2s
+  网球: WIN/LOSS 8 | REFUND 12 | 仍 PENDING 106
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-13T20:00:01] 赛果回填开始
+  待回填总数 190: 网球 172, NBA 18
+  [网球] 待回填 172 条，查询 5 天 fixtures
+  [网球] 拉到 934 场比赛
+  [NBA] 待回填 18 条
+  [NBA] 拉到 7 场比赛
+  [兜底] 发现 6 条开赛超48h仍 PENDING，标记为 REFUND
+    id=9809 | TENNIS | S D Prajwal Dev | 开赛=2026-05-11T04:30:00+00:00
+    id=9855 | TENNIS | Mitsuki Wei Kang Leong | 开赛=2026-05-11T04:30:00+00:00
+    id=9890 | TENNIS | S D Prajwal Dev | 开赛=2026-05-11T04:30:00+00:00
+    id=9937 | TENNIS | Mitsuki Wei Kang Leong | 开赛=2026-05-11T04:30:00+00:00
+    id=10100 | TENNIS | Sarah Rakotomanga | 开赛=2026-05-11T11:00:00+00:00
+    ... 还有 1 条
+[完成] 耗时 14.8s
+  网球: WIN/LOSS 66 | REFUND 0 | 仍 PENDING 106
+  NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 6 条
