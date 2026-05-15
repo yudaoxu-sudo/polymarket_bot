@@ -987,3 +987,49 @@
   网球: WIN/LOSS 90 | REFUND 10 | 仍 PENDING 77
   NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 16 条
+[2026-05-15T00:00:01] 赛果回填开始
+  待回填总数 326: 网球 326, NBA 0
+  [网球] 待回填 326 条，查询 5 天 fixtures
+  [网球] 拉到 1127 场比赛
+  [兜底] 发现 10 条开赛超48h仍 PENDING，标记为 REFUND
+    id=10734 | TENNIS | Adolfo Vallejo | 开赛=2026-05-12T16:00:00+00:00
+    id=10775 | TENNIS | Yannick Alexandrescou | 开赛=2026-05-12T12:30:00+00:00
+    id=10776 | TENNIS | Thanasi Kokkinakis | 开赛=2026-05-12T12:30:00+00:00
+    id=10917 | TENNIS | Adolfo Vallejo | 开赛=2026-05-12T16:00:00+00:00
+    id=10971 | TENNIS | Yannick Alexandrescou | 开赛=2026-05-12T12:30:00+00:00
+    ... 还有 5 条
+[完成] 耗时 18.8s
+  网球: WIN/LOSS 206 | REFUND 30 | 仍 PENDING 90
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 10 条
+[2026-05-15T06:00:01] 赛果回填开始
+  待回填总数 144: 网球 144, NBA 0
+  [网球] 待回填 144 条，查询 4 天 fixtures
+  [网球] 拉到 1074 场比赛
+[完成] 耗时 12.1s
+  网球: WIN/LOSS 60 | REFUND 8 | 仍 PENDING 76
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-15T10:00:01] 赛果回填开始
+  待回填总数 82: 网球 82, NBA 0
+  [网球] 待回填 82 条，查询 4 天 fixtures
+  [网球] 拉到 1077 场比赛
+[完成] 耗时 10.7s
+  网球: WIN/LOSS 6 | REFUND 0 | 仍 PENDING 76
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-15T20:00:01] 赛果回填开始
+  待回填总数 102: 网球 102, NBA 0
+  [网球] 待回填 102 条，查询 5 天 fixtures
+  [网球] 拉到 1097 场比赛
+  [兜底] 发现 14 条开赛超48h仍 PENDING，标记为 REFUND
+    id=11191 | TENNIS | Nerman Fatic | 开赛=2026-05-13T09:30:00+00:00
+    id=11192 | TENNIS | Elmer Moeller | 开赛=2026-05-13T09:30:00+00:00
+    id=11193 | TENNIS | Yannick Alexandrescou | 开赛=2026-05-13T11:00:00+00:00
+    id=11194 | TENNIS | Thanasi Kokkinakis | 开赛=2026-05-13T11:00:00+00:00
+    id=11307 | TENNIS | Nerman Fatic | 开赛=2026-05-13T09:30:00+00:00
+    ... 还有 9 条
+[完成] 耗时 12.5s
+  网球: WIN/LOSS 6 | REFUND 4 | 仍 PENDING 92
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 14 条
