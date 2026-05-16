@@ -1033,3 +1033,45 @@
   网球: WIN/LOSS 6 | REFUND 4 | 仍 PENDING 92
   NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 14 条
+[2026-05-16T00:00:01] 赛果回填开始
+  待回填总数 188: 网球 188, NBA 0
+  [网球] 待回填 188 条，查询 4 天 fixtures
+  [网球] 拉到 872 场比赛
+[完成] 耗时 11.5s
+  网球: WIN/LOSS 68 | REFUND 10 | 仍 PENDING 110
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-16T06:00:01] 赛果回填开始
+  待回填总数 186: 网球 186, NBA 0
+  [网球] 待回填 186 条，查询 4 天 fixtures
+  [网球] 拉到 929 场比赛
+[完成] 耗时 11.6s
+  网球: WIN/LOSS 37 | REFUND 16 | 仍 PENDING 133
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-16T10:00:01] 赛果回填开始
+  待回填总数 133: 网球 133, NBA 0
+  [网球] 待回填 133 条，查询 4 天 fixtures
+  [网球] 拉到 938 场比赛
+[完成] 耗时 14.2s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 133
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-16T20:00:01] 赛果回填开始
+  待回填总数 175: 网球 153, NBA 22
+  [网球] 待回填 153 条，查询 5 天 fixtures
+  ⚠️ API-Tennis 2026-05-14: 500 Server Error: Internal Server Error for url: https://api.api-tennis.com/tennis/?method=get_fixtures&APIkey=1bd2d6ef958f2d3e0f2b76076280bb508945b869dd1432a653730c8f00b0e93e&date_start=2026-05-14&date_stop=2026-05-14
+  [网球] 拉到 678 场比赛
+  [NBA] 待回填 22 条
+  [NBA] 拉到 5 场比赛
+  [兜底] 发现 52 条开赛超48h仍 PENDING，标记为 REFUND
+    id=11462 | TENNIS | Adolfo Vallejo | 开赛=2026-05-14T08:30:00+00:00
+    id=11544 | TENNIS | Adolfo Vallejo | 开赛=2026-05-14T08:30:00+00:00
+    id=11586 | TENNIS | Sarah Rakotomanga | 开赛=2026-05-14T08:00:00+00:00
+    id=11598 | TENNIS | Adolfo Vallejo | 开赛=2026-05-14T08:30:00+00:00
+    id=11690 | TENNIS | Adolfo Vallejo | 开赛=2026-05-14T10:30:00+00:00
+    ... 还有 47 条
+[完成] 耗时 21.5s
+  网球: WIN/LOSS 6 | REFUND 4 | 仍 PENDING 143
+  NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 4
+  兜底: 超48h强制 REFUND 52 条
