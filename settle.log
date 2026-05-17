@@ -1075,3 +1075,55 @@
   网球: WIN/LOSS 6 | REFUND 4 | 仍 PENDING 143
   NBA:  WIN/LOSS 18 | REFUND 0 | 仍 PENDING 4
   兜底: 超48h强制 REFUND 52 条
+[2026-05-17T00:00:01] 赛果回填开始
+  待回填总数 249: 网球 245, NBA 4
+  [网球] 待回填 245 条，查询 5 天 fixtures
+  [网球] 拉到 962 场比赛
+  [NBA] 待回填 4 条
+  [NBA] 拉到 5 场比赛
+  [兜底] 发现 4 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12021 | TENNIS | Delage/Dussin | 开赛=2026-05-14T13:00:00+00:00
+    id=12022 | TENNIS | Nouza/Oberleitner | 开赛=2026-05-14T13:00:00+00:00
+    id=12031 | TENNIS | Reynolds/Watt | 开赛=2026-05-14T15:00:00+00:00
+    id=12032 | TENNIS | Pereira/Hernandez | 开赛=2026-05-14T15:00:00+00:00
+[完成] 耗时 14.9s
+  网球: WIN/LOSS 122 | REFUND 2 | 仍 PENDING 121
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 4
+  兜底: 超48h强制 REFUND 4 条
+[2026-05-17T06:00:01] 赛果回填开始
+  待回填总数 187: 网球 183, NBA 4
+  [网球] 待回填 183 条，查询 4 天 fixtures
+  [网球] 拉到 606 场比赛
+  [NBA] 待回填 4 条
+  [NBA] 拉到 5 场比赛
+[完成] 耗时 10.5s
+  网球: WIN/LOSS 64 | REFUND 0 | 仍 PENDING 119
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 4
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-17T10:00:01] 赛果回填开始
+  待回填总数 123: 网球 119, NBA 4
+  [网球] 待回填 119 条，查询 4 天 fixtures
+  [网球] 拉到 607 场比赛
+  [NBA] 待回填 4 条
+  [NBA] 拉到 4 场比赛
+[完成] 耗时 9.6s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 119
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 4
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-17T20:00:01] 赛果回填开始
+  待回填总数 167: 网球 147, NBA 20
+  [网球] 待回填 147 条，查询 5 天 fixtures
+  [网球] 拉到 673 场比赛
+  [NBA] 待回填 20 条
+  [NBA] 拉到 4 场比赛
+  [兜底] 发现 54 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12025 | TENNIS | Carabelli/Vallejo | 开赛=2026-05-15T08:30:00+00:00
+    id=12026 | TENNIS | Frantzen/Haase | 开赛=2026-05-15T08:30:00+00:00
+    id=12033 | TENNIS | Aoyama/Liang | 开赛=2026-05-15T08:00:00+00:00
+    id=12034 | TENNIS | Mihalikova/Nicholls | 开赛=2026-05-15T08:00:00+00:00
+    id=12035 | TENNIS | Carabelli/Vallejo | 开赛=2026-05-15T08:30:00+00:00
+    ... 还有 49 条
+[完成] 耗时 12.0s
+  网球: WIN/LOSS 22 | REFUND 0 | 仍 PENDING 125
+  NBA:  WIN/LOSS 16 | REFUND 0 | 仍 PENDING 4
+  兜底: 超48h强制 REFUND 54 条
