@@ -58,7 +58,14 @@ def init_db():
             best_ask        REAL,
             spread          REAL,
             liquidity       REAL,
-            slug            TEXT
+            slug            TEXT,
+            exp_p_calibrated REAL,
+            exp_edge         REAL,
+            exp_ev           REAL,
+            exp_status       TEXT,
+            exp_gate         TEXT,
+            exp_bet_amount   REAL,
+            exp_fraction     REAL
         )
     """)
     cur.execute("CREATE INDEX IF NOT EXISTS idx_run_ts ON candidates(run_timestamp)")
@@ -107,8 +114,10 @@ def log_run(result, run_timestamp=None):
                 run_timestamp, sport, event_title, asset, start_time, token_id,
                 price, p_source, p_raw, p_calibrated, edge, ev, tier,
                 fraction, alpha, bet_amount, status, gate, reason,
-                best_bid, best_ask, spread, liquidity, slug
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                best_bid, best_ask, spread, liquidity, slug,
+                exp_p_calibrated, exp_edge, exp_ev, exp_status, exp_gate,
+                exp_bet_amount, exp_fraction
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, rows)
         conn.commit()
         conn.close()
@@ -152,6 +161,14 @@ def _build_row(s, run_timestamp, status):
         float(s["spread"]) if s.get("spread") is not None else None,
         float(s["liquidity"]) if s.get("liquidity") is not None else None,
         s.get("slug", ""),
+        # v9 实验组字段
+        float(s["exp_p_calibrated"]) if s.get("exp_p_calibrated") is not None else None,
+        float(s["exp_edge"]) if s.get("exp_edge") is not None else None,
+        float(s["exp_ev"]) if s.get("exp_ev") is not None else None,
+        s.get("exp_status"),
+        s.get("exp_gate"),
+        float(s["exp_bet_amount"]) if s.get("exp_bet_amount") is not None else None,
+        float(s["exp_fraction"]) if s.get("exp_fraction") is not None else None,
     )
 
 

@@ -1,73 +1,127 @@
 """
-v7.2 引擎：校准 + 三关筛选 + Kelly 仓位
+v9 引擎:校准 + 三关筛选 + Kelly 仓位
+v9 升级: 双线打分 (prod + exp_v1),输出 exp_ 前缀的实验组字段
 """
-from config import FEE, MIN_EDGE, MAX_EXPOSURE, CALIBRATION, TIER_PARAMS
+from config import (FEE, MIN_EDGE, MAX_EXPOSURE, CALIBRATION, TIER_PARAMS,
+                    EXPERIMENT_CALIBRATION)
 
 
 def analyze(candidates, bankroll):
     """
-    输入：候选列表
-    candidates = [
-        {
-            "asset": "Gabriel Diallo",
-            "sport": "TENNIS",
-            "price": 0.61,
-            "p_source": "pinnacle" or "missing",
-            "p_raw": 0.73,     # 原始概率（Pinnacle 或 None）
-            "event_title": "...",
-            "start_time": datetime,
-        }, ...
-    ]
-
-    返回：
-    {
-        "approved": [...],       # 通过的，按 alpha 降序，已按敞口上限截断
-        "rejected": [...],       # 被拦截的
-        "pending_manual": [...], # Pinnacle 没覆盖，需要人工审查
-    }
+    每个 candidate 跑两次打分:
+    - prod 线: 用全局 CALIBRATION (主字段不带前缀)
+    - exp_v1 线: 用 EXPERIMENT_CALIBRATION (字段加 exp_ 前缀)
+    
+    敞口截断: prod 和 exp 各自独立按 30% 上限截断,互不影响
     """
-    results = []
     pending = []
+    scored_pairs = []  # (prod_scored, exp_scored) 对应同一 candidate
 
     for c in candidates:
         if c["p_source"] == "missing":
             pending.append(c)
             continue
+        prod_scored = _score_one(c, calibration_table=None)
+        exp_scored  = _score_one(c, calibration_table=EXPERIMENT_CALIBRATION)
+        scored_pairs.append((prod_scored, exp_scored))
 
-        scored = _score_one(c)
-        results.append(scored)
-
-    approved_raw = sorted(
-        [s for s in results if s["status"] == "APPROVED"],
+    # ===== prod 线: 排序 + Kelly 敞口截断 =====
+    prod_approved_raw = sorted(
+        [p for p, e in scored_pairs if p["status"] == "APPROVED"],
         key=lambda x: x["alpha"], reverse=True
     )
-    rejected = [s for s in results if s["status"] == "REJECTED"]
-
-    # 按 30% 总敞口上限截断
-    approved = []
-    total = 0
-    for s in approved_raw:
-        if total + s["fraction"] <= MAX_EXPOSURE:
+    prod_approved_ids = set()  # 记录哪些 candidate 在 prod 线被敞口截断后保留
+    prod_total = 0
+    for s in prod_approved_raw:
+        if prod_total + s["fraction"] <= MAX_EXPOSURE:
             s["bet_amount"] = bankroll * s["fraction"]
-            approved.append(s)
-            total += s["fraction"]
+            prod_approved_ids.add(id(s))
+            prod_total += s["fraction"]
+        else:
+            # 被敞口截断的 prod 单降级为 REJECTED + G4 (新增"敞口截断"原因)
+            s["status"] = "REJECTED"
+            s["gate"] = "G4"
+            s["reason"] = "30%% 敞口已满"
+            s["fraction"] = 0
+            s["bet_amount"] = 0
 
+    # ===== exp 线: 独立排序 + Kelly 敞口截断 =====
+    exp_approved_raw = sorted(
+        [e for p, e in scored_pairs if e["status"] == "APPROVED"],
+        key=lambda x: x["alpha"], reverse=True
+    )
+    exp_approved_ids = set()
+    exp_total = 0
+    for s in exp_approved_raw:
+        if exp_total + s["fraction"] <= MAX_EXPOSURE:
+            s["bet_amount"] = bankroll * s["fraction"]
+            exp_approved_ids.add(id(s))
+            exp_total += s["fraction"]
+        else:
+            s["status"] = "REJECTED"
+            s["gate"] = "G4"
+            s["reason"] = "30%% 敞口已满"
+            s["fraction"] = 0
+            s["bet_amount"] = 0
+
+    # ===== 合并 prod + exp 到同一 candidate dict =====
+    # prod 字段保留原名,exp 字段加 exp_ 前缀
+    merged_all = []
+    for prod, exp in scored_pairs:
+        m = {**prod}  # prod 字段保持原始字段名(status/ev/edge/...)
+        # exp 字段加 exp_ 前缀
+        m["exp_p_calibrated"] = exp.get("p_calibrated")
+        m["exp_edge"]         = exp.get("edge")
+        m["exp_ev"]           = exp.get("ev")
+        m["exp_tier"]         = exp.get("tier")
+        m["exp_status"]       = exp.get("status")
+        m["exp_gate"]         = exp.get("gate")
+        m["exp_fraction"]     = exp.get("fraction") or 0
+        m["exp_bet_amount"]   = exp.get("bet_amount") or 0
+        m["exp_alpha"]        = exp.get("alpha") or 0
+        merged_all.append(m)
+
+    # 返回值跟旧版兼容:approved/rejected 用 prod 线划分(真实下单看这个)
+    approved = [m for m in merged_all if m["status"] == "APPROVED"]
+    rejected = [m for m in merged_all if m["status"] == "REJECTED"]
+
+    # 实验组的 APPROVED 单也单独返回一份,推送时用
+    exp_approved = [m for m in merged_all if m["exp_status"] == "APPROVED"]
+    
     return {
         "approved": approved,
         "rejected": rejected,
         "pending_manual": pending,
-        "total_exposure": total,
-        "total_bet": bankroll * total,
+        "total_exposure": prod_total,
+        "total_bet": bankroll * prod_total,
+        # v9 新增字段
+        "exp_approved": exp_approved,
+        "exp_total_exposure": exp_total,
+        "exp_total_bet": bankroll * exp_total,
     }
 
 
-def _score_one(c):
+def _score_one(c, calibration_table=None):
+    """
+    打分单一 candidate
+    calibration_table=None 时用全局 CALIBRATION (prod 线)
+    calibration_table=EXPERIMENT_CALIBRATION 时用 tier-level 校准 (exp 线)
+    """
     sport = c["sport"]
     price = c["price"]
     p_raw = c["p_raw"]
 
-    # 校准
-    penalty = CALIBRATION.get(sport, -0.03)
+    # 先确定 tier (G1 之前就要,因为 exp 校准查表用 tier)
+    tier_name, tier = _get_tier(sport, price)
+
+    # 校准: 用对应表
+    if calibration_table is not None:
+        # exp 线: 按 (sport, tier) 查表,找不到回退到全局
+        penalty = calibration_table.get((sport, tier_name), CALIBRATION.get(sport, -0.03))
+    else:
+        # prod 线: 全局 CALIBRATION
+        penalty = CALIBRATION.get(sport, -0.03)
+
     p = max(0.05, min(0.95, p_raw + penalty))
 
     # 基础数据
@@ -82,6 +136,7 @@ def _score_one(c):
         "ev": ev,
         "edge": edge,
         "b": b,
+        "tier": tier_name,
         "fraction": 0,
         "alpha": 0,
     }
@@ -91,19 +146,16 @@ def _score_one(c):
         return {**base, "status": "REJECTED", "gate": "G1",
                 "reason": f"{int(price*100)}¢ 超出 [15, 82)"}
 
-    # 确定档位
-    tier_name, tier = _get_tier(sport, price)
-    base["tier"] = tier_name
-
     # G2 Edge
     if edge < MIN_EDGE:
         return {**base, "status": "REJECTED", "gate": "G2",
                 "reason": f"Edge {edge:.1%} < {int(MIN_EDGE*100)}%"}
 
     # G3 EV
-    if ev < tier["min_ev"]:
+    if not tier or ev < tier["min_ev"]:
+        min_ev_str = tier["min_ev"] if tier else "?"
         return {**base, "status": "REJECTED", "gate": "G3",
-                "reason": f"EV {ev:+.3f} < 门槛 {tier['min_ev']}"}
+                "reason": f"EV {ev:+.3f} < 门槛 {min_ev_str}"}
 
     # Kelly 仓位
     if b <= 0:

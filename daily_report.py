@@ -202,6 +202,55 @@ def build_report():
                     lines.append(f"  📊 {tier:7s}: {s['n']}单 胜率{s['win_rate']:.0f}% ROI{s['roi']:+.1f}%")
         lines.append("")
     
+    # ============ v9 实验组对比 ============
+    # 拉昨天结算的所有标的,对比 prod vs exp 的 ROI
+    _conn3 = _get_conn()
+    _cur3 = _conn3.cursor()
+    exp_rows = _cur3.execute("""
+        SELECT 
+            price, outcome, status, exp_status, tier
+        FROM candidates
+        WHERE settle_time >= ?
+          AND settle_time < ?
+          AND outcome IN ('WIN', 'LOSS')
+          AND p_source != 'missing'
+    """, (start_iso, end_iso)).fetchall()
+    _conn3.close()
+    
+    def _calc_one_strategy(rows, use_exp=False):
+        """计算 prod 或 exp 策略下的盈亏统计"""
+        prefix = 'exp_' if use_exp else ''
+        status_col = 3 if use_exp else 2
+        valid = [r for r in rows if r[status_col] == 'APPROVED']
+        if not valid:
+            return None
+        wins = sum(1 for r in valid if r[1] == 'WIN')
+        losses = sum(1 for r in valid if r[1] == 'LOSS')
+        pnl = sum(((1-r[0])/r[0] if r[1]=='WIN' and r[0]>0 else -1.0) for r in valid)
+        return {
+            'n': len(valid), 'wins': wins, 'losses': losses,
+            'pnl': pnl, 'roi': pnl/len(valid)*100 if valid else 0,
+            'win_rate': wins/len(valid)*100 if valid else 0,
+        }
+    
+    if exp_rows:
+        prod_s = _calc_one_strategy(exp_rows, use_exp=False)
+        exp_s = _calc_one_strategy(exp_rows, use_exp=True)
+        lines.append("【🧪 实验组对比 (exp_v1)】")
+        if prod_s and exp_s:
+            prod_flag = "✅盈" if prod_s['roi'] > 0 else "❌亏"
+            exp_flag = "✅盈" if exp_s['roi'] > 0 else "❌亏"
+            diff_roi = exp_s['roi'] - prod_s['roi']
+            diff_pnl = exp_s['pnl'] - prod_s['pnl']
+            lines.append(f"  prod : {prod_s['n']}单 胜{prod_s['wins']}/{prod_s['losses']} ROI{prod_s['roi']:+.1f}% {prod_flag}")
+            lines.append(f"  exp  : {exp_s['n']}单 胜{exp_s['wins']}/{exp_s['losses']} ROI{exp_s['roi']:+.1f}% {exp_flag}")
+            lines.append(f"  差异 : ROI{diff_roi:+.1f}% | 单位盈亏{diff_pnl:+.2f}")
+        elif prod_s:
+            lines.append(f"  prod : {prod_s['n']}单 ROI{prod_s['roi']:+.1f}% | exp 无 APPROVED")
+        elif exp_s:
+            lines.append(f"  exp  : {exp_s['n']}单 ROI{exp_s['roi']:+.1f}% | prod 无 APPROVED")
+        lines.append("")
+    
     # ============ 累计数据 ============
     # ============ 累计 APPROVED 战绩（v8.7 新增）============
     # 用独立连接，避免主连接早已关闭

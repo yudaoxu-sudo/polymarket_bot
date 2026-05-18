@@ -28,6 +28,19 @@ CALIBRATION = {
     "NBA": -0.02,
     "TENNIS": -0.02,
 }
+# ============ 实验组 (exp_v1) - 2026-05-18 上线 ============
+# 基于全期 154 单回测,网格搜索得出每个 (sport, tier) 的"历史最赚钱"校准值
+# 这套校准只在影子账本里跑,不影响真实下单
+# 每天/每周报告会自动对比 prod vs exp_v1 的真实盈亏
+EXPERIMENT_VERSION = "exp_v1"
+EXPERIMENT_CALIBRATION = {
+    ("NBA", "deep"):     -0.02,   # 样本仅 2,维持
+    ("NBA", "mid"):      -0.10,   # 回测多赚 $25 (13 单)
+    ("NBA", "stable"):   -0.02,   # 样本仅 2,维持
+    ("TENNIS", "deep"):  -0.20,   # 激进,回测多赚 $98 (38 单)
+    ("TENNIS", "mid"):   -0.05,   # 微调
+    ("TENNIS", "stable"):-0.03,   # 微调
+}
 
 TIER_PARAMS = {
     "NBA": {

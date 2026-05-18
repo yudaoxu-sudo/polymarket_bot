@@ -210,6 +210,284 @@ def build_weekly():
                     lines.append(f"📊 {tier:7s}: {s['n']}单 胜{s['win_rate']:.0f}% ROI{s['roi']:+.1f}%")
         lines.append("")
     
+    # 4.5 v9 实验组对比
+    _conn3 = _get_conn()
+    _cur3 = _conn3.cursor()
+    
+    # 本周对比 - EVER_APPROVED 去重,跟 ① APPROVED 区块逻辑一致
+    week_raw_exp = _cur3.execute("""
+        SELECT price, outcome, status, exp_status, tier, sport,
+               event_title, asset, id,
+               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_app_prod,
+               MAX(CASE WHEN exp_status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_app_exp
+        FROM candidates
+        WHERE settle_time >= ? AND settle_time < ?
+          AND outcome IN ('WIN', 'LOSS')
+          AND p_source != 'missing'
+    """, (start_iso, now_iso)).fetchall()
+    
+    # 同场比赛去重: 跟 ① APPROVED 完全一致的 EVER_APPROVED 逻辑
+    # 如果曾经 APPROVED 过 -> 选 status='APPROVED' 中 id 最小的那条(首次推送)
+    # 否则 -> 选 id 最大的那条(最新状态)
+    from collections import defaultdict as _dd_eva
+    _wgroups = _dd_eva(list)
+    for r in week_raw_exp:
+        _wgroups[(r[6], r[7])].append(r)
+    week_exp_rows = []
+    for key, records in _wgroups.items():
+        ever_app_prod = records[0][9]
+        ever_app_exp  = records[0][10]
+        # 选哪一条记录:prod 视角 - 如果曾 APPROVED 选最早 APPROVED
+        if ever_app_prod:
+            app_records = [x for x in records if x[2] == 'APPROVED']
+            chosen = min(app_records, key=lambda x: x[8])
+        else:
+            chosen = max(records, key=lambda x: x[8])
+        # 重写 status/exp_status 为 EVER_APPROVED 视角
+        status_eva = 'APPROVED' if ever_app_prod else chosen[2]
+        exp_status_eva = 'APPROVED' if ever_app_exp else chosen[3]
+        week_exp_rows.append((chosen[0], chosen[1], status_eva, exp_status_eva, chosen[4], chosen[5]))
+    
+    # 累计对比 - 同样 EVER_APPROVED 去重
+    cum_raw_exp = _cur3.execute("""
+        SELECT price, outcome, status, exp_status, tier, sport,
+               event_title, asset, id,
+               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_app_prod,
+               MAX(CASE WHEN exp_status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_app_exp
+        FROM candidates
+        WHERE outcome IN ('WIN', 'LOSS')
+          AND p_source != 'missing'
+          AND exp_status IS NOT NULL
+    """).fetchall()
+    
+    _cgroups = _dd_eva(list)
+    for r in cum_raw_exp:
+        _cgroups[(r[6], r[7])].append(r)
+    cum_exp_rows = []
+    for key, records in _cgroups.items():
+        ever_app_prod = records[0][9]
+        ever_app_exp  = records[0][10]
+        if ever_app_prod:
+            app_records = [x for x in records if x[2] == 'APPROVED']
+            chosen = min(app_records, key=lambda x: x[8])
+        else:
+            chosen = max(records, key=lambda x: x[8])
+        status_eva = 'APPROVED' if ever_app_prod else chosen[2]
+        exp_status_eva = 'APPROVED' if ever_app_exp else chosen[3]
+        cum_exp_rows.append((chosen[0], chosen[1], status_eva, exp_status_eva, chosen[4], chosen[5]))
+    _conn3.close()
+    
+    def _strat_stats(rows, use_exp=False):
+        col = 3 if use_exp else 2
+        valid = [r for r in rows if r[col] == 'APPROVED']
+        if not valid: return None
+        wins = sum(1 for r in valid if r[1] == 'WIN')
+        pnl = sum(((1-r[0])/r[0] if r[1]=='WIN' and r[0]>0 else -1.0) for r in valid)
+        return {'n': len(valid), 'wins': wins, 'losses': len(valid)-wins,
+                'pnl': pnl, 'roi': pnl/len(valid)*100, 'win_rate': wins/len(valid)*100}
+    
+    lines.append("═══ ④⁺ 实验组 vs Prod 对比 (exp_v1) ═══")
+    
+    # 本周
+    if week_exp_rows:
+        ws_prod = _strat_stats(week_exp_rows, False)
+        ws_exp = _strat_stats(week_exp_rows, True)
+        lines.append("[本周]")
+        if ws_prod:
+            flag = "✅盈" if ws_prod['roi'] > 0 else "❌亏"
+            lines.append(f"  prod: {ws_prod['n']}单 胜率{ws_prod['win_rate']:.0f}% ROI{ws_prod['roi']:+.1f}% {flag}")
+        else:
+            lines.append("  prod: 本周无 APPROVED 结算")
+        if ws_exp:
+            flag = "✅盈" if ws_exp['roi'] > 0 else "❌亏"
+            lines.append(f"  exp : {ws_exp['n']}单 胜率{ws_exp['win_rate']:.0f}% ROI{ws_exp['roi']:+.1f}% {flag}")
+        else:
+            lines.append("  exp : 本周无 APPROVED 结算")
+        if ws_prod and ws_exp:
+            diff = ws_exp['roi'] - ws_prod['roi']
+            pnl_diff = ws_exp['pnl'] - ws_prod['pnl']
+            lines.append(f"  差异: ROI{diff:+.1f}% | 单位盈亏{pnl_diff:+.2f}")
+    
+    # 累计
+    if cum_exp_rows:
+        cs_prod = _strat_stats(cum_exp_rows, False)
+        cs_exp = _strat_stats(cum_exp_rows, True)
+        lines.append("")
+        lines.append("[累计 v9 上线后]")
+        if cs_prod:
+            flag = "✅盈" if cs_prod['roi'] > 0 else "❌亏"
+            lines.append(f"  prod: {cs_prod['n']}单 ROI{cs_prod['roi']:+.1f}% {flag}")
+        if cs_exp:
+            flag = "✅盈" if cs_exp['roi'] > 0 else "❌亏"
+            lines.append(f"  exp : {cs_exp['n']}单 ROI{cs_exp['roi']:+.1f}% {flag}")
+        if cs_prod and cs_exp:
+            diff = cs_exp['roi'] - cs_prod['roi']
+            lines.append(f"  差异: ROI{diff:+.1f}% | exp {'多赚' if diff > 0 else '少赚'}")
+    
+    lines.append("")
+    
+    # 4.6 EV 兑现度诊断(校准准不准)
+    _conn4 = _get_conn()
+    _cur4 = _conn4.cursor()
+    
+    # 查 v9 上线后(2026-05-18 起)所有结算的标的,prod 和 exp 视角各算一遍
+    ev_rows = _cur4.execute("""
+        SELECT 
+            sport, tier, price, outcome,
+            status, ev,
+            exp_status, exp_ev
+        FROM candidates
+        WHERE outcome IN ('WIN', 'LOSS')
+          AND p_source != 'missing'
+          AND tier IS NOT NULL
+          AND ev IS NOT NULL
+    """).fetchall()
+    _conn4.close()
+    
+    def _ev_calibration(rows, use_exp=False):
+        """对每个 (sport, tier),算理论 EV vs 实际 ROI 偏差"""
+        from collections import defaultdict
+        status_col = 6 if use_exp else 4
+        ev_col = 7 if use_exp else 5
+        groups = defaultdict(list)
+        for r in rows:
+            if r[status_col] != 'APPROVED':
+                continue
+            groups[(r[0], r[1])].append((r[2], r[3], r[ev_col]))
+        
+        results = []
+        for (sport, tier), bucket in sorted(groups.items()):
+            n = len(bucket)
+            if n < 5:  # 样本太少不显示
+                continue
+            avg_ev = sum(b[2] for b in bucket) / n * 100
+            wins = sum(1 for b in bucket if b[1] == 'WIN')
+            roi = sum(((1-b[0])/b[0] if b[1]=='WIN' and b[0]>0 else -1.0) for b in bucket) / n * 100
+            diff = roi - avg_ev
+            if abs(diff) < 5:
+                flag = "✅ 准"
+            elif diff > 0:
+                flag = "📈 EV低估"
+            else:
+                flag = "📉 EV高估"
+            results.append((sport, tier, n, avg_ev, roi, diff, flag))
+        return results
+    
+    if ev_rows:
+        prod_cal = _ev_calibration(ev_rows, use_exp=False)
+        exp_cal  = _ev_calibration(ev_rows, use_exp=True)
+        
+        lines.append("═══ ④⁺⁺ 校准准不准 (EV 兑现度) ═══")
+        lines.append("理论EV vs 实际ROI 的偏差。准 = 校准合适;高估 = 该再调严;低估 = 可放宽")
+        lines.append("")
+        
+        if prod_cal:
+            lines.append("[prod 视角]")
+            lines.append("              单数  理论EV   实际ROI   偏差    状态")
+            for sport, tier, n, avg_ev, roi, diff, flag in prod_cal:
+                lines.append("  %-7s %-7s %3d   %+5.1f%%   %+6.1f%%   %+5.1f%%  %s" % (
+                    sport, tier, n, avg_ev, roi, diff, flag
+                ))
+            lines.append("")
+        
+        if exp_cal:
+            lines.append("[exp 视角]")
+            lines.append("              单数  理论EV   实际ROI   偏差    状态")
+            for sport, tier, n, avg_ev, roi, diff, flag in exp_cal:
+                lines.append("  %-7s %-7s %3d   %+5.1f%%   %+6.1f%%   %+5.1f%%  %s" % (
+                    sport, tier, n, avg_ev, roi, diff, flag
+                ))
+            lines.append("")
+        
+        if not prod_cal and not exp_cal:
+            lines.append("(每个 sport+tier 都不足 5 单已结算,等数据累积)")
+            lines.append("")
+    
+    # 4.7 Prod vs Exp 决策分歧表(看 4 周后能否升级 exp)
+    _conn5 = _get_conn()
+    _cur5 = _conn5.cursor()
+    split_rows = _cur5.execute("""
+        SELECT 
+            sport, tier, price, outcome,
+            status, exp_status
+        FROM candidates
+        WHERE outcome IN ('WIN', 'LOSS')
+          AND p_source != 'missing'
+          AND tier IS NOT NULL
+          AND exp_status IS NOT NULL
+    """).fetchall()
+    _conn5.close()
+    
+    if split_rows:
+        # 三组:两线都过 / 只 prod 过 / 只 exp 过
+        both = [r for r in split_rows if r[4] == 'APPROVED' and r[5] == 'APPROVED']
+        only_prod = [r for r in split_rows if r[4] == 'APPROVED' and r[5] != 'APPROVED']
+        only_exp  = [r for r in split_rows if r[4] != 'APPROVED' and r[5] == 'APPROVED']
+        
+        def _calc_roi(rows):
+            if not rows: return None
+            n = len(rows)
+            wins = sum(1 for r in rows if r[3] == 'WIN')
+            roi = sum(((1-r[2])/r[2] if r[3]=='WIN' and r[2]>0 else -1.0) for r in rows) / n * 100
+            return {'n': n, 'wins': wins, 'roi': roi}
+        
+        s_both = _calc_roi(both)
+        s_prod = _calc_roi(only_prod)
+        s_exp  = _calc_roi(only_exp)
+        
+        lines.append("═══ ④⁺⁺⁺ Prod vs Exp 决策分歧 (v9 累计) ═══")
+        lines.append("看实验组到底好不好:只有 4 周后这块数据才有价值")
+        lines.append("")
+        
+        if s_both:
+            flag = "盈" if s_both['roi'] > 0 else "亏"
+            lines.append(f"📊 两线都通过: {s_both['n']}单 胜{s_both['wins']} ROI{s_both['roi']:+.1f}% ({flag})")
+            lines.append(f"   → 两策略共识区,稳定盈利来源")
+        else:
+            lines.append("📊 两线都通过: 暂无")
+        
+        if s_prod:
+            flag = "盈" if s_prod['roi'] > 0 else "亏"
+            verdict = "✅ prod 选对" if s_prod['roi'] > 5 else ("❌ prod 选错(应该让 exp 拦)" if s_prod['roi'] < -5 else "≈ 中性")
+            lines.append(f"")
+            lines.append(f"⚠️  只 prod 通过: {s_prod['n']}单 胜{s_prod['wins']} ROI{s_prod['roi']:+.1f}% ({flag}) | {verdict}")
+            lines.append(f"   → exp 拦的这些单,prod 放了。看 exp 拦得对不对")
+        else:
+            lines.append("")
+            lines.append("⚠️  只 prod 通过: 暂无")
+        
+        if s_exp:
+            flag = "盈" if s_exp['roi'] > 0 else "亏"
+            verdict = "✅ exp 发现新机会" if s_exp['roi'] > 5 else ("❌ exp 放了垃圾" if s_exp['roi'] < -5 else "≈ 中性")
+            lines.append(f"")
+            lines.append(f"✨ 只 exp 通过: {s_exp['n']}单 胜{s_exp['wins']} ROI{s_exp['roi']:+.1f}% ({flag}) | {verdict}")
+            lines.append(f"   → prod 拦的这些单,exp 放了。看 exp 是不是发现金矿")
+        else:
+            lines.append("")
+            lines.append("✨ 只 exp 通过: 暂无")
+        
+        # 最终判定
+        if s_prod and s_exp and (s_prod['n'] + s_exp['n']) >= 20:
+            lines.append("")
+            lines.append("🎯 综合判定:")
+            prod_drag = s_prod['roi']  # prod 多选的单 ROI(正=拖累 exp)
+            exp_gain = s_exp['roi']    # exp 多选的单 ROI(正=超越 prod)
+            if exp_gain > prod_drag + 5:
+                lines.append(f"   exp 多赚 {exp_gain - prod_drag:.1f}% → 考虑升级 prod = exp")
+            elif prod_drag > exp_gain + 5:
+                lines.append(f"   prod 多赚 {prod_drag - exp_gain:.1f}% → exp 调过度,放弃")
+            else:
+                lines.append(f"   差异 {abs(exp_gain - prod_drag):.1f}%,样本不足下结论,继续观察")
+        else:
+            need = 20 - (s_prod['n'] if s_prod else 0) - (s_exp['n'] if s_exp else 0)
+            lines.append("")
+            lines.append(f"🎯 综合判定: 样本不足(再需 {need} 单分歧标的)")
+        lines.append("")
+    else:
+        lines.append("═══ ④⁺⁺⁺ Prod vs Exp 决策分歧 ═══")
+        lines.append("v9 刚上线,需要新数据累积(估计 5-25 周报后能看)")
+        lines.append("")
+    
     # 5. 参数调整建议
     lines.append("═══ ⑤ 参数调整建议 ═══")
     

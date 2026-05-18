@@ -1127,3 +1127,57 @@
   网球: WIN/LOSS 22 | REFUND 0 | 仍 PENDING 125
   NBA:  WIN/LOSS 16 | REFUND 0 | 仍 PENDING 4
   兜底: 超48h强制 REFUND 54 条
+[2026-05-18T00:00:02] 赛果回填开始
+  待回填总数 195: 网球 191, NBA 4
+  [网球] 待回填 191 条，查询 5 天 fixtures
+  [网球] 拉到 681 场比赛
+  [NBA] 待回填 4 条
+  [NBA] 拉到 4 场比赛
+  [兜底] 发现 23 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12073 | TENNIS | Adolfo Vallejo | 开赛=2026-05-15T14:00:00+00:00
+    id=12077 | TENNIS | Pablo Carreno Busta | 开赛=2026-05-15T16:00:00+00:00
+    id=12078 | TENNIS | Jaume Munar | 开赛=2026-05-15T16:00:00+00:00
+    id=12151 | TENNIS | Adolfo Vallejo | 开赛=2026-05-15T14:00:00+00:00
+    id=12157 | TENNIS | Pablo Carreno Busta | 开赛=2026-05-15T16:00:00+00:00
+    ... 还有 18 条
+[完成] 耗时 13.1s
+  网球: WIN/LOSS 94 | REFUND 0 | 仍 PENDING 97
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 4
+  兜底: 超48h强制 REFUND 23 条
+[2026-05-18T06:00:01] 赛果回填开始
+  待回填总数 148: 网球 144, NBA 4
+  [网球] 待回填 144 条，查询 4 天 fixtures
+  [网球] 拉到 472 场比赛
+  [NBA] 待回填 4 条
+  [NBA] 拉到 4 场比赛
+[完成] 耗时 9.5s
+  网球: WIN/LOSS 53 | REFUND 4 | 仍 PENDING 87
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 4
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-18T10:00:02] 赛果回填开始
+  待回填总数 91: 网球 87, NBA 4
+  [网球] 待回填 87 条，查询 4 天 fixtures
+  [网球] 拉到 472 场比赛
+  [NBA] 待回填 4 条
+  [NBA] 拉到 4 场比赛
+[完成] 耗时 9.3s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 87
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 4
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-18T20:00:01] 赛果回填开始
+  待回填总数 276: 网球 256, NBA 20
+  [网球] 待回填 256 条，查询 5 天 fixtures
+  [网球] 拉到 584 场比赛
+  [NBA] 待回填 20 条
+  [NBA] 拉到 5 场比赛
+  [兜底] 发现 38 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12113 | NBA | Thunder | 开赛=2026-05-16T04:00:00+00:00
+    id=12114 | NBA | Lakers | 开赛=2026-05-16T04:00:00+00:00
+    id=12199 | NBA | Thunder | 开赛=2026-05-16T04:00:00+00:00
+    id=12200 | NBA | Lakers | 开赛=2026-05-16T04:00:00+00:00
+    id=12201 | TENNIS | Yulia Putintseva | 开赛=2026-05-16T08:00:00+00:00
+    ... 还有 33 条
+[完成] 耗时 13.0s
+  网球: WIN/LOSS 14 | REFUND 22 | 仍 PENDING 220
+  NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 12
+  兜底: 超48h强制 REFUND 38 条

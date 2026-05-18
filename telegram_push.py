@@ -278,6 +278,47 @@ def format_report(result, bankroll, quota_info=None, health=None):
             out.append(f"{r['asset'][:18]:<18} {cents:>2}¢ Edge={r['edge']:+.0%} [{r.get('gate','')}] {src}")
         out.append("```")
 
+    # ============ v9 实验组对比 ============
+    exp_approved = result.get("exp_approved", [])
+    if approved or exp_approved:
+        # 计算重叠和分歧
+        prod_titles = {(a.get("event_title"), a.get("asset")) for a in approved}
+        exp_titles = {(a.get("event_title"), a.get("asset")) for a in exp_approved}
+        only_prod = prod_titles - exp_titles
+        only_exp = exp_titles - prod_titles
+        both = prod_titles & exp_titles
+        
+        out.append("")
+        out.append("🧪 *实验组对比 (exp_v1)*")
+        out.append(f"两线都过: {len(both)} 单 | 只 prod 通过: {len(only_prod)} 单 | 只 exp 通过: {len(only_exp)} 单")
+        out.append(f"exp 总调动: ${result.get('exp_total_bet', 0):.2f} / 敞口 {result.get('exp_total_exposure', 0):.1%}")
+        
+        # 列出 exp 独有的标的(prod 拦了但 exp 通过)
+        only_exp_items = [a for a in exp_approved if (a.get("event_title"), a.get("asset")) in only_exp]
+        if only_exp_items:
+            out.append("")
+            out.append("✨ exp 新发现 (prod 拦截):")
+            for t in only_exp_items[:5]:
+                cents = int(t["price"] * 100)
+                exp_amount = t.get("exp_bet_amount", 0)
+                exp_edge = t.get("exp_edge", 0)
+                exp_ev = t.get("exp_ev", 0)
+                out.append(f"  • {t['asset']} ({t.get('tier', '?')} · {cents}¢) "
+                           f"exp_edge={exp_edge:.1%} exp_ev={exp_ev:+.3f} "
+                           f"模拟下注 ${exp_amount:.2f}")
+        
+        # 列出 prod 独有的标的(prod 过了但 exp 拦截)
+        only_prod_items = [a for a in approved if (a.get("event_title"), a.get("asset")) in only_prod]
+        if only_prod_items:
+            out.append("")
+            out.append("⚠️ exp 拦截 (prod 通过):")
+            for t in only_prod_items[:5]:
+                cents = int(t["price"] * 100)
+                exp_gate = t.get("exp_gate", "?")
+                exp_ev = t.get("exp_ev", 0)
+                out.append(f"  • {t['asset']} ({t.get('tier', '?')} · {cents}¢) "
+                           f"exp 在 {exp_gate} 被拦 (exp_ev={exp_ev:+.3f})")
+
     return "\n".join(out)
 
 

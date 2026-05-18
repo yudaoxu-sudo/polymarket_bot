@@ -324,3 +324,26 @@ M	run.log
 M	settle.log
 M	shadow_book.db
 Your branch is up to date with 'origin/main'.
+[main 022b718] auto backup 2026-05-17 23:30
+ 5 files changed, 153 insertions(+)
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   c4dc617..022b718  HEAD -> main
+[2026-05-17 23:30:04] 推送完成
+[2026-05-18 23:30:01] 数据库已复制到项目目录
+M	__pycache__/config.cpython-38.pyc
+M	__pycache__/db_logger.cpython-38.pyc
+M	__pycache__/engine.cpython-38.pyc
+M	__pycache__/telegram_push.cpython-38.pyc
+M	config.py
+M	daily_report.log
+M	daily_report.py
+M	db_logger.py
+M	engine.py
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+M	telegram_push.py
+M	weekly.log
+M	weekly_export.py
+Your branch is up to date with 'origin/main'.
