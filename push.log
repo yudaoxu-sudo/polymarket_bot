@@ -347,3 +347,17 @@ M	telegram_push.py
 M	weekly.log
 M	weekly_export.py
 Your branch is up to date with 'origin/main'.
+[main 2b842e2] auto backup 2026-05-18 23:30
+ 16 files changed, 706 insertions(+), 51 deletions(-)
+ rewrite __pycache__/config.cpython-38.pyc (74%)
+ rewrite __pycache__/engine.cpython-38.pyc (95%)
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   022b718..2b842e2  HEAD -> main
+[2026-05-18 23:30:04] 推送完成
+[2026-05-19 23:30:01] 数据库已复制到项目目录
+M	daily_report.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.

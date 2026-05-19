@@ -1181,3 +1181,59 @@
   网球: WIN/LOSS 14 | REFUND 22 | 仍 PENDING 220
   NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 12
   兜底: 超48h强制 REFUND 38 条
+[2026-05-19T00:00:01] 赛果回填开始
+  待回填总数 384: 网球 376, NBA 8
+  [网球] 待回填 376 条，查询 5 天 fixtures
+  [网球] 拉到 610 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 5 场比赛
+  [兜底] 发现 7 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12332 | TENNIS | Adolfo Vallejo | 开赛=2026-05-16T16:00:00+00:00
+    id=12417 | TENNIS | Adolfo Vallejo | 开赛=2026-05-16T16:00:00+00:00
+    id=12477 | TENNIS | Johannus Monday | 开赛=2026-05-16T12:15:00+00:00
+    id=12478 | TENNIS | Michael Bassem Sobhy | 开赛=2026-05-16T12:15:00+00:00
+    id=12495 | TENNIS | Adolfo Vallejo | 开赛=2026-05-16T16:00:00+00:00
+    ... 还有 2 条
+[完成] 耗时 15.5s
+  网球: WIN/LOSS 166 | REFUND 25 | 仍 PENDING 185
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 8
+  兜底: 超48h强制 REFUND 7 条
+[2026-05-19T06:00:01] 赛果回填开始
+  待回填总数 294: 网球 286, NBA 8
+  [网球] 待回填 286 条，查询 5 天 fixtures
+  [网球] 拉到 771 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 5 场比赛
+  [兜底] 发现 1 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12511 | TENNIS | Adolfo Vallejo | 开赛=2026-05-16T16:10:00+00:00
+[完成] 耗时 15.0s
+  网球: WIN/LOSS 112 | REFUND 18 | 仍 PENDING 156
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 8
+  兜底: 超48h强制 REFUND 1 条
+[2026-05-19T10:00:01] 赛果回填开始
+  待回填总数 163: 网球 155, NBA 8
+  [网球] 待回填 155 条，查询 4 天 fixtures
+  [网球] 拉到 655 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 3 场比赛
+[完成] 耗时 10.3s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 155
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 8
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-19T20:00:01] 赛果回填开始
+  待回填总数 645: 网球 625, NBA 20
+  [网球] 待回填 625 条，查询 5 天 fixtures
+  [网球] 拉到 751 场比赛
+  [NBA] 待回填 20 条
+  [NBA] 拉到 4 场比赛
+  [兜底] 发现 24 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12587 | TENNIS | Elmer Moeller | 开赛=2026-05-17T08:00:00+00:00
+    id=12588 | TENNIS | Zsombor Piros | 开赛=2026-05-17T08:00:00+00:00
+    id=12591 | TENNIS | Arends/Pel | 开赛=2026-05-17T11:00:00+00:00
+    id=12592 | TENNIS | Frantzen/Haase | 开赛=2026-05-17T11:00:00+00:00
+    id=12593 | TENNIS | Bolelli/Vavassori | 开赛=2026-05-17T12:00:00+00:00
+    ... 还有 19 条
+[完成] 耗时 18.5s
+  网球: WIN/LOSS 101 | REFUND 40 | 仍 PENDING 484
+  NBA:  WIN/LOSS 12 | REFUND 0 | 仍 PENDING 8
+  兜底: 超48h强制 REFUND 24 条
