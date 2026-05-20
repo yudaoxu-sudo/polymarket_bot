@@ -1237,3 +1237,57 @@
   网球: WIN/LOSS 101 | REFUND 40 | 仍 PENDING 484
   NBA:  WIN/LOSS 12 | REFUND 0 | 仍 PENDING 8
   兜底: 超48h强制 REFUND 24 条
+[2026-05-20T00:00:02] 赛果回填开始
+  待回填总数 700: 网球 692, NBA 8
+  [网球] 待回填 692 条，查询 5 天 fixtures
+  [网球] 拉到 833 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 4 场比赛
+  [兜底] 发现 19 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12576 | TENNIS | Adolfo Vallejo | 开赛=2026-05-17T14:00:00+00:00
+    id=12595 | TENNIS | Pavlasek/Rikl | 开赛=2026-05-17T13:30:00+00:00
+    id=12596 | TENNIS | Cash/Tracy | 开赛=2026-05-17T13:30:00+00:00
+    id=12597 | TENNIS | Eikeri/Gleason | 开赛=2026-05-17T13:30:00+00:00
+    id=12598 | TENNIS | Cascino/Jacquemot | 开赛=2026-05-17T13:30:00+00:00
+    ... 还有 14 条
+[完成] 耗时 20.4s
+  网球: WIN/LOSS 321 | REFUND 10 | 仍 PENDING 361
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 8
+  兜底: 超48h强制 REFUND 19 条
+[2026-05-20T06:00:01] 赛果回填开始
+  待回填总数 408: 网球 400, NBA 8
+  [网球] 待回填 400 条，查询 4 天 fixtures
+  [网球] 拉到 1025 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 4 场比赛
+[完成] 耗时 15.4s
+  网球: WIN/LOSS 98 | REFUND 30 | 仍 PENDING 272
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 8
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-20T10:00:02] 赛果回填开始
+  待回填总数 280: 网球 272, NBA 8
+  [网球] 待回填 272 条，查询 4 天 fixtures
+  [网球] 拉到 1025 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 4 场比赛
+[完成] 耗时 14.4s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 272
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 8
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-20T20:00:01] 赛果回填开始
+  待回填总数 376: 网球 360, NBA 16
+  [网球] 待回填 360 条，查询 5 天 fixtures
+  [网球] 拉到 1056 场比赛
+  [NBA] 待回填 16 条
+  [NBA] 拉到 5 场比赛
+  [兜底] 发现 17 条开赛超48h仍 PENDING，标记为 REFUND
+    id=12601 | NBA | Lakers | 开赛=2026-05-18T04:00:00+00:00
+    id=12602 | NBA | Thunder | 开赛=2026-05-18T04:00:00+00:00
+    id=12725 | NBA | Lakers | 开赛=2026-05-18T04:00:00+00:00
+    id=12726 | NBA | Thunder | 开赛=2026-05-18T04:00:00+00:00
+    id=12727 | TENNIS | S D Prajwal Dev | 开赛=2026-05-18T05:30:00+00:00
+    ... 还有 12 条
+[完成] 耗时 17.3s
+  网球: WIN/LOSS 58 | REFUND 4 | 仍 PENDING 298
+  NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 8
+  兜底: 超48h强制 REFUND 17 条
