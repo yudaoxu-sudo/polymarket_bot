@@ -1332,3 +1332,42 @@
   网球: WIN/LOSS 41 | REFUND 0 | 仍 PENDING 270
   NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 263 条
+[2026-05-22T00:00:01] 赛果回填开始
+  待回填总数 51: 网球 51, NBA 0
+  [网球] 待回填 51 条，查询 4 天 fixtures
+  [网球] 拉到 1131 场比赛
+[完成] 耗时 11.1s
+  网球: WIN/LOSS 36 | REFUND 0 | 仍 PENDING 15
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-22T06:00:01] 赛果回填开始
+  待回填总数 33: 网球 33, NBA 0
+  [网球] 待回填 33 条，查询 4 天 fixtures
+  [网球] 拉到 1220 场比赛
+[完成] 耗时 10.6s
+  网球: WIN/LOSS 18 | REFUND 0 | 仍 PENDING 15
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-22T10:00:01] 赛果回填开始
+  待回填总数 15: 网球 15, NBA 0
+  [网球] 待回填 15 条，查询 4 天 fixtures
+  [网球] 拉到 1225 场比赛
+  [兜底] 发现 4 条开赛超48h仍 PENDING，标记为 REFUND
+    id=14075 | TENNIS | Su Jeong Jang | 开赛=2026-05-20T02:00:00+00:00
+    id=14078 | TENNIS | I Wen Wan | 开赛=2026-05-20T02:00:00+00:00
+    id=14084 | TENNIS | Ying Zhang | 开赛=2026-05-20T02:00:00+00:00
+    id=14085 | TENNIS | Tiana Tian Deng | 开赛=2026-05-20T02:00:00+00:00
+[完成] 耗时 10.7s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 15
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 4 条
+[2026-05-22T20:00:01] 赛果回填开始
+  待回填总数 23: 网球 15, NBA 8
+  [网球] 待回填 15 条，查询 4 天 fixtures
+  [网球] 拉到 934 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 5 场比赛
+[完成] 耗时 9.4s
+  网球: WIN/LOSS 4 | REFUND 0 | 仍 PENDING 11
+  NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
