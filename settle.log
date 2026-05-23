@@ -1371,3 +1371,44 @@
   网球: WIN/LOSS 4 | REFUND 0 | 仍 PENDING 11
   NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-05-23T00:00:02] 赛果回填开始
+  待回填总数 117: 网球 117, NBA 0
+  [网球] 待回填 117 条，查询 4 天 fixtures
+  [网球] 拉到 954 场比赛
+[完成] 耗时 11.4s
+  网球: WIN/LOSS 82 | REFUND 4 | 仍 PENDING 31
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-23T06:00:01] 赛果回填开始
+  待回填总数 53: 网球 53, NBA 0
+  [网球] 待回填 53 条，查询 4 天 fixtures
+  [网球] 拉到 994 场比赛
+[完成] 耗时 10.5s
+  网球: WIN/LOSS 14 | REFUND 0 | 仍 PENDING 39
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-23T10:00:01] 赛果回填开始
+  待回填总数 39: 网球 39, NBA 0
+  [网球] 待回填 39 条，查询 4 天 fixtures
+  [网球] 拉到 996 场比赛
+[完成] 耗时 10.1s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 39
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-23T20:00:01] 赛果回填开始
+  待回填总数 47: 网球 39, NBA 8
+  [网球] 待回填 39 条，查询 4 天 fixtures
+  [网球] 拉到 1006 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 5 场比赛
+  [兜底] 发现 11 条开赛超48h仍 PENDING，标记为 REFUND
+    id=14160 | TENNIS | Fritz/Tien | 开赛=2026-05-21T09:30:00+00:00
+    id=14161 | TENNIS | Arneodo/Polmans | 开赛=2026-05-21T09:30:00+00:00
+    id=14165 | TENNIS | Nellie Taraba Wallberg | 开赛=2026-05-21T08:00:00+00:00
+    id=14173 | TENNIS | Maria Martinez Vaquero | 开赛=2026-05-21T08:00:00+00:00
+    id=14200 | TENNIS | Kirkov/Stevens | 开赛=2026-05-21T09:30:00+00:00
+    ... 还有 6 条
+[完成] 耗时 10.7s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 39
+  NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 11 条
