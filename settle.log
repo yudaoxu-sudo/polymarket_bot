@@ -1412,3 +1412,44 @@
   网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 39
   NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 11 条
+[2026-05-24T00:00:02] 赛果回填开始
+  待回填总数 28: 网球 28, NBA 0
+  [网球] 待回填 28 条，查询 3 天 fixtures
+  [网球] 拉到 536 场比赛
+[完成] 耗时 6.7s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 28
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-24T06:00:01] 赛果回填开始
+  待回填总数 28: 网球 28, NBA 0
+  [网球] 待回填 28 条，查询 3 天 fixtures
+  [网球] 拉到 537 场比赛
+[完成] 耗时 7.2s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 28
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-24T10:00:01] 赛果回填开始
+  待回填总数 28: 网球 28, NBA 0
+  [网球] 待回填 28 条，查询 3 天 fixtures
+  [网球] 拉到 537 场比赛
+[完成] 耗时 7.2s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 28
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-24T20:00:02] 赛果回填开始
+  待回填总数 36: 网球 28, NBA 8
+  [网球] 待回填 28 条，查询 3 天 fixtures
+  [网球] 拉到 537 场比赛
+  [NBA] 待回填 8 条
+  [NBA] 拉到 5 场比赛
+  [兜底] 发现 20 条开赛超48h仍 PENDING，标记为 REFUND
+    id=14262 | TENNIS | Joint/Perez | 开赛=2026-05-22T10:00:00+00:00
+    id=14263 | TENNIS | Eikeri/Gleason | 开赛=2026-05-22T10:00:00+00:00
+    id=14264 | TENNIS | Dabrowski/Stefani | 开赛=2026-05-22T10:00:00+00:00
+    id=14265 | TENNIS | Alexandrova/Danilina | 开赛=2026-05-22T10:00:00+00:00
+    id=14276 | TENNIS | Dabrowski/Stefani | 开赛=2026-05-22T10:00:00+00:00
+    ... 还有 15 条
+[完成] 耗时 7.2s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 28
+  NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 20 条
