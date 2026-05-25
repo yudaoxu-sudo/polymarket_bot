@@ -1453,3 +1453,30 @@
   网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 28
   NBA:  WIN/LOSS 8 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 20 条
+[2026-05-25T00:00:01] 赛果回填开始
+  待回填总数 46: 网球 46, NBA 0
+  [网球] 待回填 46 条，查询 5 天 fixtures
+  [网球] 拉到 821 场比赛
+  [兜底] 发现 8 条开赛超48h仍 PENDING，标记为 REFUND
+    id=14370 | TENNIS | Sutjiadi/Zvonareva | 开赛=2026-05-22T15:00:00+00:00
+    id=14371 | TENNIS | Chong/Kempen | 开赛=2026-05-22T15:00:00+00:00
+    id=14400 | TENNIS | Sutjiadi/Zvonareva | 开赛=2026-05-22T15:00:00+00:00
+    id=14401 | TENNIS | Chong/Kempen | 开赛=2026-05-22T15:00:00+00:00
+    id=14406 | TENNIS | Sutjiadi/Zvonareva | 开赛=2026-05-22T15:00:00+00:00
+    ... 还有 3 条
+[完成] 耗时 11.2s
+  网球: WIN/LOSS 38 | REFUND 0 | 仍 PENDING 8
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 8 条
+[2026-05-25T06:00:01] 赛果回填开始
+  待回填总数 36: 网球 36, NBA 0
+  [网球] 待回填 36 条，查询 3 天 fixtures
+  [网球] 拉到 338 场比赛
+[完成] 耗时 5.1s
+  网球: WIN/LOSS 36 | REFUND 0 | 仍 PENDING 0
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-05-25T10:00:02] 赛果回填开始
+  无待回填记录
+[2026-05-25T20:00:01] 赛果回填开始
+  无待回填记录

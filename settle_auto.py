@@ -8,6 +8,7 @@ settle_auto.py - 自动赛果回填
 """
 import sys
 import requests
+import json
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -21,8 +22,8 @@ ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
 
 MIN_HOURS_AFTER_START = 4
 FINISHED_STATUSES = {"Finished"}
-REFUND_STATUSES = {"Walkover", "Retired", "Cancelled", "Interrupted",
-                   "Canceled", "W.O.", "Abandoned"}
+REFUND_STATUSES = {"Walkover", "Cancelled", "Canceled", "W.O.", "Abandoned"}
+RESOLVE_BY_POLYMARKET_STATUSES = {"Retired", "Interrupted"}
 
 
 # ========== 轻量名字匹配 ==========
@@ -292,6 +293,22 @@ def settle_tennis(rows):
             _update_outcome(row["id"], "REFUND", note=f"status={status}")
             refund += 1
             continue
+        if status in RESOLVE_BY_POLYMARKET_STATUSES:
+            verified = _check_polymarket_resolution(row["token_id"], row["asset"])
+            if verified in ("WIN", "LOSS"):
+                _update_outcome(row["id"], verified,
+                                note=f"POLYMARKET_RESOLVED_{status}_TO_{verified}")
+                settled += 1
+                continue
+            elif verified == "REFUND":
+                _update_outcome(row["id"], "REFUND",
+                                note=f"POLYMARKET_50_50_{status}")
+                refund += 1
+                continue
+            _update_outcome(row["id"], "REFUND",
+                            note=f"status={status}_POLYMARKET_UNREACHABLE")
+            refund += 1
+            continue
         if status not in FINISHED_STATUSES or not winner:
             still += 1
             continue
@@ -372,39 +389,88 @@ def settle_nba(rows):
 
 
 
-# ========== 48 小时兜底：长期 PENDING 标 REFUND ==========
+# ========== Polymarket 二次校验(48h 兜底前) ==========
+def _check_polymarket_resolution(token_id, asset_name):
+    """
+    用 token_id 查 Polymarket gamma API,判断真实结算。
+    返回: "WIN" / "LOSS" / "REFUND" / None
+    None = 查不到/还没结算/失败,调用方走原兜底逻辑
+    """
+    if not token_id or not asset_name:
+        return None
+    try:
+        url = f"https://gamma-api.polymarket.com/markets?clob_token_ids={token_id}&closed=true"
+        r = requests.get(url, timeout=10)
+        data = r.json()
+    except Exception as e:
+        print(f"    [Polymarket] 网络/解析失败 token={token_id[:20]}... err={e}")
+        return None
+    if not data or len(data) == 0:
+        return None
+    market = data[0]
+    if not market.get("closed"):
+        return None
+    try:
+        outcomes = json.loads(market.get("outcomes", "[]"))
+        prices = json.loads(market.get("outcomePrices", "[]"))
+    except Exception:
+        return None
+    if len(outcomes) != 2 or len(prices) != 2:
+        return None
+    if prices[0] == "0.5" and prices[1] == "0.5":
+        return "REFUND"
+    asset_lower = asset_name.lower().strip()
+    idx = None
+    for i, name in enumerate(outcomes):
+        name_lower = (name or "").lower().strip()
+        if not name_lower:
+            continue
+        if asset_lower in name_lower or name_lower in asset_lower:
+            idx = i
+            break
+    if idx is None:
+        return None
+    return "WIN" if prices[idx] == "1" else "LOSS"
+
+# ========== 48 小时兜底：长期 PENDING 标 REFUND(已加 Polymarket 校验) ==========
 def settle_timeout_pending():
     """
-    任何 PENDING 记录，如果开赛已超过 48 小时，自动标记为 REFUND。
-    处理场景：比赛取消、延期超 7 天、API 不再收录、名字严重错配。
-    REFUND 对影子 ROI 影响 = 0（不计入胜负），保持数据干净。
+    PENDING 记录如果开赛已超过 48h,先用 Polymarket 二次校验;
+    Polymarket 已结算 → 按真实结果判 WIN/LOSS/REFUND;
+    Polymarket 没结算/查不到 → 走原 REFUND 兜底。
     """
     cutoff_dt = datetime.now(timezone.utc) - timedelta(hours=48)
     cutoff_iso = cutoff_dt.isoformat()
-    
     conn = _get_conn()
     cur = conn.cursor()
     rows = cur.execute("""
-        SELECT id, sport, asset, event_title, start_time
+        SELECT id, sport, asset, event_title, start_time, token_id
         FROM candidates
         WHERE outcome = 'PENDING'
           AND start_time IS NOT NULL
           AND start_time < ?
     """, (cutoff_iso,)).fetchall()
     conn.close()
-    
     if not rows:
         return 0
-    
-    print(f"  [兜底] 发现 {len(rows)} 条开赛超48h仍 PENDING，标记为 REFUND")
-    for r in rows[:5]:
-        print(f"    id={r[0]} | {r[1]} | {r[2]} | 开赛={r[4]}")
-    if len(rows) > 5:
-        print(f"    ... 还有 {len(rows)-5} 条")
-    
+    print(f"  [兜底] 发现 {len(rows)} 条开赛超48h仍 PENDING")
+    poly_win = poly_loss = poly_refund = timeout_refund = 0
     for row in rows:
-        _update_outcome(row[0], "REFUND", note="AUTO_REFUND_TIMEOUT_48H")
-    
+        rid, sport, asset, event_title, start_time, token_id = row[0], row[1], row[2], row[3], row[4], row[5]
+        verified = _check_polymarket_resolution(token_id, asset)
+        if verified == "WIN":
+            _update_outcome(rid, "WIN", note="POLYMARKET_VERIFIED_WIN_PRE_48H")
+            poly_win += 1
+        elif verified == "LOSS":
+            _update_outcome(rid, "LOSS", note="POLYMARKET_VERIFIED_LOSS_PRE_48H")
+            poly_loss += 1
+        elif verified == "REFUND":
+            _update_outcome(rid, "REFUND", note="POLYMARKET_VERIFIED_50_50")
+            poly_refund += 1
+        else:
+            _update_outcome(rid, "REFUND", note="AUTO_REFUND_TIMEOUT_48H")
+            timeout_refund += 1
+    print(f"    Polymarket 救回: WIN {poly_win} | LOSS {poly_loss} | 真50-50 {poly_refund} | 兜底REFUND {timeout_refund}")
     return len(rows)
 
 
