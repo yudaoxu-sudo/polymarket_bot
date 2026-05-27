@@ -7,7 +7,14 @@ from config import MIN_MINUTES_BEFORE_START, MIN_POLYMARKET_VOLUME
 GAMMA_API = "https://gamma-api.polymarket.com/events"
 ET_TZ = timezone(timedelta(hours=-4))
 
-SPORT_TAGS = {"TENNIS_ATP": 864, "TENNIS_WTA": 102123, "NBA": 745}
+SPORT_TAGS = {
+    "TENNIS_ATP": ("tag_id", 864),
+    "TENNIS_WTA": ("tag_id", 102123),
+    "NBA": ("tag_id", 745),
+    "TENNIS_ATP_SERIES": ("series_id", 10365),
+    "TENNIS_WTA_SERIES": ("series_id", 10366),
+    "NBA_SERIES": ("series_id", 10345),
+}
 
 SEASONAL_KEYWORDS = ["champion", "mvp", "draft", "rookie of the year",
     "winner", "playoffs", "all-star", "western conference",
@@ -16,9 +23,9 @@ SEASONAL_KEYWORDS = ["champion", "mvp", "draft", "rookie of the year",
 
 
 def _polymarket_today_window_utc():
-    """从当前时刻往后看 30 小时（覆盖跨时区 + 次日早场）"""
+    """从当前时刻往后看 48 小时(平衡:覆盖 NBA 季后赛隔天比赛 + 控制样本膨胀)"""
     now_utc = datetime.now(timezone.utc)
-    end_utc = now_utc + timedelta(hours=30)
+    end_utc = now_utc + timedelta(hours=48)
     return now_utc, end_utc
 
 
@@ -165,8 +172,9 @@ def _extract_markets(ev):
     return []
 
 
-def _fetch_one_sport(tag_id):
-    params = {"tag_id": tag_id, "active": "true", "closed": "false", "limit": 500}
+def _fetch_one_sport(query_param):
+    param_type, param_value = query_param
+    params = {param_type: param_value, "active": "true", "closed": "false", "limit": 500}
     try:
         r = requests.get(GAMMA_API, params=params, timeout=30)
         r.raise_for_status()
@@ -176,7 +184,7 @@ def _fetch_one_sport(tag_id):
         events = [e for e in events if not e.get("ended") and not e.get("live")]
         return events
     except Exception as e:
-        raise RuntimeError(f"tag_id={tag_id} 请求失败: {e}")
+        raise RuntimeError(f"{param_type}={param_value} 请求失败: {e}")
 
 
 def fetch_polymarket_events():
@@ -184,9 +192,9 @@ def fetch_polymarket_events():
     _, end_window = _polymarket_today_window_utc()
 
     raw_events = []
-    for sport_label, tag_id in SPORT_TAGS.items():
+    for sport_label, query_param in SPORT_TAGS.items():
         sport = "TENNIS" if sport_label.startswith("TENNIS") else "NBA"
-        events = _fetch_one_sport(tag_id)
+        events = _fetch_one_sport(query_param)
         for ev in events:
             ev["_sport"] = sport
         raw_events.extend(events)
@@ -201,7 +209,14 @@ def fetch_polymarket_events():
         title = ev.get("title", "") or ""
         if not _is_real_match(title):
             continue
-        start = _parse_time(ev.get("startTime") or ev.get("startDate"))
+        markets_list = ev.get("markets", [])
+        game_start = None
+        if markets_list:
+            gst = markets_list[0].get("gameStartTime") or ""
+            if gst.endswith("+00"):
+                gst = gst + ":00"
+            game_start = gst
+        start = _parse_time(game_start or ev.get("startTime") or ev.get("startDate"))
         if not start:
             continue
         minutes_to_start = (start - now).total_seconds() / 60
