@@ -154,6 +154,12 @@ def main():
     print(f"  执行 {len(result['approved'])} 个 | "
           f"拦截 {len(result['rejected'])} 个 | "
           f"人工审查 {len(result['pending_manual'])} 个")
+    # ========== Step 6: 报警检查 (2026-05-27) ==========
+    try:
+        from alert import run_alerts
+        run_alerts(pm_event_count=len(pm_events))
+    except Exception as e:
+        print(f"  ⚠️ 报警模块异常 (不影响主流程): {e}")
 
 
 if __name__ == "__main__":
