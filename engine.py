@@ -3,7 +3,7 @@ v9 引擎:校准 + 三关筛选 + Kelly 仓位
 v9 升级: 双线打分 (prod + exp_v1),输出 exp_ 前缀的实验组字段
 """
 from config import (FEE, MIN_EDGE, MAX_EXPOSURE, CALIBRATION, TIER_PARAMS,
-                    EXPERIMENT_CALIBRATION)
+                    EXPERIMENT_CALIBRATION, EXPV2_TENNIS_MIN_EV)
 
 
 def analyze(candidates, bankroll):
@@ -23,11 +23,13 @@ def analyze(candidates, bankroll):
             continue
         prod_scored = _score_one(c, calibration_table=None)
         exp_scored  = _score_one(c, calibration_table=EXPERIMENT_CALIBRATION)
-        scored_pairs.append((prod_scored, exp_scored))
+        ev2_override = EXPV2_TENNIS_MIN_EV if c["sport"] == "TENNIS" else None
+        exp2_scored = _score_one(c, calibration_table=None, min_ev_override=ev2_override)
+        scored_pairs.append((prod_scored, exp_scored, exp2_scored))
 
     # ===== prod 线: 排序 + Kelly 敞口截断 =====
     prod_approved_raw = sorted(
-        [p for p, e in scored_pairs if p["status"] == "APPROVED"],
+        [t[0] for t in scored_pairs if t[0]["status"] == "APPROVED"],
         key=lambda x: x["alpha"], reverse=True
     )
     prod_approved_ids = set()  # 记录哪些 candidate 在 prod 线被敞口截断后保留
@@ -47,7 +49,7 @@ def analyze(candidates, bankroll):
 
     # ===== exp 线: 独立排序 + Kelly 敞口截断 =====
     exp_approved_raw = sorted(
-        [e for p, e in scored_pairs if e["status"] == "APPROVED"],
+        [t[1] for t in scored_pairs if t[1]["status"] == "APPROVED"],
         key=lambda x: x["alpha"], reverse=True
     )
     exp_approved_ids = set()
@@ -64,12 +66,28 @@ def analyze(candidates, bankroll):
             s["fraction"] = 0
             s["bet_amount"] = 0
 
+    # ===== exp_v2 线: 独立排序 + Kelly 敞口截断 =====
+    exp2_approved_raw = sorted(
+        [t[2] for t in scored_pairs if t[2]["status"] == "APPROVED"],
+        key=lambda x: x["alpha"], reverse=True
+    )
+    exp2_total = 0
+    for s in exp2_approved_raw:
+        if exp2_total + s["fraction"] <= MAX_EXPOSURE:
+            s["bet_amount"] = bankroll * s["fraction"]
+            exp2_total += s["fraction"]
+        else:
+            s["status"] = "REJECTED"
+            s["gate"] = "G4"
+            s["reason"] = "30%% 敞口已满"
+            s["fraction"] = 0
+            s["bet_amount"] = 0
+
     # ===== 合并 prod + exp 到同一 candidate dict =====
     # prod 字段保留原名,exp 字段加 exp_ 前缀
     merged_all = []
-    for prod, exp in scored_pairs:
-        m = {**prod}  # prod 字段保持原始字段名(status/ev/edge/...)
-        # exp 字段加 exp_ 前缀
+    for prod, exp, exp2 in scored_pairs:
+        m = {**prod}
         m["exp_p_calibrated"] = exp.get("p_calibrated")
         m["exp_edge"]         = exp.get("edge")
         m["exp_ev"]           = exp.get("ev")
@@ -79,6 +97,10 @@ def analyze(candidates, bankroll):
         m["exp_fraction"]     = exp.get("fraction") or 0
         m["exp_bet_amount"]   = exp.get("bet_amount") or 0
         m["exp_alpha"]        = exp.get("alpha") or 0
+        m["exp2_status"]      = exp2.get("status")
+        m["exp2_ev"]          = exp2.get("ev")
+        m["exp2_fraction"]    = exp2.get("fraction") or 0
+        m["exp2_bet_amount"]  = exp2.get("bet_amount") or 0
         merged_all.append(m)
 
     # 返回值跟旧版兼容:approved/rejected 用 prod 线划分(真实下单看这个)
@@ -101,7 +123,7 @@ def analyze(candidates, bankroll):
     }
 
 
-def _score_one(c, calibration_table=None):
+def _score_one(c, calibration_table=None, min_ev_override=None):
     """
     打分单一 candidate
     calibration_table=None 时用全局 CALIBRATION (prod 线)
@@ -151,11 +173,13 @@ def _score_one(c, calibration_table=None):
         return {**base, "status": "REJECTED", "gate": "G2",
                 "reason": f"Edge {edge:.1%} < {int(MIN_EDGE*100)}%"}
 
-    # G3 EV
-    if not tier or ev < tier["min_ev"]:
-        min_ev_str = tier["min_ev"] if tier else "?"
+    # G3 EV (exp_v2 可覆盖 min_ev; prod/exp_v1 不传 override 时行为不变)
+    eff_min_ev = tier["min_ev"] if tier else 999
+    if min_ev_override and tier_name in min_ev_override:
+        eff_min_ev = min_ev_override[tier_name]
+    if not tier or ev < eff_min_ev:
         return {**base, "status": "REJECTED", "gate": "G3",
-                "reason": f"EV {ev:+.3f} < 门槛 {min_ev_str}"}
+                "reason": f"EV {ev:+.3f} < 门槛 {eff_min_ev}"}
 
     # Kelly 仓位
     if b <= 0:

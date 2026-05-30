@@ -208,7 +208,7 @@ def build_report():
     _cur3 = _conn3.cursor()
     exp_rows = _cur3.execute("""
         SELECT 
-            price, outcome, status, exp_status, tier
+            price, outcome, status, exp_status, tier, exp2_status
         FROM candidates
         WHERE settle_time >= ?
           AND settle_time < ?
@@ -251,6 +251,31 @@ def build_report():
             lines.append(f"  exp  : {exp_s['n']}单 ROI{exp_s['roi']:+.1f}% | prod 无 APPROVED")
         lines.append("")
     
+    # ============ exp_v2 实验组对比 (2026-05-30) ============
+    # exp_v2 字段从上线时刻起才写库, 头几天会显示数据积累中
+    if exp_rows:
+        def _calc_exp2(rows):
+            valid = [r for r in rows if r[5] == "APPROVED"]  # r[5] = exp2_status
+            if not valid:
+                return None
+            wins = sum(1 for r in valid if r[1] == "WIN")
+            pnl = sum(((1-r[0])/r[0] if r[1]=="WIN" and r[0]>0 else -1.0) for r in valid)
+            return {"n": len(valid), "wins": wins,
+                    "pnl": pnl, "roi": pnl/len(valid)*100 if valid else 0,
+                    "win_rate": wins/len(valid)*100 if valid else 0}
+        prod_s2 = _calc_one_strategy(exp_rows, use_exp=False)
+        exp2_s = _calc_exp2(exp_rows)
+        lines.append("【🧪 实验组对比 (exp_v2)】TENNIS门槛调整")
+        if exp2_s and prod_s2:
+            d_roi = exp2_s["roi"] - prod_s2["roi"]
+            f2 = "✅盈" if exp2_s["roi"] > 0 else "❌亏"
+            lines.append(f"  prod : {prod_s2['n']}单 ROI{prod_s2['roi']:+.1f}%")
+            lines.append(f"  exp2 : {exp2_s['n']}单 胜{exp2_s['wins']} ROI{exp2_s['roi']:+.1f}% {f2}")
+            lines.append(f"  差异 : ROI{d_roi:+.1f}%")
+        else:
+            lines.append("  (exp_v2 数据积累中, 上线后新单结算才显示)")
+        lines.append("")
+
     # ============ 累计数据 ============
     # ============ 累计 APPROVED 战绩（v8.7 新增）============
     # 用独立连接，避免主连接早已关闭

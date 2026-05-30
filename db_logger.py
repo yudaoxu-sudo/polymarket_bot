@@ -65,7 +65,11 @@ def init_db():
             exp_status       TEXT,
             exp_gate         TEXT,
             exp_bet_amount   REAL,
-            exp_fraction     REAL
+            exp_fraction     REAL,
+            exp2_status      TEXT,
+            exp2_ev          REAL,
+            exp2_fraction    REAL,
+            exp2_bet_amount  REAL
         )
     """)
     cur.execute("CREATE INDEX IF NOT EXISTS idx_run_ts ON candidates(run_timestamp)")
@@ -116,8 +120,9 @@ def log_run(result, run_timestamp=None):
                 fraction, alpha, bet_amount, status, gate, reason,
                 best_bid, best_ask, spread, liquidity, slug,
                 exp_p_calibrated, exp_edge, exp_ev, exp_status, exp_gate,
-                exp_bet_amount, exp_fraction
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                exp_bet_amount, exp_fraction,
+                exp2_status, exp2_ev, exp2_fraction, exp2_bet_amount
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, rows)
         conn.commit()
         conn.close()
@@ -169,6 +174,11 @@ def _build_row(s, run_timestamp, status):
         s.get("exp_gate"),
         float(s["exp_bet_amount"]) if s.get("exp_bet_amount") is not None else None,
         float(s["exp_fraction"]) if s.get("exp_fraction") is not None else None,
+        # exp_v2 实验组字段
+        s.get("exp2_status"),
+        float(s["exp2_ev"]) if s.get("exp2_ev") is not None else None,
+        float(s["exp2_fraction"]) if s.get("exp2_fraction") is not None else None,
+        float(s["exp2_bet_amount"]) if s.get("exp2_bet_amount") is not None else None,
     )
 
 

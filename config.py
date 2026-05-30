@@ -42,6 +42,13 @@ EXPERIMENT_CALIBRATION = {
     ("TENNIS", "stable"):-0.03,   # 微调
 }
 
+# ============ 实验组 (exp_v2) - 2026-05-30 上线 ============
+# 仅调整 TENNIS 的 G3 min_ev 门槛 (deep 收紧/mid 放宽), 校准沿用 prod 全局值, NBA 不动
+# 单一变量实验: 只测门槛, 不测校准. 影子线, 不影响真实下单.
+# 回测来源: pre_v9 历史; 新 regime 待 30 单验证后再决定是否升级 prod
+EXPV2_VERSION = "exp_v2"
+EXPV2_TENNIS_MIN_EV = {"deep": 0.10, "mid": 0.04, "stable": 0.025}
+
 TIER_PARAMS = {
     "NBA": {
         "deep":   {"lo": 0.15, "hi": 0.40, "min_ev": 0.08, "k": 0.14, "cap": 0.04},
