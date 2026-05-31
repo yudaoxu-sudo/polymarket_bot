@@ -98,6 +98,7 @@ def analyze(candidates, bankroll):
         m["exp_bet_amount"]   = exp.get("bet_amount") or 0
         m["exp_alpha"]        = exp.get("alpha") or 0
         m["exp2_status"]      = exp2.get("status")
+        m["exp2_gate"]        = exp2.get("gate")
         m["exp2_ev"]          = exp2.get("ev")
         m["exp2_fraction"]    = exp2.get("fraction") or 0
         m["exp2_bet_amount"]  = exp2.get("bet_amount") or 0
