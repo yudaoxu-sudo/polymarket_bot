@@ -529,3 +529,22 @@ M	run.log
 M	settle.log
 M	shadow_book.db
 Your branch is up to date with 'origin/main'.
+[main 2facb65] auto backup 2026-06-02 23:30
+ 11 files changed, 262 insertions(+)
+ create mode 100644 __pycache__/fills_sync.cpython-38.pyc
+ create mode 100644 __pycache__/real_fill_report.cpython-38.pyc
+ create mode 100644 crontab.bak_20260602_1200
+ create mode 100644 fills_sync.log
+ create mode 100644 fills_sync.py
+ create mode 100644 real_fill_report.py
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   e8c9d72..2facb65  HEAD -> main
+[2026-06-02 23:30:05] 推送完成
+[2026-06-03 23:30:01] 数据库已复制到项目目录
+M	daily_report.log
+M	fills_sync.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.
