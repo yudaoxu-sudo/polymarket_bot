@@ -146,8 +146,39 @@ def main():
 
     # ========== Step 5: 推送 ==========
     print("Step 5: 推送 Telegram...")
-    report = format_report(result, BANKROLL, odds_quota, health=health)
-    send(report)
+    # ===== 推送去重 (2026-06-04): 同标的当天只推一次, 写库在前不受影响 =====
+    import sqlite3 as _sq, datetime as _dt
+    _today = _dt.datetime.now().strftime("%Y-%m-%d")
+    _approved = result.get("approved", [])
+    _new, _supp = [], []
+    try:
+        _db = _sq.connect("/root/polymarket_data/shadow_book.db"); _cur = _db.cursor()
+        for _a in _approved:
+            _tk = str(_a.get("token_id") or "")
+            _cur.execute("SELECT MAX(pushed_at) FROM candidates WHERE token_id=? AND pushed_at IS NOT NULL", (_tk,))
+            _lp = _cur.fetchone()[0]
+            if _lp and _lp[:10] == _today:
+                _supp.append(_a)
+            else:
+                _new.append(_a)
+        _result_new = dict(result); _result_new["approved"] = _new
+        if _new:
+            report = format_report(_result_new, BANKROLL, odds_quota, health=health)
+            if _supp:
+                report += f"\n\n(\u53e6\u6709 {len(_supp)} \u4e2a\u4eca\u65e5\u5df2\u63a8\u9001, \u4e0d\u91cd\u590d)"
+            send(report)
+            _now = _dt.datetime.now().isoformat()
+            for _a in _new:
+                _tk = str(_a.get("token_id") or "")
+                _cur.execute("UPDATE candidates SET pushed_at=? WHERE id=(SELECT id FROM candidates WHERE token_id=? AND run_timestamp LIKE ? ORDER BY run_timestamp DESC LIMIT 1)", (_now, _tk, _today+"%"))
+            _db.commit()
+        else:
+            send(f"\u2139\ufe0f \u672c\u8f6e\u65e0\u65b0\u6807\u7684\uff08{len(_supp)} \u4e2a\u4eca\u65e5\u5df2\u63a8\u9001\u8fc7\uff09")
+        _db.close()
+    except Exception as _e:
+        print(f"  \u26a0\ufe0f \u63a8\u9001\u53bb\u91cd\u5f02\u5e38\uff0c\u56de\u9000\u6574\u4efd\u63a8\u9001: {_e}")
+        report = format_report(result, BANKROLL, odds_quota, health=health)
+        send(report)
 
     elapsed = (datetime.now() - start_time).total_seconds()
     print(f"[完成] 耗时 {elapsed:.1f}s")
