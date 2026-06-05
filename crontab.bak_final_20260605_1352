@@ -1,0 +1,30 @@
+*/5 * * * * flock -xn /tmp/stargate.lock -c '/usr/local/qcloud/stargate/admin/start.sh > /dev/null 2>&1 &'*/5 * * * * flock -xn /tmp/stargate.lock -c '/usr/local/qcloud/stargate/admin/start.sh > /dev/null 2>&1 &'
+
+0 8 * * * cd /root/polymarket_bot && /usr/bin/python3 daily_report.py >> daily_report.log 2>&1
+0 20 * * * cd /root/polymarket_bot && /usr/bin/python3 settle_auto.py >> settle.log 2>&1
+0 0 * * * cd /root/polymarket_bot && /usr/bin/python3 settle_auto.py >> settle.log 2>&1
+0 6 * * * cd /root/polymarket_bot && /usr/bin/python3 settle_auto.py >> settle.log 2>&1
+0 10 * * * cd /root/polymarket_bot && /usr/bin/python3 settle_auto.py >> settle.log 2>&1
+5 8 * * 1 cd /root/polymarket_bot && /usr/bin/python3 weekly_export.py >> weekly.log 2>&1
+30 23 * * * /root/polymarket_bot/auto_push.sh >> /root/polymarket_bot/push.log 2>&1
+15 0,6,10,20 * * * cd /root/polymarket_bot && /usr/bin/python3 fills_sync.py >> fills_sync.log 2>&1
+10 8 * * 1 cd /root/polymarket_bot && /usr/bin/python3 real_fill_report.py >> real_fill_report.log 2>&1
+0 08 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 09 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 10 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 11 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 12 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 13 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 14 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 15 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 16 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 17 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 18 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 19 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 20 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 21 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 22 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 23 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+0 00 * * * cd /root/polymarket_bot && /usr/bin/python3 main.py >> run.log 2>&1
+2 8-23,0 * * * cd /root/polymarket_bot && /root/polymarket_bot/.venv-clob/bin/python auto_trade.py --dry-run >> auto_trade.log 2>&1
+*/30 * * * * cd /root/polymarket_bot && /root/polymarket_bot/.venv-clob/bin/python fills_notify.py >> /root/polymarket_bot/fills_notify.log 2>&1

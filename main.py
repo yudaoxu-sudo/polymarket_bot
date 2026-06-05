@@ -173,7 +173,41 @@ def main():
                 _cur.execute("UPDATE candidates SET pushed_at=? WHERE id=(SELECT id FROM candidates WHERE token_id=? AND run_timestamp LIKE ? ORDER BY run_timestamp DESC LIMIT 1)", (_now, _tk, _today+"%"))
             _db.commit()
         else:
-            send(f"\u2139\ufe0f \u672c\u8f6e\u65e0\u65b0\u6807\u7684\uff08{len(_supp)} \u4e2a\u4eca\u65e5\u5df2\u63a8\u9001\u8fc7\uff09")
+            # 无新 APPROVED 时发送轻量心跳摘要；只读 DB，不改变策略与写库结果
+            try:
+                _cur.execute("SELECT MAX(run_timestamp) FROM candidates")
+                _last_run = _cur.fetchone()[0]
+                _cur.execute("SELECT COUNT(*) FROM candidates WHERE run_timestamp=?", (_last_run,))
+                _total_candidates = _cur.fetchone()[0]
+                _cur.execute("SELECT status, COUNT(*) FROM candidates WHERE run_timestamp=? GROUP BY status", (_last_run,))
+                _status_counts = {str(_r[0]): int(_r[1]) for _r in _cur.fetchall()}
+                _cur.execute("SELECT COALESCE(gate, 'NO_GATE'), COUNT(*) FROM candidates WHERE run_timestamp=? AND status='REJECTED' GROUP BY COALESCE(gate, 'NO_GATE') ORDER BY COUNT(*) DESC", (_last_run,))
+                _gate_counts = {str(_r[0]): int(_r[1]) for _r in _cur.fetchall()}
+
+                _pending_n = _status_counts.get("PENDING_MANUAL", 0)
+                _rejected_n = _status_counts.get("REJECTED", 0)
+                _approved_n = _status_counts.get("APPROVED", 0)
+                _days_left = (health.get("api_tennis") or {}).get("days_left")
+
+                _gate_text = ", ".join(f"{_g}:{_n}" for _g, _n in _gate_counts.items()) or "无"
+                _heartbeat = [
+                    "ℹ️ 本轮无新 APPROVED",
+                    f"本轮：{_last_run}",
+                    f"候选总数：{_total_candidates}",
+                    f"待人工审查：{_pending_n}",
+                    f"已拦截：{_rejected_n}",
+                    f"拒因分布：{_gate_text}",
+                    f"今日已推送过：{len(_supp)}",
+                ]
+                if _approved_n:
+                    _heartbeat.append(f"本轮 APPROVED：{_approved_n}（均已推送过）")
+                if _days_left is not None:
+                    _heartbeat.append(f"API-Tennis：剩 {_days_left} 天")
+
+                send("\n".join(_heartbeat))
+            except Exception as _hb_e:
+                print(f"  ⚠️ 心跳摘要生成失败，回退简单提示: {_hb_e}")
+                send(f"ℹ️ 本轮无新标的（{len(_supp)} 个今日已推送过）")
         _db.close()
     except Exception as _e:
         print(f"  \u26a0\ufe0f \u63a8\u9001\u53bb\u91cd\u5f02\u5e38\uff0c\u56de\u9000\u6574\u4efd\u63a8\u9001: {_e}")
@@ -185,7 +219,19 @@ def main():
     print(f"  执行 {len(result['approved'])} 个 | "
           f"拦截 {len(result['rejected'])} 个 | "
           f"人工审查 {len(result['pending_manual'])} 个")
-    # ========== Step 6: 报警检查 (2026-05-27) ==========
+    # ========== Step 6: 触发自动下单 (2026-06-05 速度优先: 推送完立刻下单, 在报警之前) ==========
+    try:
+        import subprocess as _sp
+        _logf = open("/root/polymarket_bot/auto_trade.log", "a")
+        _sp.run(["/root/polymarket_bot/.venv-clob/bin/python",
+                 "/root/polymarket_bot/auto_trade.py", "--execute"],
+                cwd="/root/polymarket_bot", timeout=120,
+                stdout=_logf, stderr=_sp.STDOUT)
+        _logf.close()
+        print("  ✓ 已触发自动下单")
+    except Exception as _e7:
+        print(f"  ⚠️ 自动下单触发异常(不影响主流程): {_e7}")
+    # ========== Step 7: 报警检查 (2026-05-27, 挪到下单后) ==========
     try:
         from alert import run_alerts
         run_alerts(pm_event_count=len(pm_events))

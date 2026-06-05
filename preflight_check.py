@@ -31,7 +31,7 @@ def main():
     except Exception as e:
         print(f"✗ 余额/授权查询失败(可能未approve): {e}")
     try:
-        o=c.get_orders(); print(f"✓ 当前挂单: {len(o) if o else 0} 个")
+        o=c.get_open_orders(); print(f"✓ 当前挂单: {len(o) if o else 0} 个")
     except Exception as e:
         print(f"✗ 挂单查询失败(不致命): {e}")
     print("\n===== 自检完成(全程只读,未下单) =====")

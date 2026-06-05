@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""
+auto_trade.py
+
+Read-only automatic trading planner for Polymarket CLOB.
+
+Current mode:
+- no private key
+- no signing
+- no order submission
+- no DB writes
+- only plans the latest run's APPROVED candidates
+"""
+
+import argparse
+import sqlite3
+from dataclasses import dataclass
+
+from py_clob_client_v2.client import ClobClient
+from py_clob_client_v2.constants import POLYGON
+
+
+DB = "/root/polymarket_data/shadow_book.db"
+HOST = "https://clob.polymarket.com"
+
+MIN_ORDER_USD = 5.0
+# A方案(用户2026-06-05确认): 纯执行, 照推送价挂maker限价单, 无drift/spread过滤、无熔断。
+# 仅做 min(db_price, ask) 封顶(防意外吃单/保证maker) + tick对齐(保证能挂进)。
+
+
+@dataclass
+class Plan:
+    row: sqlite3.Row
+    bid: float
+    ask: float
+    spread: float
+    tick: float
+    size: float
+    limit_price: float
+
+
+def load_latest_approved():
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    cur = con.cursor()
+
+    cur.execute("SELECT MAX(run_timestamp) FROM candidates")
+    latest_run = cur.fetchone()[0]
+
+    cur.execute(
+        """
+        SELECT id, run_timestamp, sport, event_title, asset, token_id, price,
+               bet_amount, p_calibrated, ev, edge, tier, slug, start_time, outcome
+        FROM candidates
+        WHERE run_timestamp=?
+          AND status='APPROVED'
+          AND token_id IS NOT NULL
+          AND token_id != ''
+        ORDER BY id
+        """,
+        (latest_run,),
+    )
+    rows = cur.fetchall()
+    con.close()
+    return latest_run, rows
+
+
+def current_market(client, token_id):
+    bid = float(client.get_price(token_id, "BUY")["price"])
+    ask = float(client.get_price(token_id, "SELL")["price"])
+    spread = float(client.get_spread(token_id)["spread"])
+    tick = float(client.get_tick_size(token_id))
+    return bid, ask, spread, tick
+
+
+def build_plans(rows):
+    client = ClobClient(HOST, chain_id=POLYGON)
+    seen = set()
+    plans = []
+    skips = []
+
+    for row in rows:
+        token = str(row["token_id"])
+
+        if token in seen:
+            skips.append((row, "duplicate token in latest APPROVED"))
+            continue
+        seen.add(token)
+
+        db_price = float(row["price"])
+        amount = float(row["bet_amount"] or 0)
+
+        if amount < MIN_ORDER_USD:
+            skips.append((row, f"bet_amount ${amount:.2f} < min ${MIN_ORDER_USD:.2f}"))
+            continue
+
+        try:
+            bid, ask, spread, tick = current_market(client, token)
+        except Exception as exc:
+            skips.append((row, f"no current CLOB book/price: {type(exc).__name__} {exc}"))
+            continue
+
+        # A方案: maker限价 = min(推送价, ask), 防意外吃单; 再按tick对齐保证能挂进
+        limit_price = min(db_price, ask)
+        if tick and tick > 0:
+            limit_price = round(limit_price / tick) * tick
+            if limit_price > ask:  # 对齐后若超过ask, 压回不超ask的最近tick
+                limit_price = int(ask / tick) * tick
+            limit_price = round(limit_price, 6)
+        if limit_price <= 0:
+            skips.append((row, "invalid limit price"))
+            continue
+
+        size = amount / limit_price if limit_price > 0 else 0
+        if size <= 0:
+            skips.append((row, "invalid derived size"))
+            continue
+
+        plans.append(
+            Plan(
+                row=row,
+                bid=bid,
+                ask=ask,
+                spread=spread,
+                tick=tick,
+                size=size,
+                limit_price=limit_price,
+            )
+        )
+
+    return plans, skips
+
+
+def print_report(latest_run, rows, plans, skips):
+    print("=== AUTO TRADE DRY-RUN ===")
+    print("mode: read-only | no key | no signing | no order submission | no DB writes")
+    print(f"latest_run: {latest_run}")
+    print(f"approved rows: {len(rows)}")
+    print(f"plans: {len(plans)} | skips: {len(skips)}")
+
+    if plans:
+        print("\n=== WOULD PLACE BUY LIMIT ORDERS ===")
+        for idx, plan in enumerate(plans, 1):
+            row = plan.row
+            amount = float(row["bet_amount"] or 0)
+            print()
+            print(f"#{idx} candidate_id={row['id']} {row['asset']} | {row['sport']} | {row['tier']}")
+            print(f"event: {row['event_title']}")
+            print(f"slug: {row['slug']}")
+            print(f"token_id: {row['token_id']}")
+            print(
+                f"db_price={float(row['price']):.3f} | "
+                f"bid={plan.bid:.3f} ask={plan.ask:.3f} "
+                f"spread={plan.spread:.3f} tick={plan.tick}"
+            )
+            print(f"BUY size={plan.size:.4f} shares @ limit {plan.limit_price:.3f} | amount=${amount:.2f}")
+            print(
+                f"p_calibrated={float(row['p_calibrated']):.3f} "
+                f"ev={float(row['ev']):+.3f} edge={float(row['edge']):.1%}"
+            )
+    else:
+        print("\n=== NO ORDERS WOULD BE PLANNED ===")
+
+    if skips:
+        print("\n=== SKIPS ===")
+        for row, reason in skips:
+            print(
+                f"- candidate_id={row['id']} {row['asset']} | "
+                f"db_price={float(row['price']):.3f} | "
+                f"amount=${float(row['bet_amount'] or 0):.2f} | {reason}"
+            )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true", default=True)
+    parser.add_argument("--execute", action="store_true")
+    args = parser.parse_args()
+
+    if args.execute:
+        raise SystemExit("execute mode is disabled in this version")
+
+    latest_run, rows = load_latest_approved()
+    plans, skips = build_plans(rows)
+    print_report(latest_run, rows, plans, skips)
+
+
+if __name__ == "__main__":
+    main()

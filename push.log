@@ -563,3 +563,22 @@ M	run.log
 M	settle.log
 M	shadow_book.db
 Your branch is up to date with 'origin/main'.
+[main 10ba0a0] auto backup 2026-06-04 23:30
+ 11 files changed, 278 insertions(+), 2 deletions(-)
+ create mode 100644 __pycache__/preflight_check.cpython-38.pyc
+ create mode 100644 crontab.bak_20260604_2020
+ create mode 100644 preflight_check.py
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   147a125..10ba0a0  HEAD -> main
+[2026-06-04 23:30:07] 推送完成
+[2026-06-05 23:30:02] 数据库已复制到项目目录
+M	__pycache__/main.cpython-38.pyc
+M	daily_report.log
+M	fills_sync.log
+M	main.py
+M	preflight_check.py
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.

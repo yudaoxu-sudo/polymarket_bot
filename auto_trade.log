@@ -1,0 +1,156 @@
+=== AUTO TRADE DRY-RUN ===
+mode: read-only | no key | no signing | no order submission | no DB writes
+latest_run: 2026-06-04T23:43:49
+approved rows: 0
+plans: 0 | skips: 0
+
+=== NO ORDERS WOULD BE PLANNED ===
+=== AUTO TRADE DRY-RUN ===
+mode: read-only | no key | no signing | no order submission | no DB writes
+latest_run: 2026-06-05T00:00:13
+approved rows: 1
+plans: 0 | skips: 1
+
+=== NO ORDERS WOULD BE PLANNED ===
+
+=== SKIPS ===
+- candidate_id=20264 Tyra Caterina Grant | db_price=0.795 | amount=$30.00 | stale price: ask 0.930 > db 0.795 by 0.135
+=== AUTO TRADE DRY-RUN ===
+mode: read-only | no key | no signing | no order submission | no DB writes
+latest_run: 2026-06-05T08:00:09
+approved rows: 0
+plans: 0 | skips: 0
+
+=== NO ORDERS WOULD BE PLANNED ===
+=== AUTO TRADE DRY-RUN ===
+mode: read-only | no key | no signing | no order submission | no DB writes
+latest_run: 2026-06-05T09:00:09
+approved rows: 1
+plans: 1 | skips: 0
+
+=== WOULD PLACE BUY LIMIT ORDERS ===
+
+#1 candidate_id=20390 Rina Saigo | TENNIS | mid
+event: ITF Wuning: Rina Saigo vs Sonja Zhiyenbayeva
+slug: itf-saigo-zhiyenb-2026-06-05
+token_id: 40730236833482437621370278029818563846803115624282182677949754645128472135725
+db_price=0.605 | bid=0.600 ask=0.610 spread=0.010 tick=0.01
+BUY size=17.2768 shares @ limit 0.610 | amount=$10.54
+p_calibrated=0.668 ev=+0.063 edge=10.4%
+=== AUTO TRADE DRY-RUN ===
+mode: read-only | no key | no signing | no order submission | no DB writes
+latest_run: 2026-06-05T10:00:09
+approved rows: 2
+plans: 1 | skips: 1
+
+=== WOULD PLACE BUY LIMIT ORDERS ===
+
+#1 candidate_id=20490 Rina Saigo | TENNIS | mid
+event: ITF Wuning: Rina Saigo vs Sonja Zhiyenbayeva
+slug: itf-saigo-zhiyenb-2026-06-05
+token_id: 40730236833482437621370278029818563846803115624282182677949754645128472135725
+db_price=0.605 | bid=0.600 ask=0.610 spread=0.010 tick=0.01
+BUY size=17.2768 shares @ limit 0.610 | amount=$10.54
+p_calibrated=0.668 ev=+0.063 edge=10.4%
+
+=== SKIPS ===
+- candidate_id=20491 Lucia Bronzetti | db_price=0.460 | amount=$26.66 | stale price: ask 0.710 > db 0.460 by 0.250
+=== AUTO TRADE DRY-RUN ===
+mode: read-only | no key | no signing | no order submission | no DB writes
+latest_run: 2026-06-05T11:00:09
+approved rows: 1
+plans: 1 | skips: 0
+
+=== WOULD PLACE BUY LIMIT ORDERS ===
+
+#1 candidate_id=20578 Rina Saigo | TENNIS | mid
+event: ITF Wuning: Rina Saigo vs Sonja Zhiyenbayeva
+slug: itf-saigo-zhiyenb-2026-06-05
+token_id: 40730236833482437621370278029818563846803115624282182677949754645128472135725
+db_price=0.605 | bid=0.600 ask=0.610 spread=0.010 tick=0.01
+BUY size=17.2768 shares @ limit 0.610 | amount=$10.54
+p_calibrated=0.668 ev=+0.063 edge=10.4%
+=== AUTO TRADE DRY-RUN ===
+mode: read-only | no key | no signing | no order submission | no DB writes
+latest_run: 2026-06-05T12:00:09
+approved rows: 0
+plans: 0 | skips: 0
+
+=== NO ORDERS WOULD BE PLANNED ===
+=== AUTO TRADE DRY-RUN ===
+mode: read-only | no key | no signing | no order submission | no DB writes
+latest_run: 2026-06-05T13:00:10
+approved rows: 0
+plans: 0 | skips: 0
+
+=== NO ORDERS WOULD BE PLANNED ===
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 13:51 ===
+latest_run: 2026-06-05T13:51:39 | APPROVED: 0
+plans: 0 | skips: 0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 14:00 ===
+latest_run: 2026-06-05T14:00:10 | APPROVED: 0
+plans: 0 | skips: 0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 14:07 ===
+latest_run: 2026-06-05T14:07:29
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 15:00 ===
+latest_run: 2026-06-05T15:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 16:00 ===
+latest_run: 2026-06-05T16:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 17:00 ===
+latest_run: 2026-06-05T17:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Montsi/Schalkwyk | TENNIS/mid | Centurion 2 (Doubles): Azkara/Dura
+   db_price=0.470 ask=0.910 -> limit=0.470
+   BUY size=20.13 @ 0.470 = $9.46 | ev=+0.076
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x180019218367bff202dc5822e1f9edfe81e96bfd704cad1060d2a29fc33354c2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 18:00 ===
+latest_run: 2026-06-05T18:00:10
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Azkara/Duran | TENNIS/deep | Centurion 2 (Doubles): Azkara/Dura
+   db_price=0.310 ask=0.530 -> limit=0.310
+   BUY size=20.42 @ 0.310 = $6.33 | ev=+0.104
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfa348d55f749544cf8ad3d8b1ebe19e0e6286113d9e8563d5d6d9a56bf9e260a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 19:00 ===
+latest_run: 2026-06-05T19:00:10
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 20:00 ===
+latest_run: 2026-06-05T20:00:10
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 21:00 ===
+latest_run: 2026-06-05T21:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 22:00 ===
+latest_run: 2026-06-05T22:00:10
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-05 23:00 ===
+latest_run: 2026-06-05T23:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
