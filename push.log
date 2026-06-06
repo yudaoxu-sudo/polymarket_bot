@@ -582,3 +582,40 @@ M	run.log
 M	settle.log
 M	shadow_book.db
 Your branch is up to date with 'origin/main'.
+[main b80fa18] auto backup 2026-06-05 23:30
+ 31 files changed, 1993 insertions(+), 3 deletions(-)
+ create mode 100644 .gitignore
+ create mode 100644 __pycache__/auto_trade.cpython-311.pyc
+ create mode 100644 __pycache__/clob_check.cpython-311.pyc
+ create mode 100644 __pycache__/config.cpython-311.pyc
+ create mode 100644 __pycache__/derive_creds.cpython-311.pyc
+ create mode 100644 __pycache__/fills_notify.cpython-311.pyc
+ create mode 100644 __pycache__/save_creds.cpython-311.pyc
+ create mode 100644 __pycache__/telegram_push.cpython-311.pyc
+ create mode 100644 auto_trade.log
+ create mode 100644 auto_trade.py
+ create mode 100644 auto_trade.py.bak2_20260605_1335
+ create mode 100644 auto_trade.py.bak_20260605_1117
+ create mode 100644 auto_trade.py.bak_20260605_1315
+ create mode 100644 clob_check.py
+ create mode 100644 crontab.bak_20260605_1336
+ create mode 100644 crontab.bak_final_20260605_1352
+ create mode 100644 derive_creds.py
+ create mode 100644 fills_notify.log
+ create mode 100644 fills_notify.py
+ create mode 100644 main.py.bak_autotrade_20260605_1349
+ create mode 100644 main.py.bak_reorder_20260605_1405
+ create mode 100644 save_creds.py
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   10ba0a0..b80fa18  HEAD -> main
+[2026-06-05 23:30:06] 推送完成
+[2026-06-06 23:30:01] 数据库已复制到项目目录
+M	auto_trade.log
+M	daily_report.log
+M	fills_notify.log
+M	fills_sync.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.
