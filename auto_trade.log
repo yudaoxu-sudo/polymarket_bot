@@ -280,3 +280,330 @@ latest_run: 2026-06-06T23:00:10
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 00:00 ===
+latest_run: 2026-06-07T00:00:10
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 08:00 ===
+latest_run: 2026-06-07T08:00:09
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Barbora Krejcikova | TENNIS/mid | Libema Open: Barbora Krejcikova vs
+   db_price=0.540 ask=0.850 -> limit=0.540
+   BUY size=50.0 @ 0.540 = $27.00 | ev=+0.221
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd4d08554953007b80dba7609b1ae533fb270a9c55cdc9b1e4e22676639ed4687', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Yibing Wu | TENNIS/stable | Libema Open: Thijs Boogaard vs Yib
+   db_price=0.640 ask=0.780 -> limit=0.640
+   BUY size=18.13 @ 0.640 = $11.61 | ev=+0.046
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x304e6aa8b0da674098848217878b757baac29fbc2772492941ade8412a0ac768', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Clara Tauson | TENNIS/mid | Libema Open: Mia Pohankova vs Clar
+   db_price=0.470 ask=0.720 -> limit=0.470
+   BUY size=57.45 @ 0.470 = $27.00 | ev=+0.221
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x29ace4ae5fe163639ecbb598e6cbb0cb47346e032bc5d2929b24091616b5a71f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 09:00 ===
+latest_run: 2026-06-07T09:00:09
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Barbora Krejcikova | TENNIS/stable | Libema Open: Barbora Krejcikova vs
+   db_price=0.695 ask=0.850 -> limit=0.700
+   BUY size=27.83 @ 0.700 = $19.48 | ev=+0.066
+   (已下过此标的, 跳过不重复)
+
+#2 Clara Tauson | TENNIS/mid | Libema Open: Mia Pohankova vs Clar
+   db_price=0.600 ask=0.760 -> limit=0.600
+   BUY size=24.94 @ 0.600 = $14.97 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 10:00 ===
+latest_run: 2026-06-07T10:00:09
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Barbora Krejcikova | TENNIS/stable | Libema Open: Barbora Krejcikova vs
+   db_price=0.700 ask=0.850 -> limit=0.700
+   BUY size=26.15 @ 0.700 = $18.30 | ev=+0.061
+   (已下过此标的, 跳过不重复)
+
+#2 Elise Mertens | TENNIS/mid | Libema Open: Bianca Andreescu vs E
+   db_price=0.470 ask=0.720 -> limit=0.470
+   BUY size=45.95 @ 0.470 = $21.60 | ev=+0.173
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7f942505a5d1f3a5b78a232fc189c041c11993650d3b2c697f20433e05ff67b7', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Clara Tauson | TENNIS/stable | Libema Open: Mia Pohankova vs Clar
+   db_price=0.645 ask=0.760 -> limit=0.640
+   BUY size=18.11 @ 0.640 = $11.59 | ev=+0.046
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 10:12 ===
+latest_run: 2026-06-07T10:12:25
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Paula Badosa | TENNIS/mid | Libema Open: Daria Snigur vs Paula
+   db_price=0.400 ask=0.620 -> limit=0.400
+   BUY size=42.46 @ 0.400 = $16.99 | ev=+0.154
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5d02fbe3d2f3f69a61580f6dfff5a6c396483652278458d811fa3cfbcf46c6a1', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Barbora Krejcikova | TENNIS/stable | Libema Open: Barbora Krejcikova vs
+   db_price=0.705 ask=0.850 -> limit=0.700
+   BUY size=24.41 @ 0.700 = $17.09 | ev=+0.056
+   (已下过此标的, 跳过不重复)
+
+#3 Clara Tauson | TENNIS/stable | Libema Open: Mia Pohankova vs Clar
+   db_price=0.645 ask=0.760 -> limit=0.640
+   BUY size=18.11 @ 0.640 = $11.59 | ev=+0.046
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 10:12 ===
+latest_run: 2026-06-07T10:12:38
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Paula Badosa | TENNIS/mid | Libema Open: Daria Snigur vs Paula
+   db_price=0.400 ask=0.620 -> limit=0.400
+   BUY size=42.46 @ 0.400 = $16.99 | ev=+0.154
+   (已下过此标的, 跳过不重复)
+
+#2 Barbora Krejcikova | TENNIS/stable | Libema Open: Barbora Krejcikova vs
+   db_price=0.705 ask=0.850 -> limit=0.700
+   BUY size=24.41 @ 0.700 = $17.09 | ev=+0.056
+   (已下过此标的, 跳过不重复)
+
+#3 Clara Tauson | TENNIS/stable | Libema Open: Mia Pohankova vs Clar
+   db_price=0.645 ask=0.760 -> limit=0.640
+   BUY size=18.11 @ 0.640 = $11.59 | ev=+0.046
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 11:00 ===
+latest_run: 2026-06-07T11:00:10
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Barbora Krejcikova | TENNIS/stable | Libema Open: Barbora Krejcikova vs
+   db_price=0.705 ask=0.850 -> limit=0.700
+   BUY size=24.41 @ 0.700 = $17.09 | ev=+0.056
+   (已下过此标的, 跳过不重复)
+
+#2 Anastasia Potapova | TENNIS/stable | Libema Open: Anastasia Potapova vs
+   db_price=0.735 ask=0.860 -> limit=0.740
+   BUY size=40.54 @ 0.740 = $30.00 | ev=+0.092
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb496b6945cf8efa12a42363ee8a975674ae3649d1162bf2c71b626e7a269e6dc', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Clara Tauson | TENNIS/stable | Libema Open: Mia Pohankova vs Clar
+   db_price=0.655 ask=0.760 -> limit=0.660
+   BUY size=14.11 @ 0.660 = $9.31 | ev=+0.036
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 12:00 ===
+latest_run: 2026-06-07T12:00:09
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Barbora Krejcikova | TENNIS/stable | Libema Open: Barbora Krejcikova vs
+   db_price=0.710 ask=0.850 -> limit=0.710
+   BUY size=22.3 @ 0.710 = $15.83 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#2 Tallon Griekspoor | TENNIS/mid | Libema Open: Tallon Griekspoor vs 
+   db_price=0.500 ask=0.650 -> limit=0.500
+   BUY size=21.26 @ 0.500 = $10.63 | ev=+0.081
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xdfc93acc29341c27143f741df01ace6e6f25efb4605ca4d465064dc134c272ae', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Clara Tauson | TENNIS/stable | Libema Open: Mia Pohankova vs Clar
+   db_price=0.665 ask=0.760 -> limit=0.660
+   BUY size=10.46 @ 0.660 = $6.91 | ev=+0.026
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 13:00 ===
+latest_run: 2026-06-07T13:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Clara Tauson | TENNIS/stable | Libema Open: Mia Pohankova vs Clar
+   db_price=0.675 ask=0.760 -> limit=0.680
+   BUY size=20.58 @ 0.680 = $13.99 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 14:00 ===
+latest_run: 2026-06-07T14:00:10
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 15:00 ===
+latest_run: 2026-06-07T15:00:10
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 16:00 ===
+latest_run: 2026-06-07T16:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 17:00 ===
+latest_run: 2026-06-07T17:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Otto Virtanen | TENNIS/mid | Libema Open: Otto Virtanen vs Kami
+   db_price=0.460 ask=0.500 -> limit=0.460
+   BUY size=23.14 @ 0.460 = $10.64 | ev=+0.087
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7fddd9c420647d48261feef3f3776e5dbcf92f86afddd25d73edc27d450d166b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 18:00 ===
+latest_run: 2026-06-07T18:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 19:00 ===
+latest_run: 2026-06-07T19:00:11
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Zdenek Kolar | TENNIS/mid | Bratislava: Zdenek Kolar vs Jason 
+   db_price=0.485 ask=0.870 -> limit=0.480
+   BUY size=56.25 @ 0.480 = $27.00 | ev=+0.354
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2fc42b16a9f87b3814cb6c3d2b4026cdae21c8c19c39d091bf44c5424e731cf2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Emilio Nava | TENNIS/mid | Bratislava: Pedro Boscardin Dias v
+   db_price=0.435 ask=0.750 -> limit=0.440
+   BUY size=61.36 @ 0.440 = $27.00 | ev=+0.300
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf47a644454129bf99ab739fbbc829cab10307d8f5889af3346108ec72525497c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Jesper de Jong | TENNIS/mid | Cattolica: Jesper de Jong vs Ognje
+   db_price=0.470 ask=0.810 -> limit=0.470
+   BUY size=57.45 @ 0.470 = $27.00 | ev=+0.324
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2f0190ac4e9f2c403e90e7e07193c4817ea32a032dc8f34f5221398e7c3d3d1e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 20:00 ===
+latest_run: 2026-06-07T20:00:12
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Alex Molcan | TENNIS/mid | Bratislava: Alex Molcan vs Petr Br
+   db_price=0.460 ask=0.810 -> limit=0.460
+   BUY size=58.7 @ 0.460 = $27.00 | ev=+0.314
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x1723f71b05b328f3ed28c0827bd4ed25054e64333eff51d979ff0dd1fc42eb4f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Laslo Djere | TENNIS/mid | Lyon: Laslo Djere vs Kimmer Coppej
+   db_price=0.415 ask=0.740 -> limit=0.420
+   BUY size=64.29 @ 0.420 = $27.00 | ev=+0.275
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2654bf9d739aa9a4d601e32038c690dc9348950660e7d24377aa2925e1e501d3', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Nikolas Sanchez Izquierdo | TENNIS/mid | Lyon: Robin Bertrand vs Nikolas Sa
+   db_price=0.420 ask=0.770 -> limit=0.420
+   BUY size=64.29 @ 0.420 = $27.00 | ev=+0.276
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc5b715dc2d769f87c7697dedd653cbe13e3b205858f00bfff1e5c98966038628', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 21:00 ===
+latest_run: 2026-06-07T21:00:13
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Alexander Shevchenko | TENNIS/deep | Bratislava: Alexander Shevchenko v
+   db_price=0.370 ask=0.680 -> limit=0.370
+   BUY size=32.43 @ 0.370 = $12.00 | ev=+0.218
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5bfd2b5d7983d1b5327054d113b8a00dbf69f979f5a83f489a53231bfb0852be', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Joao Lucas Da Silva | TENNIS/mid | Bratislava: Joao Lucas Da Silva vs
+   db_price=0.600 ask=0.800 -> limit=0.600
+   BUY size=45.0 @ 0.600 = $27.00 | ev=+0.192
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x49a06172e0b43124bd06c6dd877093db97fc497ece5263a31c9770fe00f13839', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Luka Mikrut | TENNIS/mid | Cattolica: Luka Mikrut vs Ioannis 
+   db_price=0.510 ask=0.690 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.254
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x0b6d54e448ac9e98a250e458df070c710ede09c3caf70fed4f1b7d72099270f0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Stefano Travaglia | TENNIS/mid | Cattolica: Max Hans Rehberg vs Ste
+   db_price=0.500 ask=0.510 -> limit=0.500
+   BUY size=18.41 @ 0.500 = $9.21 | ev=+0.070
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x10d7f7c74ea0f74a8b4451b946620e3225f322c0e1cb8d6fe4134ea3b20ca781', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Thomas Faurel | TENNIS/deep | Lyon: Thomas Faurel vs Florent Bax
+   db_price=0.390 ask=0.610 -> limit=0.390
+   BUY size=29.56 @ 0.390 = $11.53 | ev=+0.167
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x055a2a619378f9cf23167401d3b2999ecbe9691f92c54a63ab624701fcb042ce', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 22:00 ===
+latest_run: 2026-06-07T22:00:15
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Maks Kasnikowski | TENNIS/mid | Cattolica: Maks Kasnikowski vs Enr
+   db_price=0.400 ask=0.610 -> limit=0.400
+   BUY size=44.98 @ 0.400 = $17.99 | ev=+0.164
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8e869070299ae3f568229c09aac857271ca0aa3ab8f3b6f92a7e452706695828', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Luka Mikrut | TENNIS/mid | Cattolica: Luka Mikrut vs Ioannis 
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.259
+   (已下过此标的, 跳过不重复)
+
+#3 Clement Chidekh | TENNIS/deep | Ilkley: Billy Harris vs Clement Ch
+   db_price=0.245 ask=0.400 -> limit=0.240
+   BUY size=33.84 @ 0.240 = $8.12 | ev=+0.146
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xab8a9cd8d8c206ca7a5a5243bde29bc528703880152fda6a7cc320c28c1157bc', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Kyrian Jacquet | TENNIS/deep | Ilkley: Kyrian Jacquet vs Toby Sam
+   db_price=0.335 ask=0.460 -> limit=0.340
+   BUY size=16.07 @ 0.340 = $5.46 | ev=+0.086
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5db0a7f5eca99857dd09b43200dcfe2b69c4bc7e92f1de23c765ff143b544956', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.670 ask=0.850 -> limit=0.670
+   BUY size=44.78 @ 0.670 = $30.00 | ev=+0.162
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf20a4b8f8c192d8a649f14f4d82dd64c987fb117d60885b2f2ca8a995385a35d', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-07 23:00 ===
+latest_run: 2026-06-07T23:00:13
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Alex Molcan | TENNIS/mid | Bratislava: Alex Molcan vs Petr Br
+   db_price=0.500 ask=0.510 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.267
+   (已下过此标的, 跳过不重复)
+
+#2 Luka Mikrut | TENNIS/mid | Cattolica: Luka Mikrut vs Ioannis 
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.269
+   (已下过此标的, 跳过不重复)
+
+#3 Liam Broady | TENNIS/mid | Cattolica: Liam Broady vs Alexande
+   db_price=0.495 ask=0.500 -> limit=0.500
+   BUY size=43.06 @ 0.500 = $21.53 | ev=+0.165
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd7eef46289adf288c5866fe35a0a470b1feec84b6ca46a2125535d8018acc25a', 'takingAmount': '43.06', 'makingAmount': '21.53', 'status': 'matched', 'transactionsHashes': ['0x165a5cadc60b2a8779fdce0b2cb860cc1c6d8d4bd03a98859fbd707f4b917e1d'], 'success': True}
+
+#4 Pol Martin Tiffon | TENNIS/mid | Lyon: Pol Martin Tiffon vs Dali Bl
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=26.67 @ 0.500 = $13.33 | ev=+0.100
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x22f4985d6c184f86ccea10ccc0d9276572398cc2a1326fcff885eb9f36e0e76c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
