@@ -607,3 +607,437 @@ execute: true
    >>> 已提交: {'errorMsg': '', 'orderID': '0x22f4985d6c184f86ccea10ccc0d9276572398cc2a1326fcff885eb9f36e0e76c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 00:00 ===
+latest_run: 2026-06-08T00:00:12
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Luka Mikrut | TENNIS/mid | Cattolica: Luka Mikrut vs Ioannis 
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.269
+   (已下过此标的, 跳过不重复)
+
+#2 Liam Broady | TENNIS/mid | Cattolica: Liam Broady vs Alexande
+   db_price=0.495 ask=0.500 -> limit=0.500
+   BUY size=43.06 @ 0.500 = $21.53 | ev=+0.165
+   (已下过此标的, 跳过不重复)
+
+#3 Pol Martin Tiffon | TENNIS/mid | Lyon: Pol Martin Tiffon vs Dali Bl
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=26.67 @ 0.500 = $13.33 | ev=+0.100
+   (已下过此标的, 跳过不重复)
+
+#4 Alex Molcan | TENNIS/mid | Bratislava: Alex Molcan vs Petr Br
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.262
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 08:00 ===
+latest_run: 2026-06-08T08:00:12
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Alejandro Davidovich Fokina | TENNIS/stable | Stuttgart Open: Alejandro Davidovi
+   db_price=0.685 ask=0.690 -> limit=0.680
+   BUY size=17.03 @ 0.680 = $11.58 | ev=+0.041
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x05a0e2f0eb01fb12f73b9b929cd3fb462d7ff53220ef58848512090deea485ef', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Daniel Galan | TENNIS/mid | Lyon: Luka Pavlovic vs Daniel Gala
+   db_price=0.435 ask=0.450 -> limit=0.440
+   BUY size=30.91 @ 0.440 = $13.60 | ev=+0.116
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe535adfba3503438a0bcc45271a32fb6f2d0bb57d39c3ed6b8bd64e683919ef5', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Kyrian Jacquet | TENNIS/deep | Ilkley: Kyrian Jacquet vs Toby Sam
+   db_price=0.325 ask=0.340 -> limit=0.320
+   BUY size=18.76 @ 0.320 = $6.00 | ev=+0.096
+   (已下过此标的, 跳过不重复)
+
+#4 James Duckworth | TENNIS/stable | Stuttgart Open: Diego Dedura-Palom
+   db_price=0.675 ask=0.680 -> limit=0.680
+   BUY size=20.58 @ 0.680 = $13.99 | ev=+0.051
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xedfc6ee6a09e188b64ee0edb2456b1f50d4e32ab91b05a8cc6ad5e90150fec18', 'takingAmount': '20.58', 'makingAmount': '13.9944', 'status': 'matched', 'transactionsHashes': ['0x773376a7277004e3b53c8edd31e872c29ddf8f4a80c04f5f08dc957df4a78987'], 'success': True}
+
+#5 Joao Lucas Da Silva | TENNIS/stable | Bratislava: Joao Lucas Da Silva vs
+   db_price=0.755 ask=0.760 -> limit=0.760
+   BUY size=12.57 @ 0.760 = $9.56 | ev=+0.026
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 09:00 ===
+latest_run: 2026-06-08T09:00:10
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Alejandro Davidovich Fokina | TENNIS/stable | Stuttgart Open: Alejandro Davidovi
+   db_price=0.685 ask=0.690 -> limit=0.680
+   BUY size=17.03 @ 0.680 = $11.58 | ev=+0.041
+   (已下过此标的, 跳过不重复)
+
+#2 Daniel Galan | TENNIS/mid | Lyon: Luka Pavlovic vs Daniel Gala
+   db_price=0.445 ask=0.450 -> limit=0.440
+   BUY size=28.76 @ 0.440 = $12.66 | ev=+0.106
+   (已下过此标的, 跳过不重复)
+
+#3 Federico Cina | TENNIS/stable | Bratislava: Federico Cina vs Marko
+   db_price=0.655 ask=0.660 -> limit=0.660
+   BUY size=13.68 @ 0.660 = $9.03 | ev=+0.035
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x0a5ff8ce5473c41b81e766995d615c843ab989b3e4d6f33108515799892424ee', 'takingAmount': '13.68', 'makingAmount': '9.0288', 'status': 'matched', 'transactionsHashes': ['0x964f003458f53045e36811da116764eac4bc37e32cda24358cf67eb2513961ae'], 'success': True}
+
+#4 Kyrian Jacquet | TENNIS/deep | Ilkley: Kyrian Jacquet vs Toby Sam
+   db_price=0.325 ask=0.340 -> limit=0.320
+   BUY size=18.76 @ 0.320 = $6.00 | ev=+0.096
+   (已下过此标的, 跳过不重复)
+
+#5 James Duckworth | TENNIS/stable | Stuttgart Open: Diego Dedura-Palom
+   db_price=0.675 ask=0.680 -> limit=0.680
+   BUY size=20.58 @ 0.680 = $13.99 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#6 Joao Lucas Da Silva | TENNIS/stable | Bratislava: Joao Lucas Da Silva vs
+   db_price=0.755 ask=0.760 -> limit=0.760
+   BUY size=12.57 @ 0.760 = $9.56 | ev=+0.026
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 10:00 ===
+latest_run: 2026-06-08T10:00:11
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Alejandro Davidovich Fokina | TENNIS/stable | Stuttgart Open: Alejandro Davidovi
+   db_price=0.685 ask=0.690 -> limit=0.680
+   BUY size=17.03 @ 0.680 = $11.58 | ev=+0.041
+   (已下过此标的, 跳过不重复)
+
+#2 Daniel Galan | TENNIS/mid | Lyon: Luka Pavlovic vs Daniel Gala
+   db_price=0.445 ask=0.450 -> limit=0.440
+   BUY size=28.76 @ 0.440 = $12.66 | ev=+0.106
+   (已下过此标的, 跳过不重复)
+
+#3 Kyrian Jacquet | TENNIS/deep | Ilkley: Kyrian Jacquet vs Toby Sam
+   db_price=0.315 ask=0.330 -> limit=0.320
+   BUY size=20.4 @ 0.320 = $6.53 | ev=+0.106
+   (已下过此标的, 跳过不重复)
+
+#4 James Duckworth | TENNIS/stable | Stuttgart Open: Diego Dedura-Palom
+   db_price=0.675 ask=0.680 -> limit=0.680
+   BUY size=20.58 @ 0.680 = $13.99 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#5 Guido Justo | TENNIS/deep | Tucuman: Guido Justo vs Joaquin Ag
+   db_price=0.345 ask=0.610 -> limit=0.340
+   BUY size=35.29 @ 0.340 = $12.00 | ev=+0.251
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x17c7da6a955dce5329b981b4b068181827f65b7b74cea3ec0556e2a684d5d70e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Federico Coria | TENNIS/mid | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.480 ask=0.870 -> limit=0.480
+   BUY size=56.25 @ 0.480 = $27.00 | ev=+0.364
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x59dfeabe6704cbfec79b9ed01a7a9c080c30017f7bf5694e89991c5c6913ff51', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 11:00 ===
+latest_run: 2026-06-08T11:00:10
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Daniel Galan | TENNIS/mid | Lyon: Luka Pavlovic vs Daniel Gala
+   db_price=0.425 ask=0.440 -> limit=0.420
+   BUY size=34.55 @ 0.420 = $14.51 | ev=+0.126
+   (已下过此标的, 跳过不重复)
+
+#2 Dusan Lajovic | TENNIS/mid | Cattolica: Dusan Lajovic vs Jonas 
+   db_price=0.510 ask=0.910 -> limit=0.510
+   BUY size=35.03 @ 0.510 = $17.87 | ev=+0.133
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4174ec303460879ae2bf8d93b9fdd39cb538d88c3b7df343644ad2892444e893', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Darja Semenistaja | TENNIS/mid | Modena: Marina Bassols Ribera vs D
+   db_price=0.425 ask=0.590 -> limit=0.420
+   BUY size=51.42 @ 0.420 = $21.60 | ev=+0.188
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3f666b3794652d09a9f3cba0fc00e1941d3dc2ee6aabc33612a0406b6908c8a2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.650 ask=0.820 -> limit=0.650
+   BUY size=46.15 @ 0.650 = $30.00 | ev=+0.194
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 12:00 ===
+latest_run: 2026-06-08T12:00:11
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Daniel Galan | TENNIS/mid | Lyon: Luka Pavlovic vs Daniel Gala
+   db_price=0.405 ask=0.420 -> limit=0.400
+   BUY size=40.61 @ 0.400 = $16.24 | ev=+0.146
+   (已下过此标的, 跳过不重复)
+
+#2 Kyrian Jacquet | TENNIS/deep | Ilkley: Kyrian Jacquet vs Toby Sam
+   db_price=0.325 ask=0.350 -> limit=0.320
+   BUY size=18.76 @ 0.320 = $6.00 | ev=+0.096
+   (已下过此标的, 跳过不重复)
+
+#3 Alvaro Guillen Meza | TENNIS/mid | Cattolica: Alvaro Guillen Meza vs 
+   db_price=0.500 ask=0.920 -> limit=0.500
+   BUY size=37.66 @ 0.500 = $18.83 | ev=+0.143
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x05cba250b59accb03383e535d6732e9f9da2497de9a98e20e6f18484bb5c04c8', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Guido Justo | TENNIS/mid | Tucuman: Guido Justo vs Joaquin Ag
+   db_price=0.475 ask=0.610 -> limit=0.480
+   BUY size=31.58 @ 0.480 = $15.16 | ev=+0.121
+   (已下过此标的, 跳过不重复)
+
+#5 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.720 ask=0.910 -> limit=0.720
+   BUY size=41.67 @ 0.720 = $30.00 | ev=+0.124
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 13:00 ===
+latest_run: 2026-06-08T13:00:11
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Jesper de Jong | TENNIS/stable | Cattolica: Jesper de Jong vs Ognje
+   db_price=0.660 ask=0.810 -> limit=0.660
+   BUY size=41.31 @ 0.660 = $27.27 | ev=+0.103
+   (已下过此标的, 跳过不重复)
+
+#2 Darja Semenistaja | TENNIS/mid | Modena: Marina Bassols Ribera vs D
+   db_price=0.500 ask=0.540 -> limit=0.500
+   BUY size=23.15 @ 0.500 = $11.58 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+
+#3 Guido Justo | TENNIS/mid | Tucuman: Guido Justo vs Joaquin Ag
+   db_price=0.475 ask=0.610 -> limit=0.480
+   BUY size=34.05 @ 0.480 = $16.34 | ev=+0.130
+   (已下过此标的, 跳过不重复)
+
+#4 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.720 ask=0.910 -> limit=0.720
+   BUY size=41.67 @ 0.720 = $30.00 | ev=+0.143
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 14:00 ===
+latest_run: 2026-06-08T14:00:11
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Victoria Jimenez Kasintseva | TENNIS/mid | Modena: Victoria Jimenez Kasintsev
+   db_price=0.500 ask=0.890 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.230
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x48199c6664572b11c4af85cdef176b3e92e88e7b4518d86d6739a99b9cd774ae', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Mayar Sherif | TENNIS/mid | Modena: Giorgia Pedone vs Mayar Sh
+   db_price=0.510 ask=0.910 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.253
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc42c766d6afcdfca92c6d3c50b157f13b4f5dc038564fe169d748f20f332b337', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Dominika Salkova | TENNIS/mid | Modena: Dominika Salkova vs Alice 
+   db_price=0.435 ask=0.780 -> limit=0.440
+   BUY size=61.36 @ 0.440 = $27.00 | ev=+0.268
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5e09d5fd0c71901d781faf240a32a8590701822c220d3e2f5e62198b5177860f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Noemi Basiletti | TENNIS/mid | Modena: Noemi Basiletti vs Varvara
+   db_price=0.490 ask=0.900 -> limit=0.490
+   BUY size=16.22 @ 0.490 = $7.95 | ev=+0.061
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd30d25ba7fe7e6ebd30bd20053f5a87dd129ecc820b4ecf443c160539a4accf2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 15:00 ===
+latest_run: 2026-06-08T15:00:12
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Jesper de Jong | TENNIS/stable | Cattolica: Jesper de Jong vs Ognje
+   db_price=0.660 ask=0.810 -> limit=0.660
+   BUY size=41.31 @ 0.660 = $27.27 | ev=+0.103
+   (已下过此标的, 跳过不重复)
+
+#2 Varvara Lepchenko | TENNIS/deep | Modena: Noemi Basiletti vs Varvara
+   db_price=0.300 ask=0.510 -> limit=0.300
+   BUY size=20.38 @ 0.300 = $6.11 | ev=+0.102
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa7a179b00f810761ec9830948e74f485aed0b5b47f54980c0358204abb3a517b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Guido Justo | TENNIS/mid | Tucuman: Guido Justo vs Joaquin Ag
+   db_price=0.475 ask=0.610 -> limit=0.480
+   BUY size=34.05 @ 0.480 = $16.34 | ev=+0.130
+   (已下过此标的, 跳过不重复)
+
+#4 Juan Estevez | TENNIS/deep | Tucuman: Juan Estevez vs Matias So
+   db_price=0.325 ask=0.500 -> limit=0.320
+   BUY size=22.46 @ 0.320 = $7.19 | ev=+0.116
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa45636bbe839f8fd6ccf08852809a946b35b1ad535b103c7399c34168611e45c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.720 ask=0.910 -> limit=0.720
+   BUY size=41.67 @ 0.720 = $30.00 | ev=+0.143
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 16:00 ===
+latest_run: 2026-06-08T16:00:12
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Jesper de Jong | TENNIS/stable | Cattolica: Jesper de Jong vs Ognje
+   db_price=0.710 ask=0.850 -> limit=0.710
+   BUY size=23.17 @ 0.710 = $16.45 | ev=+0.053
+   (已下过此标的, 跳过不重复)
+
+#2 Roberto Carballes Baena | TENNIS/mid | Cattolica: Max Hans Rehberg vs Rob
+   db_price=0.500 ask=0.910 -> limit=0.500
+   BUY size=17.36 @ 0.500 = $8.68 | ev=+0.066
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc7e054b1ee68bb4e2fd45e6ca17bcd3f4787a37047c97a9540c434de88bfc9ed', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Andrea Lazaro Garcia | TENNIS/mid | Modena: Andrea Lazaro Garcia vs Ju
+   db_price=0.430 ask=0.770 -> limit=0.430
+   BUY size=37.43 @ 0.430 = $16.10 | ev=+0.139
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x56a4d111a76a7a3a48edfef66093011bcc8eb8b97e20924ce48763199bffcc04', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Guido Justo | TENNIS/mid | Tucuman: Guido Justo vs Joaquin Ag
+   db_price=0.475 ask=0.610 -> limit=0.480
+   BUY size=31.58 @ 0.480 = $15.16 | ev=+0.121
+   (已下过此标的, 跳过不重复)
+
+#5 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.720 ask=0.910 -> limit=0.720
+   BUY size=41.67 @ 0.720 = $30.00 | ev=+0.143
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 17:00 ===
+latest_run: 2026-06-08T17:00:12
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Jesper de Jong | TENNIS/stable | Cattolica: Jesper de Jong vs Ognje
+   db_price=0.730 ask=0.790 -> limit=0.730
+   BUY size=15.07 @ 0.730 = $11.00 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#2 Guido Justo | TENNIS/mid | Tucuman: Guido Justo vs Joaquin Ag
+   db_price=0.535 ask=0.610 -> limit=0.540
+   BUY size=15.92 @ 0.540 = $8.60 | ev=+0.061
+   (已下过此标的, 跳过不重复)
+
+#3 Matias Soto | TENNIS/deep | Tucuman: Juan Estevez vs Matias So
+   db_price=0.380 ask=0.680 -> limit=0.380
+   BUY size=24.86 @ 0.380 = $9.45 | ev=+0.139
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xcd8e0a15ed910640c893db701304d506e41888b0c606c955bee01ff60d942fff', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.800 ask=0.890 -> limit=0.800
+   BUY size=35.44 @ 0.800 = $28.35 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 18:00 ===
+latest_run: 2026-06-08T18:00:12
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Jesper de Jong | TENNIS/stable | Cattolica: Jesper de Jong vs Ognje
+   db_price=0.730 ask=0.790 -> limit=0.730
+   BUY size=15.07 @ 0.730 = $11.00 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#2 Nuria Brancaccio | TENNIS/mid | Modena: Victoria Bosio vs Nuria Br
+   db_price=0.580 ask=0.700 -> limit=0.580
+   BUY size=26.58 @ 0.580 = $15.42 | ev=+0.098
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7af39d3ba00c206567338a158ac988abd944c59ceedcac392c2c2be27c526c2c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Guido Justo | TENNIS/mid | Tucuman: Guido Justo vs Joaquin Ag
+   db_price=0.485 ask=0.610 -> limit=0.480
+   BUY size=29.52 @ 0.480 = $14.17 | ev=+0.111
+   (已下过此标的, 跳过不重复)
+
+#4 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.810 ask=0.910 -> limit=0.810
+   BUY size=31.0 @ 0.810 = $25.11 | ev=+0.053
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 19:00 ===
+latest_run: 2026-06-08T19:00:12
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Luka Pavlovic | TENNIS/mid | Lyon: Luka Pavlovic vs Daniel Gala
+   db_price=0.505 ask=0.560 -> limit=0.500
+   BUY size=17.07 @ 0.500 = $8.53 | ev=+0.064
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xec4f6fbf823cd140efb97ceb9f513a51ae6039c59f4379521aa92f8587666a7d', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Nuria Brancaccio | TENNIS/stable | Modena: Victoria Bosio vs Nuria Br
+   db_price=0.645 ask=0.700 -> limit=0.640
+   BUY size=13.12 @ 0.640 = $8.39 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#3 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.810 ask=0.910 -> limit=0.810
+   BUY size=31.0 @ 0.810 = $25.11 | ev=+0.053
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 20:00 ===
+latest_run: 2026-06-08T20:00:13
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Lloyd Harris | TENNIS/mid | Ilkley: Tristan Schoolkate vs Lloy
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=17.73 @ 0.500 = $8.86 | ev=+0.066
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3f9bef266563150efd0c99e123c92cb269a8bb46b24225401ab2396b636b30f1', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Dusan Lajovic | TENNIS/mid | Cattolica: Dusan Lajovic vs Jonas 
+   db_price=0.560 ask=0.600 -> limit=0.560
+   BUY size=22.14 @ 0.560 = $12.40 | ev=+0.083
+   (已下过此标的, 跳过不重复)
+
+#3 Emilio Nava | TENNIS/stable | Bratislava: Pedro Boscardin Dias v
+   db_price=0.760 ask=0.800 -> limit=0.760
+   BUY size=15.64 @ 0.760 = $11.88 | ev=+0.032
+   (已下过此标的, 跳过不重复)
+
+#4 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.810 ask=0.910 -> limit=0.810
+   BUY size=31.0 @ 0.810 = $25.11 | ev=+0.053
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 21:00 ===
+latest_run: 2026-06-08T21:00:12
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Alvaro Guillen Meza | TENNIS/mid | Cattolica: Alvaro Guillen Meza vs 
+   db_price=0.580 ask=0.610 -> limit=0.580
+   BUY size=16.97 @ 0.580 = $9.85 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+
+#2 Federico Coria | TENNIS/stable | Tucuman: Segundo Goity Zapico vs F
+   db_price=0.810 ask=0.960 -> limit=0.810
+   BUY size=31.0 @ 0.810 = $25.11 | ev=+0.053
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 22:00 ===
+latest_run: 2026-06-08T22:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-08 23:00 ===
+latest_run: 2026-06-08T23:00:12
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
