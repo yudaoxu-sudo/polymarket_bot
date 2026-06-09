@@ -1041,3 +1041,349 @@ latest_run: 2026-06-08T23:00:12
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 00:00 ===
+latest_run: 2026-06-09T00:00:20
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Arthur Gea | TENNIS/mid | Ilkley: Francesco Maestrelli vs Ar
+   db_price=0.525 ask=0.530 -> limit=0.520
+   BUY size=21.38 @ 0.520 = $11.12 | ev=+0.080
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf54bb30c91e513b53ad424d23855531d6bb4ce63200dc579a13a382d0d42b29b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Dominika Salkova | TENNIS/stable | Modena: Dominika Salkova vs Alice 
+   db_price=0.675 ask=0.690 -> limit=0.680
+   BUY size=11.57 @ 0.680 = $7.87 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+#3 Joaquin Aguilar | TENNIS/deep | Tucuman: Guido Justo vs Joaquin Ag
+   db_price=0.265 ask=0.420 -> limit=0.260
+   BUY size=21.85 @ 0.260 = $5.68 | ev=+0.099
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xecb38b76874fb882f965e62bd82c1e12f00f8f225104c191ec01d30213ad848b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 08:00 ===
+latest_run: 2026-06-09T08:00:12
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Roman Safiullin | TENNIS/stable | Stuttgart Open: Roman Safiullin vs
+   db_price=0.800 ask=0.920 -> limit=0.800
+   BUY size=27.94 @ 0.800 = $22.35 | ev=+0.050
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x331162c08d9d1f3f6e822a76c50c5f43f971440837c8ff22f47192a9647e1cd5', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Toby Samuel | TENNIS/mid | Ilkley: Toby Samuel vs August Holm
+   db_price=0.500 ask=0.910 -> limit=0.500
+   BUY size=25.7 @ 0.500 = $12.85 | ev=+0.097
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa4f2f8fc12c964f46114232fab91c4f77801921bf2f7771cb1ba0636cc797d3e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.765 ask=0.860 -> limit=0.760
+   BUY size=35.41 @ 0.760 = $26.91 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 09:00 ===
+latest_run: 2026-06-09T09:00:11
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Jeline Vandromme | TENNIS/deep | Modena: Kaitlin Quevedo vs Jeline 
+   db_price=0.265 ask=0.440 -> limit=0.260
+   BUY size=39.53 @ 0.260 = $10.28 | ev=+0.180
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfd66db0de12aab3059c50b0e791ee8a70babc2227c5fa391e51ac8f8562f8b02', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.765 ask=0.860 -> limit=0.760
+   BUY size=35.41 @ 0.760 = $26.91 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 10:00 ===
+latest_run: 2026-06-09T10:00:13
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Juan Estevez | TENNIS/deep | Tucuman: Juan Estevez vs Matias So
+   db_price=0.360 ask=0.420 -> limit=0.360
+   BUY size=15.01 @ 0.360 = $5.41 | ev=+0.082
+   (已下过此标的, 跳过不重复)
+
+#2 Thanasi Kokkinakis | TENNIS/mid | Bratislava: Vitaliy Sachko vs Than
+   db_price=0.495 ask=0.860 -> limit=0.500
+   BUY size=16.71 @ 0.500 = $8.36 | ev=+0.064
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3ca274e02a738b1b5cff08998454f0abc903340ffef8feb44b7e9b7d43f04ab2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Jeline Vandromme | TENNIS/deep | Modena: Kaitlin Quevedo vs Jeline 
+   db_price=0.360 ask=0.440 -> limit=0.360
+   BUY size=14.98 @ 0.360 = $5.39 | ev=+0.082
+   (已下过此标的, 跳过不重复)
+
+#4 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.765 ask=0.860 -> limit=0.760
+   BUY size=35.41 @ 0.760 = $26.91 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+
+#5 Spurs | NBA/mid | Spurs vs. Knicks
+   db_price=0.460 ask=0.460 -> limit=0.460
+   BUY size=24.87 @ 0.460 = $11.44 | ev=+0.094
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x946b3d2297b99dc011d6dde1a5f2eeccdf1d761d78d1c43bc929271dc17eca65', 'takingAmount': '24.87', 'makingAmount': '11.4402', 'status': 'matched', 'transactionsHashes': ['0xeff46292899b8c12f4fc6a77130bb76d8cda92da44e35be3a6d828ce73337827'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 11:00 ===
+latest_run: 2026-06-09T11:00:12
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Jeline Vandromme | TENNIS/deep | Modena: Kaitlin Quevedo vs Jeline 
+   db_price=0.320 ask=0.430 -> limit=0.320
+   BUY size=23.58 @ 0.320 = $7.55 | ev=+0.122
+   (已下过此标的, 跳过不重复)
+
+#2 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.765 ask=0.860 -> limit=0.760
+   BUY size=35.41 @ 0.760 = $26.91 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+
+#3 Spurs | NBA/mid | Spurs vs. Knicks
+   db_price=0.445 ask=0.460 -> limit=0.440
+   BUY size=61.36 @ 0.440 = $27.00 | ev=+0.269
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 12:00 ===
+latest_run: 2026-06-09T12:00:11
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Marco Trungelliti | TENNIS/stable | Lyon: Marco Trungelliti vs Pavel K
+   db_price=0.715 ask=0.720 -> limit=0.720
+   BUY size=25.11 @ 0.720 = $18.08 | ev=+0.057
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfbcd40014d9ff390e9abd132ac7df5811036dfad453b436c6b227a4f5eb57636', 'takingAmount': '25.11', 'makingAmount': '18.0792', 'status': 'matched', 'transactionsHashes': ['0x572b0ffd1d67aa6a04d1a0c8532c10705afc8bf9b19b0865ca784715b784ddcf'], 'success': True}
+
+#2 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.770 ask=0.840 -> limit=0.770
+   BUY size=33.17 @ 0.770 = $25.54 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 13:00 ===
+latest_run: 2026-06-09T13:00:12
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Thanasi Kokkinakis | TENNIS/mid | Bratislava: Vitaliy Sachko vs Than
+   db_price=0.495 ask=0.860 -> limit=0.500
+   BUY size=19.34 @ 0.500 = $9.67 | ev=+0.074
+   (已下过此标的, 跳过不重复)
+
+#2 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.745 ask=0.820 -> limit=0.740
+   BUY size=40.54 @ 0.740 = $30.00 | ev=+0.090
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 14:00 ===
+latest_run: 2026-06-09T14:00:13
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Thanasi Kokkinakis | TENNIS/mid | Bratislava: Vitaliy Sachko vs Than
+   db_price=0.505 ask=0.880 -> limit=0.500
+   BUY size=17.07 @ 0.500 = $8.53 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+
+#2 Jeline Vandromme | TENNIS/deep | Modena: Kaitlin Quevedo vs Jeline 
+   db_price=0.340 ask=0.420 -> limit=0.340
+   BUY size=15.25 @ 0.340 = $5.19 | ev=+0.081
+   (已下过此标的, 跳过不重复)
+
+#3 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.775 ask=0.860 -> limit=0.780
+   BUY size=30.9 @ 0.780 = $24.11 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 15:00 ===
+latest_run: 2026-06-09T15:00:13
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Dane Sweeny | TENNIS/stable | Ilkley: Dane Sweeny vs Oliver Okon
+   db_price=0.705 ask=0.710 -> limit=0.700
+   BUY size=16.24 @ 0.700 = $11.37 | ev=+0.037
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xbe5e38a2632be3c8b6c0c6f708e8092c7fad41646d25247680a87ac74f7cbd1f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Thanasi Kokkinakis | TENNIS/mid | Bratislava: Vitaliy Sachko vs Than
+   db_price=0.500 ask=0.850 -> limit=0.500
+   BUY size=18.22 @ 0.500 = $9.11 | ev=+0.069
+   (已下过此标的, 跳过不重复)
+
+#3 Jeline Vandromme | TENNIS/deep | Modena: Kaitlin Quevedo vs Jeline 
+   db_price=0.340 ask=0.430 -> limit=0.340
+   BUY size=15.25 @ 0.340 = $5.19 | ev=+0.081
+   (已下过此标的, 跳过不重复)
+
+#4 Katarzyna Kawa | TENNIS/deep | Modena: Noma Noha Akugue vs Katarz
+   db_price=0.295 ask=0.510 -> limit=0.290
+   BUY size=41.38 @ 0.290 = $12.00 | ev=+0.213
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6c30906d1c247c7926ade7510cccc4f3ad5b780920ca2c8bc51f9dcd8929afc6', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.765 ask=0.870 -> limit=0.760
+   BUY size=35.41 @ 0.760 = $26.91 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 16:00 ===
+latest_run: 2026-06-09T16:00:13
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Dane Sweeny | TENNIS/stable | Ilkley: Dane Sweeny vs Oliver Okon
+   db_price=0.705 ask=0.710 -> limit=0.700
+   BUY size=16.24 @ 0.700 = $11.37 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#2 Jeline Vandromme | TENNIS/deep | Modena: Kaitlin Quevedo vs Jeline 
+   db_price=0.340 ask=0.420 -> limit=0.340
+   BUY size=15.25 @ 0.340 = $5.19 | ev=+0.081
+   (已下过此标的, 跳过不重复)
+
+#3 Katarzyna Kawa | TENNIS/mid | Modena: Noma Noha Akugue vs Katarz
+   db_price=0.400 ask=0.510 -> limit=0.400
+   BUY size=29.83 @ 0.400 = $11.93 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+
+#4 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.770 ask=0.860 -> limit=0.770
+   BUY size=33.17 @ 0.770 = $25.54 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 17:00 ===
+latest_run: 2026-06-09T17:00:12
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Dane Sweeny | TENNIS/stable | Ilkley: Dane Sweeny vs Oliver Okon
+   db_price=0.705 ask=0.710 -> limit=0.700
+   BUY size=16.24 @ 0.700 = $11.37 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#2 Thanasi Kokkinakis | TENNIS/mid | Bratislava: Vitaliy Sachko vs Than
+   db_price=0.505 ask=0.520 -> limit=0.500
+   BUY size=17.07 @ 0.500 = $8.53 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+
+#3 Liam Broady | TENNIS/deep | Cattolica: Liam Broady vs Raul Bra
+   db_price=0.380 ask=0.750 -> limit=0.380
+   BUY size=16.86 @ 0.380 = $6.41 | ev=+0.095
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6fe12204a4602ee44cd7891db93cf39771aa61360d77c45e84a4032e41131ed9', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Jeline Vandromme | TENNIS/deep | Modena: Kaitlin Quevedo vs Jeline 
+   db_price=0.330 ask=0.400 -> limit=0.330
+   BUY size=17.38 @ 0.330 = $5.74 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+
+#5 Katarzyna Kawa | TENNIS/mid | Modena: Noma Noha Akugue vs Katarz
+   db_price=0.400 ask=0.510 -> limit=0.400
+   BUY size=29.83 @ 0.400 = $11.93 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+
+#6 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.775 ask=0.880 -> limit=0.780
+   BUY size=30.9 @ 0.780 = $24.11 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 18:00 ===
+latest_run: 2026-06-09T18:00:12
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Dane Sweeny | TENNIS/stable | Ilkley: Dane Sweeny vs Oliver Okon
+   db_price=0.705 ask=0.710 -> limit=0.700
+   BUY size=16.24 @ 0.700 = $11.37 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#2 Thanasi Kokkinakis | TENNIS/mid | Bratislava: Vitaliy Sachko vs Than
+   db_price=0.505 ask=0.570 -> limit=0.500
+   BUY size=17.07 @ 0.500 = $8.53 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+
+#3 Daria Snigur | TENNIS/stable | Libema Open: Panna Udvardy vs Dari
+   db_price=0.640 ask=0.690 -> limit=0.640
+   BUY size=16.31 @ 0.640 = $10.44 | ev=+0.042
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe503f8a0719825c6a10ee567673bce40e5e66cff6b82a8c3f36d1122710d3165', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.805 ask=0.940 -> limit=0.800
+   BUY size=17.46 @ 0.800 = $13.97 | ev=+0.030
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 19:00 ===
+latest_run: 2026-06-09T19:00:13
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Dane Sweeny | TENNIS/stable | Ilkley: Dane Sweeny vs Oliver Okon
+   db_price=0.705 ask=0.710 -> limit=0.700
+   BUY size=16.24 @ 0.700 = $11.37 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#2 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.805 ask=0.940 -> limit=0.800
+   BUY size=17.46 @ 0.800 = $13.97 | ev=+0.030
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 20:00 ===
+latest_run: 2026-06-09T20:00:13
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Dane Sweeny | TENNIS/stable | Ilkley: Dane Sweeny vs Oliver Okon
+   db_price=0.705 ask=0.710 -> limit=0.700
+   BUY size=16.24 @ 0.700 = $11.37 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#2 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.805 ask=0.940 -> limit=0.800
+   BUY size=17.46 @ 0.800 = $13.97 | ev=+0.030
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 21:00 ===
+latest_run: 2026-06-09T21:00:12
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.805 ask=0.940 -> limit=0.800
+   BUY size=17.46 @ 0.800 = $13.97 | ev=+0.030
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 22:00 ===
+latest_run: 2026-06-09T22:00:13
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.775 ask=0.880 -> limit=0.780
+   BUY size=30.9 @ 0.780 = $24.11 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-09 23:00 ===
+latest_run: 2026-06-09T23:00:13
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.775 ask=0.890 -> limit=0.780
+   BUY size=30.9 @ 0.780 = $24.11 | ev=+0.060
+   (已下过此标的, 跳过不重复)
