@@ -1387,3 +1387,293 @@ execute: true
    db_price=0.775 ask=0.890 -> limit=0.780
    BUY size=30.9 @ 0.780 = $24.11 | ev=+0.060
    (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 00:00 ===
+latest_run: 2026-06-10T00:00:13
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Nick Hardt | TENNIS/stable | Tucuman: Nick Hardt vs Bruno Ferna
+   db_price=0.780 ask=0.880 -> limit=0.780
+   BUY size=28.98 @ 0.780 = $22.61 | ev=+0.055
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 08:00 ===
+latest_run: 2026-06-10T08:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Joao Lucas Da Silva | TENNIS/stable | Bratislava: Joao Lucas Da Silva vs
+   db_price=0.795 ask=0.800 -> limit=0.800
+   BUY size=18.19 @ 0.800 = $14.56 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 09:00 ===
+latest_run: 2026-06-10T09:00:12
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Joao Lucas Da Silva | TENNIS/stable | Bratislava: Joao Lucas Da Silva vs
+   db_price=0.795 ask=0.800 -> limit=0.800
+   BUY size=18.19 @ 0.800 = $14.56 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#2 Andrea Guerrieri | TENNIS/stable | Cattolica: Alexander Vasilev vs An
+   db_price=0.695 ask=0.700 -> limit=0.700
+   BUY size=11.24 @ 0.700 = $7.87 | ev=+0.027
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc8f6a4c0a9f04786c88fbf0576085b04c761a2dc8455735b9a09c794c4b9366d', 'takingAmount': '11.24', 'makingAmount': '7.868', 'status': 'matched', 'transactionsHashes': ['0xcbbfe5a66cfdf9ffc3b819adbdf2e1b81be61514e6cb9323dfdfc8bb959d91ef'], 'success': True}
+
+#3 Alvaro Guillen Meza | TENNIS/deep | Cattolica: Alvaro Guillen Meza vs 
+   db_price=0.190 ask=0.340 -> limit=0.190
+   BUY size=28.9 @ 0.190 = $5.49 | ev=+0.106
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf5a210200cfaca820b3dee90e5531f19fdd289f5f4777c5434ef53c648f7e38a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Alexander Shevchenko | TENNIS/deep | Bratislava: Alexander Shevchenko v
+   db_price=0.290 ask=0.490 -> limit=0.290
+   BUY size=23.42 @ 0.290 = $6.79 | ev=+0.115
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x642c946cfdfc5597fbbbb8d57ac1d6d9d807fde6f77374c8e3f5de9219639900', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Taro Daniel | TENNIS/deep | Bratislava: Taro Daniel vs Emilio 
+   db_price=0.155 ask=0.280 -> limit=0.160
+   BUY size=38.62 @ 0.160 = $6.18 | ev=+0.124
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb545486a34b06f274827c5fcbf1384761b561a77f0dfbde76d0d0fc3c260c49f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 10:00 ===
+latest_run: 2026-06-10T10:00:12
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Joao Lucas Da Silva | TENNIS/stable | Bratislava: Joao Lucas Da Silva vs
+   db_price=0.795 ask=0.800 -> limit=0.800
+   BUY size=18.19 @ 0.800 = $14.56 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#2 Andrea Guerrieri | TENNIS/stable | Cattolica: Alexander Vasilev vs An
+   db_price=0.695 ask=0.700 -> limit=0.700
+   BUY size=11.24 @ 0.700 = $7.87 | ev=+0.027
+   (已下过此标的, 跳过不重复)
+
+#3 Sho Shimabukuro | TENNIS/deep | Stuttgart Open: Sho Shimabukuro vs
+   db_price=0.215 ask=0.370 -> limit=0.220
+   BUY size=41.04 @ 0.220 = $9.03 | ev=+0.169
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2e933c024692a48cf291e3714797c1c0f84045240eb6664962d96e328dec8e83', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 11:00 ===
+latest_run: 2026-06-10T11:00:11
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Joao Lucas Da Silva | TENNIS/stable | Bratislava: Joao Lucas Da Silva vs
+   db_price=0.795 ask=0.800 -> limit=0.800
+   BUY size=18.19 @ 0.800 = $14.56 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#2 Alexander Shevchenko | TENNIS/deep | Bratislava: Alexander Shevchenko v
+   db_price=0.265 ask=0.480 -> limit=0.260
+   BUY size=30.73 @ 0.260 = $7.99 | ev=+0.140
+   (已下过此标的, 跳过不重复)
+
+#3 Sho Shimabukuro | TENNIS/deep | Stuttgart Open: Sho Shimabukuro vs
+   db_price=0.220 ask=0.370 -> limit=0.220
+   BUY size=40.08 @ 0.220 = $8.82 | ev=+0.164
+   (已下过此标的, 跳过不重复)
+
+#4 Leyre Romero Gormaz | TENNIS/deep | Modena: Leyre Romero Gormaz vs May
+   db_price=0.235 ask=0.440 -> limit=0.230
+   BUY size=29.98 @ 0.230 = $6.89 | ev=+0.126
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x9c1734764f47b1cb1e069b310d0d36482aacee19384524bd4c48c5141d7b7220', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Lucia Bronzetti | TENNIS/deep | Modena: Lucia Bronzetti vs Julia G
+   db_price=0.285 ask=0.500 -> limit=0.280
+   BUY size=42.05 @ 0.280 = $11.77 | ev=+0.200
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8ae2577475332d5fc2cbb53cfaa2bdd5c801a753dc10f8c4ade8e2ba7b6e34b2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 12:00 ===
+latest_run: 2026-06-10T12:00:12
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Joao Lucas Da Silva | TENNIS/stable | Bratislava: Joao Lucas Da Silva vs
+   db_price=0.795 ask=0.800 -> limit=0.800
+   BUY size=18.19 @ 0.800 = $14.56 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#2 Andrea Guerrieri | TENNIS/stable | Cattolica: Alexander Vasilev vs An
+   db_price=0.695 ask=0.700 -> limit=0.700
+   BUY size=11.24 @ 0.700 = $7.87 | ev=+0.027
+   (已下过此标的, 跳过不重复)
+
+#3 Alexander Shevchenko | TENNIS/deep | Bratislava: Alexander Shevchenko v
+   db_price=0.255 ask=0.480 -> limit=0.260
+   BUY size=32.48 @ 0.260 = $8.45 | ev=+0.150
+   (已下过此标的, 跳过不重复)
+
+#4 Jiri Lehecka | TENNIS/stable | Stuttgart Open: Jiri Lehecka vs Ja
+   db_price=0.635 ask=0.800 -> limit=0.640
+   BUY size=20.03 @ 0.640 = $12.82 | ev=+0.052
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x628d9764b22a44025959b703b9f209c8ff2132668c74d01b2b48906ab3f3c7ed', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Sho Shimabukuro | TENNIS/deep | Stuttgart Open: Sho Shimabukuro vs
+   db_price=0.265 ask=0.370 -> limit=0.260
+   BUY size=26.1 @ 0.260 = $6.79 | ev=+0.119
+   (已下过此标的, 跳过不重复)
+
+#6 Lucia Bronzetti | TENNIS/deep | Modena: Lucia Bronzetti vs Julia G
+   db_price=0.390 ask=0.500 -> limit=0.390
+   BUY size=17.34 @ 0.390 = $6.76 | ev=+0.098
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 13:00 ===
+latest_run: 2026-06-10T13:00:12
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Alexander Shevchenko | TENNIS/deep | Bratislava: Alexander Shevchenko v
+   db_price=0.255 ask=0.480 -> limit=0.260
+   BUY size=29.33 @ 0.260 = $7.63 | ev=+0.135
+   (已下过此标的, 跳过不重复)
+
+#2 Felix Balshaw | TENNIS/deep | Lyon: Pedro Martinez vs Felix Bals
+   db_price=0.225 ask=0.420 -> limit=0.220
+   BUY size=32.02 @ 0.220 = $7.05 | ev=+0.130
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6cdd1177ccdfbfd4f68346b3e502d0bbf60b7ac90dbe074c6672a503a1316ec7', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Sho Shimabukuro | TENNIS/deep | Stuttgart Open: Sho Shimabukuro vs
+   db_price=0.280 ask=0.370 -> limit=0.280
+   BUY size=20.52 @ 0.280 = $5.74 | ev=+0.098
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 14:00 ===
+latest_run: 2026-06-10T14:00:12
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Alexander Shevchenko | TENNIS/deep | Bratislava: Alexander Shevchenko v
+   db_price=0.255 ask=0.480 -> limit=0.260
+   BUY size=29.33 @ 0.260 = $7.63 | ev=+0.135
+   (已下过此标的, 跳过不重复)
+
+#2 Julia Grabher | TENNIS/deep | Modena: Lucia Bronzetti vs Julia G
+   db_price=0.375 ask=0.720 -> limit=0.380
+   BUY size=16.18 @ 0.380 = $6.15 | ev=+0.091
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x01ac2018104c76b6e2ff338d2d6f4d629958c075461686661781058e5a2c5ecd', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 15:00 ===
+latest_run: 2026-06-10T15:00:12
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Hernan Casanova | TENNIS/mid | Tucuman: Samuel Heredia vs Hernan 
+   db_price=0.475 ask=0.780 -> limit=0.480
+   BUY size=56.25 @ 0.480 = $27.00 | ev=+0.299
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x065dd04c10b64b9284fddf5f4892cc13b94d8b212c15ae4452f16c38c605f332', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Alexander Shevchenko | TENNIS/deep | Bratislava: Alexander Shevchenko v
+   db_price=0.255 ask=0.480 -> limit=0.260
+   BUY size=29.33 @ 0.260 = $7.63 | ev=+0.135
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 16:00 ===
+latest_run: 2026-06-10T16:00:12
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Hernan Casanova | TENNIS/stable | Tucuman: Samuel Heredia vs Hernan 
+   db_price=0.720 ask=0.760 -> limit=0.720
+   BUY size=23.95 @ 0.720 = $17.24 | ev=+0.054
+   (已下过此标的, 跳过不重复)
+
+#2 Alexander Shevchenko | TENNIS/deep | Bratislava: Alexander Shevchenko v
+   db_price=0.250 ask=0.470 -> limit=0.250
+   BUY size=31.42 @ 0.250 = $7.85 | ev=+0.140
+   (已下过此标的, 跳过不重复)
+
+#3 Mayar Sherif | TENNIS/deep | Modena: Leyre Romero Gormaz vs May
+   db_price=0.395 ask=0.700 -> limit=0.400
+   BUY size=30.0 @ 0.400 = $12.00 | ev=+0.210
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x53638e142bfc4bb7559222484e5d430254c1b4c25edf8640a24164d2072c0c37', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 17:00 ===
+latest_run: 2026-06-10T17:00:12
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Hernan Casanova | TENNIS/stable | Tucuman: Samuel Heredia vs Hernan 
+   db_price=0.740 ask=0.750 -> limit=0.740
+   BUY size=15.74 @ 0.740 = $11.65 | ev=+0.034
+   (已下过此标的, 跳过不重复)
+
+#2 Tamara Zidansek | TENNIS/mid | Modena: Tamara Zidansek vs Nuria B
+   db_price=0.490 ask=0.940 -> limit=0.490
+   BUY size=52.72 @ 0.490 = $25.83 | ev=+0.200
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x808fcb541adf4148302c79ad3ae43510938535fb0f9035c0fed3a62cb6915e51', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Mayar Sherif | TENNIS/mid | Modena: Leyre Romero Gormaz vs May
+   db_price=0.520 ask=0.640 -> limit=0.520
+   BUY size=22.48 @ 0.520 = $11.69 | ev=+0.085
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 18:00 ===
+latest_run: 2026-06-10T18:00:14
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Tamara Zidansek | TENNIS/stable | Modena: Tamara Zidansek vs Nuria B
+   db_price=0.630 ask=0.780 -> limit=0.630
+   BUY size=23.01 @ 0.630 = $14.50 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 19:00 ===
+latest_run: 2026-06-10T19:00:13
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Tamara Zidansek | TENNIS/stable | Modena: Tamara Zidansek vs Nuria B
+   db_price=0.635 ask=0.760 -> limit=0.640
+   BUY size=21.04 @ 0.640 = $13.46 | ev=+0.055
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 20:00 ===
+latest_run: 2026-06-10T20:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 21:00 ===
+latest_run: 2026-06-10T21:00:13
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Dusan Lajovic | TENNIS/stable | Cattolica: Dusan Lajovic vs Oriol 
+   db_price=0.625 ask=0.740 -> limit=0.620
+   BUY size=26.2 @ 0.620 = $16.25 | ev=+0.068
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x927b242385ec403d851c4036710add84dc7c46bcb18ff2c9bd8f5fb4e6c54222', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 22:00 ===
+latest_run: 2026-06-10T22:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-10 23:00 ===
+latest_run: 2026-06-10T23:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
