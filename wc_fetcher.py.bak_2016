@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""世界杯找错价 (dry-run, 只读不下单)。
+两端: Odds API(Pinnacle公允价) + gamma(Polymarket散户价), 按line对齐, 喂engine三关。
+sport=SOCCER, 完全套用网球逻辑。"""
+import urllib.request, json, sys
+sys.path.insert(0,"/root/polymarket_bot")
+from config import ODDS_API_KEY, BANKROLL
+import engine
+
+UA={"User-Agent":"Mozilla/5.0"}
+def get(url):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=25))
+
+def devig(oa, ob):
+    if oa<=1 or ob<=1: return None,None
+    ia,ib=1.0/oa,1.0/ob; t=ia+ib
+    return ia/t, ib/t
+
+def fetch_pinnacle():
+    """返回 {(home,away): {market_type: {line: (p_over/p_fav, p_under/p_dog)}}}"""
+    url=(f"https://api.the-odds-api.com/v4/sports/soccer_fifa_world_cup/odds/"
+         f"?apiKey={ODDS_API_KEY}&regions=eu&markets=totals,spreads&oddsFormat=decimal")
+    games=get(url)
+    out={}
+    for g in games:
+        h,a=g.get("home_team"),g.get("away_team")
+        for bk in g.get("bookmakers",[]):
+            if bk.get("key")!="pinnacle": continue
+            mk={}
+            for m in bk.get("markets",[]):
+                mtype=m.get("key")  # totals / spreads
+                outs=m.get("outcomes",[])
+                # totals: Over/Under 同line; spreads: 两队各自line
+                if mtype=="totals" and len(outs)>=2:
+                    line=outs[0].get("point")
+                    over=next((o for o in outs if o["name"]=="Over"),None)
+                    under=next((o for o in outs if o["name"]=="Under"),None)
+                    if over and under and line is not None:
+                        po,pu=devig(over["price"],under["price"])
+                        mk.setdefault("totals",{})[abs(float(line))]=(po,pu)
+            out[(h,a)]=mk
+    return out
+
+def fetch_polymarket():
+    """返回 {slug_key: {home,away,markets:{type:{line:(token,price_over,price_under)}}}}"""
+    evs=get("https://gamma-api.polymarket.com/events?series_id=11433&active=true&limit=80")
+    out=[]
+    for e in evs:
+        title=e.get("title","")
+        if " vs" not in title.lower(): continue
+        slug=e.get("slug","")
+        # 抓 more-markets 附属盘
+        mm=get(f"https://gamma-api.polymarket.com/events?slug={slug}-more-markets")
+        if not (isinstance(mm,list) and mm): continue
+        totals={}
+        for m in mm[0].get("markets",[]):
+            if m.get("sportsMarketType")!="totals": continue
+            line=m.get("line")
+            try:
+                prices=json.loads(m.get("outcomePrices","[]"))
+                tokens=json.loads(m.get("clobTokenIds","[]"))
+            except: continue
+            if line is not None and len(prices)>=2 and len(tokens)>=2:
+                # index0=Over, index1=Under (文档确认)
+                totals[float(line)]={"over":(tokens[0],float(prices[0])),
+                                     "under":(tokens[1],float(prices[1]))}
+        out.append({"title":title,"slug":slug,"totals":totals})
+    return out
+
+def main():
+    print("="*72)
+    print("世界杯找错价 dry-run (sport=SOCCER, 套用网球三关, 不下单)")
+    print("="*72)
+    print("抓 Pinnacle 公允价...")
+    pinn=fetch_pinnacle()
+    print("  Pinnacle 覆盖 %d 场" % len(pinn))
+    print("抓 Polymarket 盘口...")
+    poly=fetch_polymarket()
+    print("  Polymarket 单场 %d 场" % len(poly))
+
+    # 构造 candidates 喂 engine
+    candidates=[]
+    for pm in poly:
+        title=pm["title"]
+        # 匹配 Pinnacle (按队名模糊)
+        pmatch=None
+        for (h,a),mk in pinn.items():
+            if h and (h.split()[0].lower() in title.lower() or a.split()[0].lower() in title.lower()):
+                pmatch=mk; break
+        if not pmatch or "totals" not in pmatch: continue
+        # line对齐: 两边都有的totals线
+        common=sorted(set(pm["totals"].keys()) & set(pmatch["totals"].keys()))
+        for line in common:
+            p_over_fair, p_under_fair = pmatch["totals"][line]
+            # Over 一腿
+            tok_o, price_o = pm["totals"][line]["over"]
+            candidates.append({"sport":"SOCCER","price":price_o,"p_raw":p_over_fair,
+                "p_source":"pinnacle","event_title":f"{title} O/U{line} OVER",
+                "token_id":tok_o,"asset":f"Over {line}","start_time":"","slug":pm["slug"]})
+            # Under 一腿
+            tok_u, price_u = pm["totals"][line]["under"]
+            candidates.append({"sport":"SOCCER","price":price_u,"p_raw":p_under_fair,
+                "p_source":"pinnacle","event_title":f"{title} O/U{line} UNDER",
+                "token_id":tok_u,"asset":f"Under {line}","start_time":"","slug":pm["slug"]})
+
+    print("\n构造候选 %d 个(Over/Under各算一腿)" % len(candidates))
+    if not candidates:
+        print("无可比对候选(line没对齐上或队名没匹配)"); return
+
+    # 喂 engine.analyze (完全套用网球三关)
+    result=engine.analyze(candidates, BANKROLL)
+    appr=result.get("approved",[])
+    print("\n=== 三关后 APPROVED: %d 个 ===" % len(appr))
+    for m in appr:
+        print("  ✅ %s" % m.get("event_title","")[:50])
+        print("     price=%.3f p_raw=%.3f p_cal=%.3f edge=%s ev=%s tier=%s bet=$%s" % (
+            m.get("price",0),m.get("p_raw",0),m.get("p_calibrated",0),
+            m.get("edge"),m.get("ev"),m.get("tier"),m.get("bet_amount")))
+    print("\n拦截 %d | 人工 %d" % (len(result.get("rejected",[])),len(result.get("pending_manual",[]))))
+    print("\n[DRY-RUN] 仅分析, 未下单")
+
+if __name__=="__main__": main()

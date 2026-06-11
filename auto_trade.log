@@ -1677,3 +1677,151 @@ latest_run: 2026-06-10T23:00:14
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 00:00 ===
+latest_run: 2026-06-11T00:00:12
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 08:00 ===
+latest_run: 2026-06-11T08:00:10
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 09:00 ===
+latest_run: 2026-06-11T09:00:10
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Hynek Barton | TENNIS/mid | Bratislava: Alexander Shevchenko v
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=17.07 @ 0.500 = $8.53 | ev=+0.064
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2d01d2a86d49e4c0f7fe4f3fe66a3cd4bbff4950c8b8fc2aa43d668ea6431414', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 10:00 ===
+latest_run: 2026-06-11T10:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Hynek Barton | TENNIS/mid | Bratislava: Alexander Shevchenko v
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=17.07 @ 0.500 = $8.53 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 11:00 ===
+latest_run: 2026-06-11T11:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Hynek Barton | TENNIS/mid | Bratislava: Alexander Shevchenko v
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=17.07 @ 0.500 = $8.53 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 12:00 ===
+latest_run: 2026-06-11T12:00:10
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Hynek Barton | TENNIS/mid | Bratislava: Alexander Shevchenko v
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=17.07 @ 0.500 = $8.53 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+
+#2 Dusan Lajovic | TENNIS/stable | Cattolica: Dusan Lajovic vs Oriol 
+   db_price=0.655 ask=0.660 -> limit=0.660
+   BUY size=11.8 @ 0.660 = $7.79 | ev=+0.030
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 13:00 ===
+latest_run: 2026-06-11T13:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Nick Hardt | TENNIS/deep | Tucuman: Nicolas Kicker vs Nick Ha
+   db_price=0.330 ask=0.600 -> limit=0.330
+   BUY size=36.36 @ 0.330 = $12.00 | ev=+0.208
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xadbbb76e1cd77717bbcfaa8213d4c65f6777c5620d8ef393bd34a5322a3cc868', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 14:00 ===
+latest_run: 2026-06-11T14:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 15:00 ===
+latest_run: 2026-06-11T15:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 16:00 ===
+latest_run: 2026-06-11T16:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 17:00 ===
+latest_run: 2026-06-11T17:00:11
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 18:00 ===
+latest_run: 2026-06-11T18:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Andrea Guerrieri | TENNIS/mid | Cattolica: Francesco Forti vs Andr
+   db_price=0.575 ask=0.660 -> limit=0.570
+   BUY size=21.01 @ 0.570 = $11.98 | ev=+0.077
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x93acb91d0e68ba391a5ee6b7643d4cb1aa556f755bdb347cdbc738a028bbf72f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 19:00 ===
+latest_run: 2026-06-11T19:00:12
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 20:00 ===
+latest_run: 2026-06-11T20:00:17
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Lorenzo Joaquin Rodriguez | TENNIS/deep | Tucuman: Lorenzo Joaquin Rodriguez
+   db_price=0.265 ask=0.270 -> limit=0.260
+   BUY size=19.78 @ 0.260 = $5.14 | ev=+0.090
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc3018d2cc92a235e5b85fe603b939d78d16eca7563016393389a426394a9fa2f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 21:00 ===
+latest_run: 2026-06-11T21:00:11
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Lorenzo Joaquin Rodriguez | TENNIS/deep | Tucuman: Lorenzo Joaquin Rodriguez
+   db_price=0.265 ask=0.270 -> limit=0.260
+   BUY size=19.78 @ 0.260 = $5.14 | ev=+0.090
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 22:00 ===
+latest_run: 2026-06-11T22:00:12
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Lorenzo Joaquin Rodriguez | TENNIS/deep | Tucuman: Lorenzo Joaquin Rodriguez
+   db_price=0.265 ask=0.270 -> limit=0.260
+   BUY size=19.78 @ 0.260 = $5.14 | ev=+0.090
+   (已下过此标的, 跳过不重复)
+
+#2 Andrea Guerrieri | TENNIS/mid | Cattolica: Francesco Forti vs Andr
+   db_price=0.590 ask=0.620 -> limit=0.590
+   BUY size=16.95 @ 0.590 = $10.00 | ev=+0.062
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-11 23:00 ===
+latest_run: 2026-06-11T23:00:12
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
