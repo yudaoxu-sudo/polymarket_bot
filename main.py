@@ -132,6 +132,15 @@ def main():
     covered = sum(1 for c in candidates if c["p_source"] != "missing")
     print(f"  候选 {len(candidates)} 个，其中赔率覆盖 {covered} 个（{covered*100//max(len(candidates),1)}%）")
 
+    # ========== Step 3.5: 合并世界杯 candidates (2026-06-11, 与网球/NBA同流程) ==========
+    try:
+        import wc_fetcher
+        wc_cands, _wm, _wl, _, _ = wc_fetcher.build_candidates()
+        candidates.extend(wc_cands)
+        print(f"  + 世界杯 candidates: {len(wc_cands)} 腿 (匹配{_wm}场/对齐{_wl}场)")
+    except Exception as _ewc:
+        print(f"  ⚠️ 世界杯抓取异常(不影响主流程): {_ewc}")
+
     # ========== Step 4: v7.2 引擎 ==========
     print("Step 4: v7.2 引擎分析...")
     result = analyze(candidates, BANKROLL)

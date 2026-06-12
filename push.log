@@ -714,3 +714,27 @@ M	run.log
 M	settle.log
 M	shadow_book.db
 Your branch is up to date with 'origin/main'.
+[main 9133ee0] auto backup 2026-06-11 23:30
+ 16 files changed, 3277 insertions(+)
+ create mode 100644 __pycache__/wc_fetcher.cpython-38.pyc
+ create mode 100644 config.py.bak_soccer_20260611_2006
+ create mode 100644 wc_fetcher.py
+ create mode 100644 wc_fetcher.py.bak_2016
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   60c864c..9133ee0  HEAD -> main
+[2026-06-11 23:30:09] 推送完成
+[2026-06-12 23:30:02] 数据库已复制到项目目录
+M	__pycache__/main.cpython-38.pyc
+M	__pycache__/wc_fetcher.cpython-38.pyc
+M	auto_trade.log
+M	daily_report.log
+M	fills_notify.log
+M	fills_sync.log
+M	main.py
+M	pair_alert.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+M	wc_fetcher.py
+Your branch is up to date with 'origin/main'.
