@@ -1915,3 +1915,194 @@ latest_run: 2026-06-12T23:00:20
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 00:00 ===
+latest_run: 2026-06-13T00:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 08:00 ===
+latest_run: 2026-06-13T08:00:17
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Oleksii Krutykh | TENNIS/stable | ITF Ceska Lipa: Oleksii Krutykh vs
+   db_price=0.810 ask=0.820 -> limit=0.810
+   BUY size=26.4 @ 0.810 = $21.38 | ev=+0.045
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x74e8a2dc414064fdf73465ba8bb7812fcc54903e53db72e71f7a46a8eae30dfe', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 09:00 ===
+latest_run: 2026-06-13T09:00:16
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Oleksii Krutykh | TENNIS/stable | ITF Ceska Lipa: Oleksii Krutykh vs
+   db_price=0.815 ask=0.820 -> limit=0.820
+   BUY size=23.82 @ 0.820 = $19.53 | ev=+0.040
+   (已下过此标的, 跳过不重复)
+
+#2 Daniil Medvedev | TENNIS/stable | Libema Open: Daniil Medvedev vs Ma
+   db_price=0.620 ask=0.680 -> limit=0.620
+   BUY size=10.19 @ 0.620 = $6.32 | ev=+0.027
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3befca4f5c6bb5e9849f2e19c56aa5c61d75749245bbe5755b65a0a124738396', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 10:00 ===
+latest_run: 2026-06-13T10:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Oleksii Krutykh | TENNIS/stable | ITF Ceska Lipa: Oleksii Krutykh vs
+   db_price=0.815 ask=0.820 -> limit=0.820
+   BUY size=23.82 @ 0.820 = $19.53 | ev=+0.040
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 11:00 ===
+latest_run: 2026-06-13T11:00:17
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Oleksii Krutykh | TENNIS/stable | ITF Ceska Lipa: Oleksii Krutykh vs
+   db_price=0.815 ask=0.820 -> limit=0.820
+   BUY size=23.82 @ 0.820 = $19.53 | ev=+0.040
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 12:00 ===
+latest_run: 2026-06-13T12:00:15
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Oleksii Krutykh | TENNIS/stable | ITF Ceska Lipa: Oleksii Krutykh vs
+   db_price=0.815 ask=0.820 -> limit=0.820
+   BUY size=23.82 @ 0.820 = $19.53 | ev=+0.040
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 13:00 ===
+latest_run: 2026-06-13T13:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 14:00 ===
+latest_run: 2026-06-13T14:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 15:00 ===
+latest_run: 2026-06-13T15:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 16:00 ===
+latest_run: 2026-06-13T16:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 17:00 ===
+latest_run: 2026-06-13T17:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 18:00 ===
+latest_run: 2026-06-13T18:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 19:00 ===
+latest_run: 2026-06-13T19:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Caty McNally | TENNIS/mid | Nottingham Open, Qualification: Ca
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=51.48 @ 0.500 = $25.74 | ev=+0.193
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x9b820fbf0e37de889500728102d0d8c713d04e9f028c778a98d4ecad29b959fe', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+[py_clob_client_v2] request error: The read operation timed out
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 20:00 ===
+latest_run: 2026-06-13T20:00:21
+approved rows: 3
+plans: 2 | skips: 1
+execute: true
+
+#1 Caty McNally | TENNIS/mid | Nottingham Open, Qualification: Ca
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=51.48 @ 0.500 = $25.74 | ev=+0.193
+   (已下过此标的, 跳过不重复)
+
+#2 Kamilla Rakhimova | TENNIS/mid | Nottingham Open, Qualification: Ok
+   db_price=0.495 ask=0.500 -> limit=0.500
+   BUY size=34.06 @ 0.500 = $17.03 | ev=+0.130
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe1074dad29c8d2ab8a738efdad78a127107cbcd8c11068c28b17fbe1ab0b2218', 'takingAmount': '34.06', 'makingAmount': '17.03', 'status': 'matched', 'transactionsHashes': ['0x149839333f0e7a655d76fb0e6d990ed53752b5b199aba0089aaa8dfda734792d'], 'success': True}
+
+✓ 已推送下单通知
+
+=== SKIPS ===
+- Veronika Erjavec: no book: PolyApiException
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 21:00 ===
+latest_run: 2026-06-13T21:00:20
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Veronika Erjavec | TENNIS/deep | Nottingham Open, Qualification: Vi
+   db_price=0.235 ask=0.240 -> limit=0.230
+   BUY size=28.64 @ 0.230 = $6.59 | ev=+0.120
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc1f202d41859b98946b85aa36de3255b0b32c1865619abad9c481aa39dca192f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Caty McNally | TENNIS/mid | Nottingham Open, Qualification: Ca
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=51.48 @ 0.500 = $25.74 | ev=+0.193
+   (已下过此标的, 跳过不重复)
+
+#3 Kamilla Rakhimova | TENNIS/mid | Nottingham Open, Qualification: Ok
+   db_price=0.495 ask=0.500 -> limit=0.500
+   BUY size=33.56 @ 0.500 = $16.78 | ev=+0.128
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 22:00 ===
+latest_run: 2026-06-13T22:00:19
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Caty McNally | TENNIS/mid | Nottingham Open, Qualification: Ca
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=51.48 @ 0.500 = $25.74 | ev=+0.193
+   (已下过此标的, 跳过不重复)
+
+#2 Veronika Erjavec | TENNIS/deep | Nottingham Open, Qualification: Vi
+   db_price=0.240 ask=0.250 -> limit=0.240
+   BUY size=26.48 @ 0.240 = $6.36 | ev=+0.115
+   (已下过此标的, 跳过不重复)
+
+#3 Kamilla Rakhimova | TENNIS/mid | Nottingham Open, Qualification: Ok
+   db_price=0.495 ask=0.500 -> limit=0.500
+   BUY size=33.56 @ 0.500 = $16.78 | ev=+0.128
+   (已下过此标的, 跳过不重复)
+
+#4 Oliver Tarvet | TENNIS/mid | Nottingham 2: Oliver Tarvet vs Rom
+   db_price=0.425 ask=0.450 -> limit=0.420
+   BUY size=58.68 @ 0.420 = $24.65 | ev=+0.215
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x268680bcfe7e10c3d3771aead8ac72e033d272287d8aed466a474a2dd6bb635a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-13 23:00 ===
+latest_run: 2026-06-13T23:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Veronika Erjavec | TENNIS/deep | Nottingham Open, Qualification: Vi
+   db_price=0.245 ask=0.250 -> limit=0.240
+   BUY size=25.5 @ 0.240 = $6.12 | ev=+0.110
+   (已下过此标的, 跳过不重复)
+
+#2 Oliver Tarvet | TENNIS/mid | Nottingham 2: Oliver Tarvet vs Rom
+   db_price=0.435 ask=0.510 -> limit=0.440
+   BUY size=54.35 @ 0.440 = $23.91 | ev=+0.205
+   (已下过此标的, 跳过不重复)
