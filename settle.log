@@ -2162,3 +2162,43 @@
   网球: WIN/LOSS 170 | REFUND 0 | 仍 PENDING 100
   NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 22 条
+[2026-06-14T00:00:02] 赛果回填开始
+  待回填总数 482: 网球 482, NBA 0
+  [网球] 待回填 482 条，查询 5 天 fixtures
+  [网球] 拉到 1143 场比赛
+  [兜底] 发现 4 条开赛超48h仍 PENDING
+    Polymarket 救回: WIN 0 | LOSS 0 | 真50-50 4 | 兜底REFUND 0
+[完成] 耗时 22.4s
+  网球: WIN/LOSS 414 | REFUND 0 | 仍 PENDING 68
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 4 条
+[2026-06-14T06:00:02] 赛果回填开始
+  待回填总数 442: 网球 442, NBA 0
+  [网球] 待回填 442 条，查询 5 天 fixtures
+  [网球] 拉到 1242 场比赛
+  [兜底] 发现 8 条开赛超48h仍 PENDING
+    Polymarket 救回: WIN 0 | LOSS 0 | 真50-50 8 | 兜底REFUND 0
+[完成] 耗时 22.6s
+  网球: WIN/LOSS 350 | REFUND 14 | 仍 PENDING 78
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 8 条
+[2026-06-14T10:00:01] 赛果回填开始
+  待回填总数 70: 网球 70, NBA 0
+  [网球] 待回填 70 条，查询 4 天 fixtures
+  [网球] 拉到 830 场比赛
+[完成] 耗时 10.1s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 70
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-06-14T20:00:01] 赛果回填开始
+  待回填总数 184: 网球 118, NBA 66
+  [网球] 待回填 118 条，查询 5 天 fixtures
+  [网球] 拉到 934 场比赛
+  [NBA] 待回填 66 条
+  [NBA] 拉到 1 场比赛
+  [兜底] 发现 10 条开赛超48h仍 PENDING
+    Polymarket 救回: WIN 5 | LOSS 5 | 真50-50 0 | 兜底REFUND 0
+[完成] 耗时 15.1s
+  网球: WIN/LOSS 48 | REFUND 0 | 仍 PENDING 70
+  NBA:  WIN/LOSS 66 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 10 条

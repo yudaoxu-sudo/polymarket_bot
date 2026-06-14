@@ -2106,3 +2106,239 @@ execute: true
    db_price=0.435 ask=0.510 -> limit=0.440
    BUY size=54.35 @ 0.440 = $23.91 | ev=+0.205
    (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 00:00 ===
+latest_run: 2026-06-14T00:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Oliver Tarvet | TENNIS/mid | Nottingham 2: Oliver Tarvet vs Rom
+   db_price=0.475 ask=0.490 -> limit=0.480
+   BUY size=43.14 @ 0.480 = $20.71 | ev=+0.165
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 08:00 ===
+latest_run: 2026-06-14T08:00:19
+approved rows: 5
+plans: 4 | skips: 1
+execute: true
+
+#1 Jaime Faria | TENNIS/stable | Nottingham 2: Jaime Faria vs Moez 
+   db_price=0.685 ask=0.850 -> limit=0.680
+   BUY size=44.12 @ 0.680 = $30.00 | ev=+0.138
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xbfac14da18f2bf38cffd858c5bba55699965fd4971e6b2c30bb0bd311fa90c0e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Yunchaokete Bu | TENNIS/deep | Nottingham 2: Yunchaokete Bu vs Ot
+   db_price=0.255 ask=0.480 -> limit=0.260
+   BUY size=46.15 @ 0.260 = $12.00 | ev=+0.225
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa844ffa52778e179eb80efdc6d6ecd5695c0e31919bb8471841262298a4bcd18', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Henrique Rocha | TENNIS/deep | Nottingham 2: Henrique Rocha vs Ch
+   db_price=0.360 ask=0.500 -> limit=0.360
+   BUY size=21.38 @ 0.360 = $7.70 | ev=+0.117
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x843739e64eff2442ab314da9cb21b357065e08a5bdf2a178a08c4dc25270969f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Under 2.5 | SOCCER/stable | Brazil vs. Morocco O/U2.5 UNDER
+   db_price=0.625 ask=0.800 -> limit=0.620
+   BUY size=41.58 @ 0.620 = $25.78 | ev=+0.107
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xdab75e0a2b016558e3e56a69dab00b0d967614f3c6f2b06e2c8e6725807e1575', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+
+=== SKIPS ===
+- Tomas Barrios: amount $4.76 < min $5.0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 09:00 ===
+latest_run: 2026-06-14T09:00:17
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Jaime Faria | TENNIS/stable | Nottingham 2: Jaime Faria vs Moez 
+   db_price=0.780 ask=0.840 -> limit=0.780
+   BUY size=22.39 @ 0.780 = $17.47 | ev=+0.043
+   (已下过此标的, 跳过不重复)
+
+#2 Yunchaokete Bu | TENNIS/deep | Nottingham 2: Yunchaokete Bu vs Ot
+   db_price=0.370 ask=0.480 -> limit=0.370
+   BUY size=19.82 @ 0.370 = $7.33 | ev=+0.110
+   (已下过此标的, 跳过不重复)
+
+#3 Tomas Barrios | TENNIS/deep | Nottingham 2: Tomas Barrios vs Ben
+   db_price=0.150 ask=0.220 -> limit=0.150
+   BUY size=37.6 @ 0.150 = $5.64 | ev=+0.114
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfba8817b2d2e5b3181bed74681d7dce3b014c72c13ec7c3f3de8c2f82fd16d87', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 10:00 ===
+latest_run: 2026-06-14T10:00:17
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Victoria Milovanova | TENNIS/mid | ITF Monastir: Victoria Milovanova 
+   db_price=0.540 ask=0.550 -> limit=0.540
+   BUY size=20.59 @ 0.540 = $11.12 | ev=+0.078
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb75c9ef87edbb3687ea89a8070bf90b532dbf3aabe65edb506e12a4e3dd85208', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Joao Domingues | TENNIS/mid | ITF Martos: Joao Domingues vs Pabl
+   db_price=0.535 ask=0.540 -> limit=0.540
+   BUY size=15.87 @ 0.540 = $8.57 | ev=+0.060
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb8d1fae13f7d31f37f61052f01ce73881f8f7697681374359bd78622b1407891', 'takingAmount': '15.87', 'makingAmount': '8.5698', 'status': 'matched', 'transactionsHashes': ['0x2710f32670ec8cbd7bb778bb4c3b06bf7d8d9880b72aebacd31fceb0ec6d4913'], 'success': True}
+
+#3 Yunchaokete Bu | TENNIS/deep | Nottingham 2: Yunchaokete Bu vs Ot
+   db_price=0.370 ask=0.480 -> limit=0.370
+   BUY size=19.82 @ 0.370 = $7.33 | ev=+0.110
+   (已下过此标的, 跳过不重复)
+
+#4 Under 2.5 | SOCCER/mid | Haiti vs. Scotland O/U2.5 UNDER
+   db_price=0.415 ask=0.550 -> limit=0.420
+   BUY size=29.17 @ 0.420 = $12.25 | ev=+0.109
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8f7f950379b397e79e414e49b73dbdf848252d2c7ae8ff85d17fe39da27f9cdf', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 11:00 ===
+latest_run: 2026-06-14T11:00:18
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Joao Domingues | TENNIS/mid | ITF Martos: Joao Domingues vs Pabl
+   db_price=0.535 ask=0.540 -> limit=0.540
+   BUY size=15.87 @ 0.540 = $8.57 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+
+#2 Yunchaokete Bu | TENNIS/deep | Nottingham 2: Yunchaokete Bu vs Ot
+   db_price=0.390 ask=0.470 -> limit=0.390
+   BUY size=15.89 @ 0.390 = $6.20 | ev=+0.090
+   (已下过此标的, 跳过不重复)
+
+#3 Under 1.5 | SOCCER/mid | Haiti vs. Scotland O/U1.5 UNDER
+   db_price=0.615 ask=0.910 -> limit=0.620
+   BUY size=43.55 @ 0.620 = $27.00 | ev=+0.163
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x51103da6d3dd67ab56e285ab6ac9fcfbfa6a663675e32d22b9ca238d56a73b9a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 12:00 ===
+latest_run: 2026-06-14T12:00:18
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Cesar Bouchelaghem | TENNIS/stable | ITF Monastir: Dominick Mosejczuk v
+   db_price=0.640 ask=0.650 -> limit=0.640
+   BUY size=10.17 @ 0.640 = $6.51 | ev=+0.026
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x09fb6aa34be758de75400ab7aa5a93c2ca81fee6ff95dcc2222329d59d833c02', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Joao Domingues | TENNIS/mid | ITF Martos: Joao Domingues vs Pabl
+   db_price=0.535 ask=0.540 -> limit=0.540
+   BUY size=15.87 @ 0.540 = $8.57 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+
+#3 Yunchaokete Bu | TENNIS/mid | Nottingham 2: Yunchaokete Bu vs Ot
+   db_price=0.430 ask=0.460 -> limit=0.430
+   BUY size=27.22 @ 0.430 = $11.70 | ev=+0.101
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 13:00 ===
+latest_run: 2026-06-14T13:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 14:00 ===
+latest_run: 2026-06-14T14:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 15:00 ===
+latest_run: 2026-06-14T15:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 16:00 ===
+latest_run: 2026-06-14T16:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Dayana Yastremska | TENNIS/mid | Nottingham Open: Lois Boisson vs D
+   db_price=0.485 ask=0.750 -> limit=0.480
+   BUY size=56.25 @ 0.480 = $27.00 | ev=+0.250
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x44c08237071ac1cc6984c70da1ea78966aaa27bc84ec729b96a513e7e6c88a92', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 17:00 ===
+latest_run: 2026-06-14T17:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Billy Harris | TENNIS/deep | Nottingham 2: Coleman Wong vs Bill
+   db_price=0.280 ask=0.490 -> limit=0.280
+   BUY size=29.48 @ 0.280 = $8.25 | ev=+0.141
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7949dd95b9b6ee499f6d634269e87f97c02f5c6fceb244769a4353093f353b00', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 18:00 ===
+latest_run: 2026-06-14T18:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Dayana Yastremska | TENNIS/stable | Nottingham Open: Lois Boisson vs D
+   db_price=0.655 ask=0.800 -> limit=0.660
+   BUY size=32.88 @ 0.660 = $21.70 | ev=+0.083
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 19:00 ===
+latest_run: 2026-06-14T19:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Dayana Yastremska | TENNIS/stable | Nottingham Open: Lois Boisson vs D
+   db_price=0.655 ask=0.790 -> limit=0.660
+   BUY size=34.85 @ 0.660 = $23.00 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 20:00 ===
+latest_run: 2026-06-14T20:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 21:00 ===
+latest_run: 2026-06-14T21:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 22:00 ===
+latest_run: 2026-06-14T22:00:24
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Iva Jovic | TENNIS/mid | Nottingham Open: Iva Jovic vs Karo
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=25.18 @ 0.500 = $12.59 | ev=+0.094
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x502b2eadd94d4e777c874f1a3d69591cff5e9c30f37e7c65ae3c2118c3113e3c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-14 23:00 ===
+latest_run: 2026-06-14T23:00:22
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Facundo Acosta | TENNIS/stable | Poznan: Facundo Acosta vs Franco R
+   db_price=0.645 ask=0.740 -> limit=0.640
+   BUY size=43.01 @ 0.640 = $27.53 | ev=+0.109
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x33a9dc2011e2c5a9d6ab7394a58f969ffcb0a368e225f62cc5c9a97590de3856', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Maks Kasnikowski | TENNIS/stable | Poznan: Maks Kasnikowski vs Lorenz
+   db_price=0.635 ask=0.720 -> limit=0.640
+   BUY size=11.68 @ 0.640 = $7.47 | ev=+0.030
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x34ed43a379cbb2ae75de3228f863985db7a3c877849c5fe4478e4208cb066c0f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Jacopo Vasami | TENNIS/stable | Parma: Ilia Simakin vs Jacopo Vasa
+   db_price=0.635 ask=0.790 -> limit=0.640
+   BUY size=35.4 @ 0.640 = $22.66 | ev=+0.092
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa915d5eb770221ac4a3bcc9d5745ba140017c65ccbda09f623296b8067374fe4', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
