@@ -2342,3 +2342,360 @@ execute: true
    >>> 已提交: {'errorMsg': '', 'orderID': '0xa915d5eb770221ac4a3bcc9d5745ba140017c65ccbda09f623296b8067374fe4', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 00:00 ===
+latest_run: 2026-06-15T00:00:21
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Manoj Dhamne Manas | TENNIS/stable | Royan: Leo Raquillet vs Manoj Dham
+   db_price=0.630 ask=0.800 -> limit=0.630
+   BUY size=32.5 @ 0.630 = $20.48 | ev=+0.084
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x96f9358861bd6cc07b91105e270af3c3285e7799774b1876652ba684fab152a0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Yunchaokete Bu | TENNIS/mid | Nottingham 2: Yunchaokete Bu vs Ot
+   db_price=0.430 ask=0.450 -> limit=0.430
+   BUY size=17.1 @ 0.430 = $7.35 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+
+#3 Roberto Carballes Baena | TENNIS/mid | Parma: Miguel Damas vs Roberto Car
+   db_price=0.610 ask=0.650 -> limit=0.610
+   BUY size=19.42 @ 0.610 = $11.85 | ev=+0.070
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x247c32b8c92a09f28e9000b96567c03bc55bb3fcdbed5e466d50d01ad95889d6', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 08:00 ===
+latest_run: 2026-06-15T08:00:19
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Colton Smith | TENNIS/deep | Dublin: Clement Chidekh vs Colton 
+   db_price=0.350 ask=0.640 -> limit=0.350
+   BUY size=34.29 @ 0.350 = $12.00 | ev=+0.219
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x722a7a5bae687ee02fcadbe5ac066495143d150d023fc79ab5642637c224db67', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Juan Pablo Ficovich | TENNIS/deep | Dublin: Juan Pablo Ficovich vs Nic
+   db_price=0.340 ask=0.620 -> limit=0.340
+   BUY size=35.29 @ 0.340 = $12.00 | ev=+0.225
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x38127b4243fd62d6fc600ba6924d841bd5ee1f5f5d5fe1ba66e031600e09b5ec', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Damir Dzumhur | TENNIS/deep | Parma: Buvaysar Gadamauri vs Damir
+   db_price=0.340 ask=0.650 -> limit=0.340
+   BUY size=35.29 @ 0.340 = $12.00 | ev=+0.285
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe47cbae8b1b2dd0191fbd30dd3753fbcb634f9bbad6269b6598e67bab79e8762', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Miriam Bulgaru | TENNIS/mid | Brescia: Danka Kovinic vs Miriam B
+   db_price=0.485 ask=0.900 -> limit=0.480
+   BUY size=55.04 @ 0.480 = $26.42 | ev=+0.206
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x389329ee511cefa9039b651d649c4a9edb216c39cf0bff3ae3d84fe8118ba3d4', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Jazmin Ortenzi | TENNIS/mid | Brescia: Jazmin Ortenzi vs Frances
+   db_price=0.500 ask=0.920 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.213
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xff67dd0f25b8fffa3b04b8c9a9ae6546f953d582f6216b9773981173690f0c43', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 09:00 ===
+latest_run: 2026-06-15T09:00:19
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/mid | Brescia: Raluca Serban vs Mayar Sh
+   db_price=0.510 ask=0.900 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.354
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xdde2358245d42c4b092b4bbf35d6d3c09267c8d33ca009dd7cbb4259bb1b25d1', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Alvaro Guillen Meza | TENNIS/deep | Parma: Alvaro Guillen Meza vs Fede
+   db_price=0.295 ask=0.510 -> limit=0.290
+   BUY size=22.1 @ 0.290 = $6.41 | ev=+0.108
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x375ff55a6854186b35a418731b7b87a231aa249b63a80a68f06ac45a3130d103', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Daniel Galan | TENNIS/deep | Parma: Daniel Galan vs Zsombor Pir
+   db_price=0.310 ask=0.440 -> limit=0.310
+   BUY size=25.63 @ 0.310 = $7.95 | ev=+0.131
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x22ee1273f2c7c02a1dafeadfb366e3f3534e57bb4ec281f22bac044c91b4eb61', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Matilde Jorge | TENNIS/deep | Figueira Da Foz: Matilde Jorge vs 
+   db_price=0.155 ask=0.240 -> limit=0.160
+   BUY size=34.5 @ 0.160 = $5.52 | ev=+0.111
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x0f10bade3fe744b10ab45859e110eddf0061f16a3d8a986c9bbf78c65650120e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Grigor Dimitrov | TENNIS/mid | Dublin: Grigor Dimitrov vs Chris R
+   db_price=0.515 ask=0.970 -> limit=0.520
+   BUY size=27.63 @ 0.520 = $14.37 | ev=+0.106
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x646bb27b4746084feef0b9fce64cf1013f44733a57a8adb15754dac8bca9f2e0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Mark Lajal | TENNIS/mid | Dublin: Mark Lajal vs Ugo Blanchet
+   db_price=0.505 ask=0.980 -> limit=0.500
+   BUY size=49.23 @ 0.500 = $24.61 | ev=+0.185
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd4bf3a5f75b1139b905ed8807d09cf9aa2a75e42e9f05a3a9de3f1de18d64d57', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 10:00 ===
+latest_run: 2026-06-15T10:00:19
+approved rows: 8
+plans: 8 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/stable | Brescia: Raluca Serban vs Mayar Sh
+   db_price=0.705 ask=0.870 -> limit=0.700
+   BUY size=42.86 @ 0.700 = $30.00 | ev=+0.159
+   (已下过此标的, 跳过不重复)
+
+#2 Sumit Nagal | TENNIS/mid | Poznan: Petr Brunclik vs Sumit Nag
+   db_price=0.425 ask=0.430 -> limit=0.420
+   BUY size=18.67 @ 0.420 = $7.84 | ev=+0.068
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb18e85ae19440a0a5365888ffd395823c469b920f7f24a100a419d0bfaaa5b54', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Martina Trevisan | TENNIS/mid | Brescia: Carole Monnet vs Martina 
+   db_price=0.505 ask=0.990 -> limit=0.500
+   BUY size=25.18 @ 0.500 = $12.59 | ev=+0.094
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb820fd2f377c09892ceb28e2d1e4262ee44a2a84ea8bb5f1654a136df4e93329', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Miriam Bulgaru | TENNIS/stable | Brescia: Danka Kovinic vs Miriam B
+   db_price=0.670 ask=0.820 -> limit=0.670
+   BUY size=13.01 @ 0.670 = $8.72 | ev=+0.032
+   (已下过此标的, 跳过不重复)
+
+#5 Kimmer Coppejans | TENNIS/mid | Poznan: Hynek Barton vs Kimmer Cop
+   db_price=0.445 ask=0.450 -> limit=0.440
+   BUY size=17.99 @ 0.440 = $7.92 | ev=+0.067
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x657b1e60bf447f081960c15a08d2618e7d8c1b4471456a87a51d0c424f8bdc47', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Tomasz Berkieta | TENNIS/deep | Poznan: Gonzalo Bueno vs Tomasz Be
+   db_price=0.230 ask=0.240 -> limit=0.230
+   BUY size=22.22 @ 0.230 = $5.11 | ev=+0.094
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2fb47df44ace8860571f1e74d563e32569d605aa09205ffdaa56128d2acd6d5d', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#7 Leylah Fernandez | TENNIS/stable | Nottingham Open: Zeynep Sonmez vs 
+   db_price=0.645 ask=0.650 -> limit=0.640
+   BUY size=13.41 @ 0.640 = $8.58 | ev=+0.034
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb45964deb5b0d32e5a83b695a79c2d0b60aef994b6dfaab9f0c716ab7f1ebc15', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#8 Chris Rodesch | TENNIS/deep | Dublin: Grigor Dimitrov vs Chris R
+   db_price=0.245 ask=0.470 -> limit=0.240
+   BUY size=21.88 @ 0.240 = $5.25 | ev=+0.094
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xde05108f9615dddc33e943d12dc5f05fccce5c38bb1609632263b44779fe8d47', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 11:00 ===
+latest_run: 2026-06-15T11:00:17
+approved rows: 8
+plans: 6 | skips: 2
+execute: true
+
+#1 Sumit Nagal | TENNIS/mid | Poznan: Petr Brunclik vs Sumit Nag
+   db_price=0.425 ask=0.430 -> limit=0.420
+   BUY size=18.67 @ 0.420 = $7.84 | ev=+0.068
+   (已下过此标的, 跳过不重复)
+
+#2 Damir Dzumhur | TENNIS/mid | Parma: Buvaysar Gadamauri vs Damir
+   db_price=0.520 ask=0.640 -> limit=0.520
+   BUY size=27.85 @ 0.520 = $14.48 | ev=+0.105
+   (已下过此标的, 跳过不重复)
+
+#3 Felix Balshaw | TENNIS/stable | Royan: Eliakim Coulibaly vs Felix 
+   db_price=0.705 ask=0.710 -> limit=0.700
+   BUY size=10.9 @ 0.700 = $7.63 | ev=+0.025
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4a2b82689717ea3d6446a8c1d6dbfa4adda157fd4f4a6fada6f429ce0119b228', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Miguel Damas | TENNIS/deep | Parma: Miguel Damas vs Roberto Car
+   db_price=0.210 ask=0.390 -> limit=0.210
+   BUY size=31.56 @ 0.210 = $6.63 | ev=+0.125
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x68412ee90e50778c0851e22b1915d3d98953e9c5519da63460559976e53e6e4f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Kimmer Coppejans | TENNIS/mid | Poznan: Hynek Barton vs Kimmer Cop
+   db_price=0.445 ask=0.450 -> limit=0.440
+   BUY size=17.99 @ 0.440 = $7.92 | ev=+0.067
+   (已下过此标的, 跳过不重复)
+
+#6 Jan Choinski | TENNIS/stable | Poznan: Pedro Boscardin Dias vs Ja
+   db_price=0.670 ask=0.680 -> limit=0.670
+   BUY size=11.76 @ 0.670 = $7.88 | ev=+0.029
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x78bd903f43f5558549751b99d606ba91e25001d9bc272c3a80ee4f8cff2f8c81', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+
+=== SKIPS ===
+- Kajsa Rinaldo Persson: amount $4.84 < min $5.0
+- Tomasz Berkieta: amount $4.87 < min $5.0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 12:00 ===
+latest_run: 2026-06-15T12:00:20
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Sumit Nagal | TENNIS/mid | Poznan: Petr Brunclik vs Sumit Nag
+   db_price=0.425 ask=0.430 -> limit=0.420
+   BUY size=18.67 @ 0.420 = $7.84 | ev=+0.068
+   (已下过此标的, 跳过不重复)
+
+#2 Damir Dzumhur | TENNIS/mid | Parma: Buvaysar Gadamauri vs Damir
+   db_price=0.550 ask=0.620 -> limit=0.550
+   BUY size=20.09 @ 0.550 = $11.05 | ev=+0.075
+   (已下过此标的, 跳过不重复)
+
+#3 Under 5.5 | SOCCER/stable | Sweden vs. Tunisia O/U5.5 UNDER
+   db_price=0.716 ask=0.001 -> limit=0.001
+   BUY size=25399.13 @ 0.001 = $25.40 | ev=+0.080
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf5c3587537abdfe2f06a7afba263610529fe80e28246b249a1c733d53609873f', 'takingAmount': '25399.13', 'makingAmount': '25.39913', 'status': 'matched', 'transactionsHashes': ['0xd7cb8faf5f10b986171361977bd65f6feb1227eddc3241d3a76507717769d7f5'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 13:00 ===
+latest_run: 2026-06-15T13:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 14:00 ===
+latest_run: 2026-06-15T14:00:19
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/stable | Brescia: Raluca Serban vs Mayar Sh
+   db_price=0.705 ask=0.880 -> limit=0.700
+   BUY size=42.86 @ 0.700 = $30.00 | ev=+0.130
+   (已下过此标的, 跳过不重复)
+
+#2 Damir Dzumhur | TENNIS/mid | Parma: Buvaysar Gadamauri vs Damir
+   db_price=0.520 ask=0.560 -> limit=0.520
+   BUY size=27.85 @ 0.520 = $14.48 | ev=+0.105
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 15:00 ===
+latest_run: 2026-06-15T15:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/stable | Brescia: Raluca Serban vs Mayar Sh
+   db_price=0.740 ask=0.880 -> limit=0.740
+   BUY size=40.54 @ 0.740 = $30.00 | ev=+0.095
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 16:00 ===
+latest_run: 2026-06-15T16:00:22
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/stable | Brescia: Raluca Serban vs Mayar Sh
+   db_price=0.775 ask=0.900 -> limit=0.780
+   BUY size=30.9 @ 0.780 = $24.11 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 17:00 ===
+latest_run: 2026-06-15T17:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 18:00 ===
+latest_run: 2026-06-15T18:00:20
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Emma Navarro | TENNIS/mid | Nottingham Open: Sara Bejlek vs Em
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.228
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x69407e018f56d245c24f350c51cfa174a36fa1d2aafde47b2bd1374027adb7f2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Emma Raducanu | TENNIS/mid | Nottingham Open: Emma Raducanu vs 
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=16.86 @ 0.500 = $8.43 | ev=+0.063
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5c41d7a2bf3bf6f50379730e3d4980fb5e3886b2f6a04c393bccd3ba3e623d6f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Leylah Fernandez | TENNIS/stable | Nottingham Open: Zeynep Sonmez vs 
+   db_price=0.630 ask=0.610 -> limit=0.610
+   BUY size=12.69 @ 0.610 = $7.74 | ev=+0.032
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 19:00 ===
+latest_run: 2026-06-15T19:00:21
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Nikolas Sanchez Izquierdo | TENNIS/mid | Parma: Nikolas Sanchez Izquierdo v
+   db_price=0.410 ask=0.420 -> limit=0.410
+   BUY size=19.1 @ 0.410 = $7.83 | ev=+0.070
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x018991b0ae826b17faae49aeeaec57f230a7d2ffc2e4b5e286e2e2d07eca9f17', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Alexis Galarneau | TENNIS/mid | Dublin: Alexis Galarneau vs France
+   db_price=0.585 ask=0.590 -> limit=0.580
+   BUY size=22.78 @ 0.580 = $13.21 | ev=+0.083
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xcbecd8ed76f77dda73875b00ecb9e95afde0a99a3f0eb3407a5d92cc3c3d412f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Emma Raducanu | TENNIS/mid | Nottingham Open: Emma Raducanu vs 
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=16.86 @ 0.500 = $8.43 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+
+#4 Leylah Fernandez | TENNIS/mid | Nottingham Open: Zeynep Sonmez vs 
+   db_price=0.595 ask=0.600 -> limit=0.590
+   BUY size=18.46 @ 0.590 = $10.89 | ev=+0.067
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 20:00 ===
+latest_run: 2026-06-15T20:00:22
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Alexis Galarneau | TENNIS/mid | Dublin: Alexis Galarneau vs France
+   db_price=0.585 ask=0.590 -> limit=0.580
+   BUY size=22.78 @ 0.580 = $13.21 | ev=+0.083
+   (已下过此标的, 跳过不重复)
+
+#2 Emma Raducanu | TENNIS/mid | Nottingham Open: Emma Raducanu vs 
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=16.86 @ 0.500 = $8.43 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 21:00 ===
+latest_run: 2026-06-15T21:00:22
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Nikolas Sanchez Izquierdo | TENNIS/mid | Parma: Nikolas Sanchez Izquierdo v
+   db_price=0.415 ask=0.420 -> limit=0.420
+   BUY size=17.46 @ 0.420 = $7.33 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+
+#2 Alexis Galarneau | TENNIS/mid | Dublin: Alexis Galarneau vs France
+   db_price=0.585 ask=0.590 -> limit=0.580
+   BUY size=22.78 @ 0.580 = $13.21 | ev=+0.083
+   (已下过此标的, 跳过不重复)
+
+#3 Leylah Fernandez | TENNIS/mid | Nottingham Open: Zeynep Sonmez vs 
+   db_price=0.595 ask=0.600 -> limit=0.590
+   BUY size=18.46 @ 0.590 = $10.89 | ev=+0.067
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 22:00 ===
+latest_run: 2026-06-15T22:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Leylah Fernandez | TENNIS/mid | Nottingham Open: Zeynep Sonmez vs 
+   db_price=0.575 ask=0.580 -> limit=0.570
+   BUY size=23.65 @ 0.570 = $13.48 | ev=+0.087
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-15 23:00 ===
+latest_run: 2026-06-15T23:00:22
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Ann Li | TENNIS/mid | Nottingham Open: Ann Li vs Kimberl
+   db_price=0.465 ask=0.470 -> limit=0.460
+   BUY size=17.36 @ 0.460 = $7.99 | ev=+0.065
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4a6b8673a784f933fca6590e533bcd06c80d59c84a64a87af5315af9524fb442', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Leylah Fernandez | TENNIS/mid | Nottingham Open: Zeynep Sonmez vs 
+   db_price=0.575 ask=0.580 -> limit=0.570
+   BUY size=23.65 @ 0.570 = $13.48 | ev=+0.087
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
