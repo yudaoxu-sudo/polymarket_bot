@@ -38,7 +38,7 @@ def load_latest_approved():
     latest = cur.fetchone()[0]
     cur.execute("""SELECT id,run_timestamp,sport,event_title,asset,token_id,price,
                    bet_amount,p_calibrated,ev,edge,tier,slug FROM candidates
-                   WHERE run_timestamp=? AND status=\"APPROVED\"
+                   WHERE run_timestamp=? AND status=\"APPROVED\" AND sport!=\"SOCCER\"
                    AND token_id IS NOT NULL AND token_id!=\"\" ORDER BY id""", (latest,))
     rows = cur.fetchall(); con.close()
     return latest, rows

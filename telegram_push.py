@@ -208,7 +208,8 @@ def format_report(result, bankroll, quota_info=None, health=None):
             tier_zh = {"deep": "深水区", "mid": "核心区", "stable": "稳健区"}.get(t.get("tier", ""), "")
             src = t.get("p_source", "?")
 
-            out.append(f"*#{i} {t['asset']}* ({t['sport']} · {tier_zh} · {cents}¢)")
+            _ico = {"TENNIS":"🎾","NBA":"🏀","SOCCER":"⚽"}.get(t.get('sport',''),"")
+            out.append(f"*#{i} {_ico} {t['asset']}* ({t['sport']} · {tier_zh} · {cents}¢)")
             # 检测是否重复推送
             has_prior, prior = _check_prior_push(t['asset'], t.get('event_title', ''))
             if has_prior and prior:

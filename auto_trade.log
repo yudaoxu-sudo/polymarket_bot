@@ -2699,3 +2699,246 @@ execute: true
    (已下过此标的, 跳过不重复)
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 00:00 ===
+latest_run: 2026-06-16T00:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Ann Li | TENNIS/mid | Nottingham Open: Ann Li vs Kimberl
+   db_price=0.465 ask=0.470 -> limit=0.460
+   BUY size=17.36 @ 0.460 = $7.99 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+
+#2 Leylah Fernandez | TENNIS/mid | Nottingham Open: Zeynep Sonmez vs 
+   db_price=0.575 ask=0.580 -> limit=0.570
+   BUY size=23.65 @ 0.570 = $13.48 | ev=+0.087
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 08:00 ===
+latest_run: 2026-06-16T08:00:18
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Katie Boulter | TENNIS/mid | Nottingham Open: Harriet Dart vs K
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=51.11 @ 0.500 = $25.56 | ev=+0.192
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc50c597af5526f69d7bccddbeb5857586be375cd9ecca96dc0bd950cc41909de', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Remy Bertola | TENNIS/deep | Nottingham 2: Remy Bertola vs Yibi
+   db_price=0.255 ask=0.260 -> limit=0.260
+   BUY size=23.77 @ 0.260 = $6.18 | ev=+0.110
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb10f2d2fdc06f8c42e6d268da1e311c4421f173a270aa3d31c50fe5ea2a93265', 'takingAmount': '23.77', 'makingAmount': '6.1802', 'status': 'matched', 'transactionsHashes': ['0x6ae6758e23111e062b7f9c3a0900ef0ec7cb34747e458efd867bb6fc9093365b'], 'success': True}
+
+#3 Guido Justo | TENNIS/stable | Asuncion 2: Guido Justo vs Alex He
+   db_price=0.670 ask=0.760 -> limit=0.670
+   BUY size=25.43 @ 0.670 = $17.04 | ev=+0.062
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xff7847c24ca128845af4771eb6cce243cfc08f62c55df9153f1da7e4ce3108f4', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Hernan Casanova | TENNIS/mid | Asuncion 2: Hernando Escurra vs He
+   db_price=0.425 ask=0.840 -> limit=0.420
+   BUY size=64.29 @ 0.420 = $27.00 | ev=+0.321
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3ab80b17f6793234315c380e8a6d100731b6912532a3b5c321516cca1cf8264b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Qinwen Zheng | TENNIS/stable | Nottingham Open: Talia Gibson vs Q
+   db_price=0.635 ask=0.720 -> limit=0.640
+   BUY size=19.11 @ 0.640 = $12.23 | ev=+0.050
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3380503386c36dff14ba659cb1f7cfe471e3412a5b65208c978c6903ba19d296', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 09:00 ===
+latest_run: 2026-06-16T09:00:19
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Katie Boulter | TENNIS/mid | Nottingham Open: Harriet Dart vs K
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=51.11 @ 0.500 = $25.56 | ev=+0.192
+   (已下过此标的, 跳过不重复)
+
+#2 Remy Bertola | TENNIS/deep | Nottingham 2: Remy Bertola vs Yibi
+   db_price=0.255 ask=0.260 -> limit=0.260
+   BUY size=23.77 @ 0.260 = $6.18 | ev=+0.110
+   (已下过此标的, 跳过不重复)
+
+#3 Hernan Casanova | TENNIS/stable | Asuncion 2: Hernando Escurra vs He
+   db_price=0.680 ask=0.840 -> limit=0.680
+   BUY size=27.42 @ 0.680 = $18.64 | ev=+0.066
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 10:00 ===
+latest_run: 2026-06-16T10:00:19
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Remy Bertola | TENNIS/deep | Nottingham 2: Remy Bertola vs Yibi
+   db_price=0.255 ask=0.260 -> limit=0.260
+   BUY size=23.77 @ 0.260 = $6.18 | ev=+0.110
+   (已下过此标的, 跳过不重复)
+
+#2 Hernan Casanova | TENNIS/stable | Asuncion 2: Hernando Escurra vs He
+   db_price=0.685 ask=0.840 -> limit=0.680
+   BUY size=25.75 @ 0.680 = $17.51 | ev=+0.061
+   (已下过此标的, 跳过不重复)
+
+#3 Ayla Aksu | TENNIS/mid | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.480 ask=0.650 -> limit=0.480
+   BUY size=56.25 @ 0.480 = $27.00 | ev=+0.253
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x79856dfc60d0a544e28b9b29eddc730423d47bd8cca2d3b8c6738ec95607defa', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 11:00 ===
+latest_run: 2026-06-16T11:00:19
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Remy Bertola | TENNIS/deep | Nottingham 2: Remy Bertola vs Yibi
+   db_price=0.250 ask=0.250 -> limit=0.250
+   BUY size=25.67 @ 0.250 = $6.42 | ev=+0.115
+   (已下过此标的, 跳过不重复)
+
+#2 Hernan Casanova | TENNIS/stable | Asuncion 2: Hernando Escurra vs He
+   db_price=0.685 ask=0.840 -> limit=0.680
+   BUY size=25.75 @ 0.680 = $17.51 | ev=+0.061
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 12:00 ===
+latest_run: 2026-06-16T12:00:17
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Hernan Casanova | TENNIS/stable | Asuncion 2: Hernando Escurra vs He
+   db_price=0.685 ask=0.840 -> limit=0.680
+   BUY size=25.75 @ 0.680 = $17.51 | ev=+0.061
+   (已下过此标的, 跳过不重复)
+
+#2 Ayla Aksu | TENNIS/mid | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.565 ask=0.650 -> limit=0.560
+   BUY size=37.11 @ 0.560 = $20.78 | ev=+0.137
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 13:00 ===
+latest_run: 2026-06-16T13:00:19
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Hernan Casanova | TENNIS/stable | Asuncion 2: Hernando Escurra vs He
+   db_price=0.685 ask=0.840 -> limit=0.680
+   BUY size=37.84 @ 0.680 = $25.73 | ev=+0.090
+   (已下过此标的, 跳过不重复)
+
+#2 Ayla Aksu | TENNIS/mid | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.565 ask=0.950 -> limit=0.560
+   BUY size=27.93 @ 0.560 = $15.64 | ev=+0.103
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 14:00 ===
+latest_run: 2026-06-16T14:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 15:00 ===
+latest_run: 2026-06-16T15:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Felix Auger-Aliassime | TENNIS/mid | Halle Open: Learner Tien vs Felix 
+   db_price=0.520 ask=0.590 -> limit=0.520
+   BUY size=16.27 @ 0.520 = $8.46 | ev=+0.062
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5486a0683c3bb4a905ca7c7e728c0fa7142a54cbda3d291112e0d5b8ccd3a55f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 16:00 ===
+latest_run: 2026-06-16T16:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 17:00 ===
+latest_run: 2026-06-16T17:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 18:00 ===
+latest_run: 2026-06-16T18:00:19
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Dayana Yastremska | TENNIS/mid | Nottingham Open: Lois Boisson vs D
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.260
+   (已下过此标的, 跳过不重复)
+
+#2 Mark Lajal | TENNIS/mid | Dublin: Mark Lajal vs Ugo Blanchet
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.208
+   (已下过此标的, 跳过不重复)
+
+#3 Ayla Aksu | TENNIS/stable | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.620 ask=0.720 -> limit=0.620
+   BUY size=18.36 @ 0.620 = $11.39 | ev=+0.048
+   (已下过此标的, 跳过不重复)
+[py_clob_client_v2] request error status=404 url=https://clob.polymarket.com/price body={"error":"No orderbook exists for the requested token id"}
+
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 19:00 ===
+latest_run: 2026-06-16T19:00:20
+approved rows: 2
+plans: 1 | skips: 1
+execute: true
+
+#1 Ayla Aksu | TENNIS/stable | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.640 ask=0.730 -> limit=0.640
+   BUY size=10.97 @ 0.640 = $7.02 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+=== SKIPS ===
+- Mark Lajal: no book: PolyApiException
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 20:00 ===
+latest_run: 2026-06-16T20:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Ben Shelton | TENNIS/mid | Halle Open: Ben Shelton vs Nick Ky
+   db_price=0.505 ask=0.510 -> limit=0.500
+   BUY size=44.62 @ 0.500 = $22.31 | ev=+0.167
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x898a1a84df9a1711d6fa68393e2b689b942e71ddcddaf5cb42fed1f8a6f1b87a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Ayla Aksu | TENNIS/stable | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.620 ask=0.730 -> limit=0.620
+   BUY size=18.36 @ 0.620 = $11.39 | ev=+0.048
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 21:00 ===
+latest_run: 2026-06-16T21:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Ayla Aksu | TENNIS/stable | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.620 ask=0.730 -> limit=0.620
+   BUY size=18.36 @ 0.620 = $11.39 | ev=+0.048
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 22:00 ===
+latest_run: 2026-06-16T22:00:26
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Ayla Aksu | TENNIS/stable | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.620 ask=0.730 -> limit=0.620
+   BUY size=18.36 @ 0.620 = $11.39 | ev=+0.048
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-16 23:00 ===
+latest_run: 2026-06-16T23:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Ayla Aksu | TENNIS/stable | Figueira Da Foz: Ayla Aksu vs Sach
+   db_price=0.620 ask=0.730 -> limit=0.620
+   BUY size=18.36 @ 0.620 = $11.39 | ev=+0.048
+   (已下过此标的, 跳过不重复)
