@@ -2942,3 +2942,209 @@ execute: true
    db_price=0.620 ask=0.730 -> limit=0.620
    BUY size=18.36 @ 0.620 = $11.39 | ev=+0.048
    (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 00:00 ===
+latest_run: 2026-06-17T00:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 08:00 ===
+latest_run: 2026-06-17T08:00:16
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Kilian Feldbausch | TENNIS/stable | Royan: Kilian Feldbausch vs Svyato
+   db_price=0.760 ask=0.770 -> limit=0.760
+   BUY size=17.6 @ 0.760 = $13.37 | ev=+0.036
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x627552e3f234cb58fa9073b713d72e7f3d93f6b0030390482cbe0a0457928f6b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 09:00 ===
+latest_run: 2026-06-17T09:00:16
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Kilian Feldbausch | TENNIS/stable | Royan: Kilian Feldbausch vs Svyato
+   db_price=0.755 ask=0.760 -> limit=0.760
+   BUY size=19.65 @ 0.760 = $14.94 | ev=+0.041
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 10:00 ===
+latest_run: 2026-06-17T10:00:17
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Kilian Feldbausch | TENNIS/stable | Royan: Kilian Feldbausch vs Svyato
+   db_price=0.755 ask=0.760 -> limit=0.760
+   BUY size=19.65 @ 0.760 = $14.94 | ev=+0.041
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 11:00 ===
+latest_run: 2026-06-17T11:00:16
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Kilian Feldbausch | TENNIS/stable | Royan: Kilian Feldbausch vs Svyato
+   db_price=0.755 ask=0.760 -> limit=0.760
+   BUY size=19.65 @ 0.760 = $14.94 | ev=+0.041
+   (已下过此标的, 跳过不重复)
+
+#2 Thomas Faurel | TENNIS/stable | Royan: Gerard Campana Lee vs Thoma
+   db_price=0.625 ask=0.760 -> limit=0.620
+   BUY size=30.17 @ 0.620 = $18.71 | ev=+0.078
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x61b48b5d55fa94227fdc69839e59330d7f4a3da21ece600bd61c33542812010b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 12:00 ===
+latest_run: 2026-06-17T12:00:17
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Kilian Feldbausch | TENNIS/stable | Royan: Kilian Feldbausch vs Svyato
+   db_price=0.755 ask=0.760 -> limit=0.760
+   BUY size=19.65 @ 0.760 = $14.94 | ev=+0.041
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 13:00 ===
+latest_run: 2026-06-17T13:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/mid | Brescia: Jennifer Ruggeri vs Mayar
+   db_price=0.590 ask=0.880 -> limit=0.590
+   BUY size=33.35 @ 0.590 = $19.67 | ev=+0.122
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4e7eb1469ab76aae84b4ea8a2c226df413762d89a279df7fa40db615568c325e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 14:00 ===
+latest_run: 2026-06-17T14:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Roman Safiullin | TENNIS/deep | Nottingham 2: Zhizhen Zhang vs Rom
+   db_price=0.280 ask=0.540 -> limit=0.280
+   BUY size=41.67 @ 0.280 = $11.67 | ev=+0.200
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x0b08e330c26f594bd511342f728acbb3ac7ffc1a925d9d6e7837b3546fbe2f28', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 15:00 ===
+latest_run: 2026-06-17T15:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Zhizhen Zhang | TENNIS/deep | Nottingham 2: Zhizhen Zhang vs Rom
+   db_price=0.255 ask=0.490 -> limit=0.260
+   BUY size=46.15 @ 0.260 = $12.00 | ev=+0.225
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xcd17c1e2562a9395b68fa060d41ea86cd0342c1682558d87f56edb68ec94bbfd', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 16:00 ===
+latest_run: 2026-06-17T16:00:23
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Zhizhen Zhang | TENNIS/deep | Nottingham 2: Zhizhen Zhang vs Rom
+   db_price=0.375 ask=0.490 -> limit=0.380
+   BUY size=18.57 @ 0.380 = $7.06 | ev=+0.105
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 17:00 ===
+latest_run: 2026-06-17T17:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Zhizhen Zhang | TENNIS/deep | Nottingham 2: Zhizhen Zhang vs Rom
+   db_price=0.380 ask=0.500 -> limit=0.380
+   BUY size=17.83 @ 0.380 = $6.77 | ev=+0.100
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 18:00 ===
+latest_run: 2026-06-17T18:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/stable | Brescia: Jennifer Ruggeri vs Mayar
+   db_price=0.675 ask=0.760 -> limit=0.680
+   BUY size=15.16 @ 0.680 = $10.31 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#2 Miriam Bulgaru | TENNIS/deep | Brescia: Miriam Bulgaru vs Ane Min
+   db_price=0.365 ask=0.380 -> limit=0.360
+   BUY size=16.9 @ 0.360 = $6.08 | ev=+0.092
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa037bf01e7a728bf39a54a0fc695b66dbc0a0238ed7986b4789e18c318fc400a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 19:00 ===
+latest_run: 2026-06-17T19:00:18
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Guido Justo | TENNIS/stable | Asuncion 2: Guido Justo vs Juan Se
+   db_price=0.810 ask=0.830 -> limit=0.810
+   BUY size=14.77 @ 0.810 = $11.97 | ev=+0.025
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x08cb1b090a4b9b99b9fa55770dc8f5b95dbc6420f4c64d54aa85a52e38f580d3', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Mayar Sherif | TENNIS/stable | Brescia: Jennifer Ruggeri vs Mayar
+   db_price=0.675 ask=0.750 -> limit=0.680
+   BUY size=15.16 @ 0.680 = $10.31 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#3 Miriam Bulgaru | TENNIS/deep | Brescia: Miriam Bulgaru vs Ane Min
+   db_price=0.365 ask=0.380 -> limit=0.360
+   BUY size=16.9 @ 0.360 = $6.08 | ev=+0.092
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 20:00 ===
+latest_run: 2026-06-17T20:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/stable | Brescia: Jennifer Ruggeri vs Mayar
+   db_price=0.675 ask=0.750 -> limit=0.680
+   BUY size=15.16 @ 0.680 = $10.31 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 21:00 ===
+latest_run: 2026-06-17T21:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Mayar Sherif | TENNIS/stable | Brescia: Jennifer Ruggeri vs Mayar
+   db_price=0.670 ask=0.760 -> limit=0.670
+   BUY size=17.18 @ 0.670 = $11.51 | ev=+0.042
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 22:00 ===
+latest_run: 2026-06-17T22:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Miriam Bulgaru | TENNIS/deep | Brescia: Miriam Bulgaru vs Ane Min
+   db_price=0.345 ask=0.370 -> limit=0.340
+   BUY size=21.12 @ 0.340 = $7.18 | ev=+0.112
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-17 23:00 ===
+latest_run: 2026-06-17T23:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Miriam Bulgaru | TENNIS/deep | Brescia: Miriam Bulgaru vs Ane Min
+   db_price=0.345 ask=0.370 -> limit=0.340
+   BUY size=21.12 @ 0.340 = $7.18 | ev=+0.112
+   (已下过此标的, 跳过不重复)
+
+#2 Darja Vidmanova | TENNIS/stable | Figueira Da Foz: Darja Vidmanova v
+   db_price=0.705 ask=0.980 -> limit=0.700
+   BUY size=42.86 @ 0.700 = $30.00 | ev=+0.120
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb5f5550945fde834b8ad98059aff630ac6ac8a80eb5c872f974eb7a18dc9bce5', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
