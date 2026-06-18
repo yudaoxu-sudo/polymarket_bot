@@ -3148,3 +3148,131 @@ execute: true
    >>> 已提交: {'errorMsg': '', 'orderID': '0xb5f5550945fde834b8ad98059aff630ac6ac8a80eb5c872f974eb7a18dc9bce5', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 00:00 ===
+latest_run: 2026-06-18T00:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Nicolas Kicker | TENNIS/mid | Asuncion 2: Nicolas Kicker vs Conn
+   db_price=0.500 ask=0.770 -> limit=0.500
+   BUY size=50.62 @ 0.500 = $25.31 | ev=+0.192
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x66a6394c35237eba49441bed62d03393de870651782dece5ca5ed35c9cbee30f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Miriam Bulgaru | TENNIS/deep | Brescia: Miriam Bulgaru vs Ane Min
+   db_price=0.335 ask=0.330 -> limit=0.330
+   BUY size=23.34 @ 0.330 = $7.70 | ev=+0.122
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 08:00 ===
+latest_run: 2026-06-18T08:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 09:05 ===
+latest_run: 2026-06-18T09:04:59
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Kilian Feldbausch | TENNIS/mid | Royan: Kilian Feldbausch vs Leo Ra
+   db_price=0.580 ask=0.860 -> limit=0.580
+   BUY size=46.55 @ 0.580 = $27.00 | ev=+0.219
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd0a7191d564c71fa56272cb1376def1698149f5c748844bfcf33ba73d4de1c02', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Buvaysar Gadamauri | TENNIS/deep | Parma: Daniel Rincon vs Buvaysar G
+   db_price=0.355 ask=0.670 -> limit=0.360
+   BUY size=22.61 @ 0.360 = $8.14 | ev=+0.125
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x638a68edfe09dc4541fa9ded0a9ab80ceae2fab8eaabe8e39f2cf47ea0e74319', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 10:08 ===
+latest_run: 2026-06-18T10:08:47
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Lucio Ratti | TENNIS/mid | Royan: Gerard Campana Lee vs Lucio
+   db_price=0.480 ask=0.660 -> limit=0.480
+   BUY size=23.54 @ 0.480 = $11.30 | ev=+0.089
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x79c5e1af9f7bbe6b00e5598cb0155b2ff144fe1f026532c628c9c8fc6d585e87', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Dalibor Svrcina | TENNIS/mid | Poznan: Gonzalo Bueno vs Dalibor S
+   db_price=0.595 ask=0.690 -> limit=0.590
+   BUY size=22.47 @ 0.590 = $13.26 | ev=+0.081
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4fb343e9c05920771cc159f672282b3e3994d286d6a4a991c7f442c0b7456311', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 11:00 ===
+latest_run: 2026-06-18T11:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 12:01 ===
+latest_run: 2026-06-18T12:01:35
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 13:00 ===
+latest_run: 2026-06-18T13:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 14:00 ===
+latest_run: 2026-06-18T14:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 15:00 ===
+latest_run: 2026-06-18T15:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 16:00 ===
+latest_run: 2026-06-18T16:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 17:00 ===
+latest_run: 2026-06-18T17:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 18:00 ===
+latest_run: 2026-06-18T18:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 19:00 ===
+latest_run: 2026-06-18T19:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 20:00 ===
+latest_run: 2026-06-18T20:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 21:00 ===
+latest_run: 2026-06-18T21:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 22:00 ===
+latest_run: 2026-06-18T22:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Emma Navarro | TENNIS/stable | Nottingham Open: Jessica Bouzas Ma
+   db_price=0.635 ask=0.640 -> limit=0.640
+   BUY size=10.33 @ 0.640 = $6.61 | ev=+0.027
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3235d00ea8a3a0d5ccade5272316813bb778ac2b4f09dd30922d8fe50f5afd89', 'takingAmount': '10.33', 'makingAmount': '6.6112', 'status': 'matched', 'transactionsHashes': ['0xcc669b3b22343fc17ef53ffba4f659f1cd4f0a651a88d16eb2c7d5c345029d96'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-18 23:00 ===
+latest_run: 2026-06-18T23:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true

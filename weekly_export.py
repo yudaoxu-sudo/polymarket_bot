@@ -547,6 +547,11 @@ def main():
     print(f"[{datetime.now().isoformat(timespec='seconds')}] 生成周报")
     try:
         report = build_weekly()
+        try:
+            import real_fill_report
+            report = report + "\n\n" + real_fill_report.build()
+        except Exception as _rf_e:
+            report = report + "\n\n(Real Fill 报告生成失败: %s)" % _rf_e
         print("=" * 60)
         print(report)
         print("=" * 60)

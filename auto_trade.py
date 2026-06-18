@@ -13,6 +13,7 @@ DB = "/root/polymarket_data/shadow_book.db"
 CREDS = "/root/polymarket_bot/.clob_creds"
 HOST = "https://clob.polymarket.com"
 MIN_ORDER_USD = 5.0
+TICK_BUMP_ENABLED = True  # 窄spread(0.01<=s<0.05)让1tick实验, 一键关
 
 
 def load_creds():
@@ -57,7 +58,9 @@ def build_plans(client, rows):
         db_price = float(row["price"])
         try:
             ask = float(client.get_price(token, "SELL")["price"])
+            bid = float(client.get_price(token, "BUY")["price"])
             tick = float(client.get_tick_size(token))
+            spread = ask - bid
         except Exception as e:
             skips.append((row, f"no book: {type(e).__name__}")); continue
         # A方案: maker限价 = min(推送价, ask), tick对齐
@@ -67,6 +70,11 @@ def build_plans(client, rows):
             if limit > ask:
                 limit = int(ask / tick) * tick
             limit = round(limit, 6)
+        if TICK_BUMP_ENABLED and 0.01 <= spread < 0.05 and tick > 0:
+            bumped = round(limit + tick, 6)
+            if bumped <= ask:
+                print("[TICK_BUMP] %s spread=%.3f limit %.3f->%.3f (ask=%.3f)" % (token, spread, limit, bumped, ask))
+                limit = bumped
         if limit <= 0:
             skips.append((row, "invalid limit")); continue
         size = round(amount / limit, 2)
