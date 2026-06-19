@@ -2342,3 +2342,38 @@
   网球: WIN/LOSS 124 | REFUND 18 | 仍 PENDING 128
   NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 0 条
+[2026-06-19T00:00:02] 赛果回填开始
+  待回填总数 946: 网球 946, NBA 0
+  [网球] 待回填 946 条，查询 4 天 fixtures
+  ⚠️ API-Tennis 2026-06-18: 502 Server Error: Bad Gateway for url: https://api.api-tennis.com/tennis/?method=get_fixtures&APIkey=bc56dffa5b6d52d0e7866048c54be40af9a440f10e40c096f25f285f4145c790&date_start=2026-06-18&date_stop=2026-06-18
+  [网球] 拉到 863 场比赛
+[完成] 耗时 36.9s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 946
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-06-19T06:00:01] 赛果回填开始
+  待回填总数 1392: 网球 1392, NBA 0
+  [网球] 待回填 1392 条，查询 4 天 fixtures
+  [网球] 拉到 1274 场比赛
+[完成] 耗时 39.5s
+  网球: WIN/LOSS 1268 | REFUND 0 | 仍 PENDING 124
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-06-19T10:00:01] 赛果回填开始
+  待回填总数 204: 网球 204, NBA 0
+  [网球] 待回填 204 条，查询 4 天 fixtures
+  [网球] 拉到 1281 场比赛
+[完成] 耗时 14.4s
+  网球: WIN/LOSS 80 | REFUND 0 | 仍 PENDING 124
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-06-19T20:00:01] 赛果回填开始
+  待回填总数 214: 网球 214, NBA 0
+  [网球] 待回填 214 条，查询 5 天 fixtures
+  [网球] 拉到 1299 场比赛
+  [兜底] 发现 52 条开赛超48h仍 PENDING
+    Polymarket 救回: WIN 0 | LOSS 0 | 真50-50 52 | 兜底REFUND 0
+[完成] 耗时 20.1s
+  网球: WIN/LOSS 88 | REFUND 0 | 仍 PENDING 126
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 52 条
