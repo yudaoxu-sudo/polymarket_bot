@@ -3361,3 +3361,146 @@ latest_run: 2026-06-19T23:00:16
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 00:00 ===
+latest_run: 2026-06-20T00:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 08:00 ===
+latest_run: 2026-06-20T08:00:16
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Sofia Johnson | TENNIS/deep | Lexus Eastbourne Open, Qualificati
+   db_price=0.230 ask=0.340 -> limit=0.230
+   BUY size=22.27 @ 0.230 = $5.12 | ev=+0.094
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x661976970eb4ceb9df93d210e77d30db7c769205b823b9438dbb34997a556d29', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 09:00 ===
+latest_run: 2026-06-20T09:00:15
+approved rows: 1
+[TICK_BUMP] 5358217903171145344531381260141042889392522318830297034879286754344204562052 spread=0.040 limit 0.530->0.540 (ask=0.550)
+plans: 1 | skips: 0
+execute: true
+
+#1 Berfu Cengiz | TENNIS/mid | ITF Haskovo: Martha Matoula vs Ber
+   db_price=0.530 ask=0.550 -> limit=0.540
+   BUY size=22.75 @ 0.540 = $12.29 | ev=+0.088
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x9132779c2f49f002c1dd137ba51d938deb11cd5df2c3ddb0721698b198392004', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 10:00 ===
+latest_run: 2026-06-20T10:00:16
+approved rows: 3
+[TICK_BUMP] 5358217903171145344531381260141042889392522318830297034879286754344204562052 spread=0.030 limit 0.560->0.570 (ask=0.570)
+plans: 3 | skips: 0
+execute: true
+
+#1 Adelina Lachinova | TENNIS/deep | ITF Kayseri: Julia Adams vs Adelin
+   db_price=0.320 ask=0.650 -> limit=0.320
+   BUY size=37.5 @ 0.320 = $12.00 | ev=+0.273
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfe65c8c2dddcd6828e22977fa99d53f74a88880a49659a69c954c8f94122446b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Berfu Cengiz | TENNIS/mid | ITF Haskovo: Martha Matoula vs Ber
+   db_price=0.555 ask=0.570 -> limit=0.570
+   BUY size=16.26 @ 0.570 = $9.27 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+
+#3 Ekaterina Alexandrova | TENNIS/deep | Bad Homburg Open: Ann Li vs Ekater
+   db_price=0.370 ask=0.650 -> limit=0.370
+   BUY size=30.1 @ 0.370 = $11.14 | ev=+0.167
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x963fc07434987b750b641890082f2f6b78920b1f0a6b7dd01d37a4be2eb084e6', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 11:00 ===
+latest_run: 2026-06-20T11:00:14
+approved rows: 2
+[TICK_BUMP] 5358217903171145344531381260141042889392522318830297034879286754344204562052 spread=0.030 limit 0.560->0.570 (ask=0.570)
+plans: 2 | skips: 0
+execute: true
+
+#1 Adelina Lachinova | TENNIS/mid | ITF Kayseri: Julia Adams vs Adelin
+   db_price=0.520 ask=0.650 -> limit=0.520
+   BUY size=19.3 @ 0.520 = $10.04 | ev=+0.073
+   (已下过此标的, 跳过不重复)
+
+#2 Berfu Cengiz | TENNIS/mid | ITF Haskovo: Martha Matoula vs Ber
+   db_price=0.555 ask=0.570 -> limit=0.570
+   BUY size=16.26 @ 0.570 = $9.27 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 12:00 ===
+latest_run: 2026-06-20T12:00:14
+approved rows: 1
+[TICK_BUMP] 5358217903171145344531381260141042889392522318830297034879286754344204562052 spread=0.030 limit 0.560->0.570 (ask=0.570)
+plans: 1 | skips: 0
+execute: true
+
+#1 Berfu Cengiz | TENNIS/mid | ITF Haskovo: Martha Matoula vs Ber
+   db_price=0.555 ask=0.570 -> limit=0.570
+   BUY size=16.26 @ 0.570 = $9.27 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 13:00 ===
+latest_run: 2026-06-20T13:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 14:00 ===
+latest_run: 2026-06-20T14:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 15:00 ===
+latest_run: 2026-06-20T15:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 16:00 ===
+latest_run: 2026-06-20T16:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 17:00 ===
+latest_run: 2026-06-20T17:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 18:00 ===
+latest_run: 2026-06-20T18:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 19:00 ===
+latest_run: 2026-06-20T19:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 20:00 ===
+latest_run: 2026-06-20T20:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 21:00 ===
+latest_run: 2026-06-20T21:00:18
+approved rows: 1
+[TICK_BUMP] 15471138281709508271746791153252361946747188232623917421712720832255104159784 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 1 | skips: 0
+execute: true
+
+#1 Paula Badosa | TENNIS/mid | Bad Homburg Open, Qualification: P
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.274
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa657626ea737d587ea361e7d40cb22205242cc946308df3315172ac4e2831e49', 'takingAmount': '52.94', 'makingAmount': '26.9994', 'status': 'matched', 'transactionsHashes': ['0x12c64cdf040ce7bdfede94052c6b6df22716e82ff29a122d2352cdee19eb49e3'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 22:00 ===
+latest_run: 2026-06-20T22:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-20 23:00 ===
+latest_run: 2026-06-20T23:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true

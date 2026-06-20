@@ -7,3 +7,12 @@
    smarkets Taylor Fritz odds=1.77 devig=0.552
 
 [COMMIT] 已写入 70 行, 表内累计 136 行
+活跃网球: ['tennis_atp_halle_open', 'tennis_atp_queens_club_champ', 'tennis_wta_german_open'] | 配额剩余: 464 | 抓到行数: 36
+   betfair_ex_eu Alexander Zverev odds=1.76 devig=0.564
+   betfair_ex_eu Taylor Fritz odds=2.28 devig=0.436
+   smarkets Alexander Zverev odds=1.73 devig=0.564
+   smarkets Taylor Fritz odds=2.24 devig=0.436
+   pinnacle Alexander Zverev odds=1.72 devig=0.565
+   pinnacle Taylor Fritz odds=2.23 devig=0.435
+
+[COMMIT] 已写入 36 行, 表内累计 172 行
