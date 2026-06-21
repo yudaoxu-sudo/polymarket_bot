@@ -3504,3 +3504,352 @@ latest_run: 2026-06-20T23:00:18
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 00:00 ===
+latest_run: 2026-06-21T00:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 08:00 ===
+latest_run: 2026-06-21T08:00:15
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Julia Stusek | TENNIS/deep | ITF Klosters: Julia Stusek vs Bert
+   db_price=0.325 ask=0.630 -> limit=0.320
+   BUY size=37.5 @ 0.320 = $12.00 | ev=+0.298
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4857d92dd810076f644ec45c2b573e05224604756cbc3205bf41a5609528254e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.415 ask=0.680 -> limit=0.420
+   BUY size=54.62 @ 0.420 = $22.94 | ev=+0.203
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe7dae791f28138ecb99c669e10c4e8747ac72442f836b606491b6a231fc3e729', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 09:00 ===
+latest_run: 2026-06-21T09:00:15
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Julia Stusek | TENNIS/mid | ITF Klosters: Julia Stusek vs Bert
+   db_price=0.485 ask=0.640 -> limit=0.480
+   BUY size=36.9 @ 0.480 = $17.71 | ev=+0.138
+   (已下过此标的, 跳过不重复)
+
+#2 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.550 ask=0.680 -> limit=0.550
+   BUY size=18.23 @ 0.550 = $10.02 | ev=+0.068
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 10:00 ===
+latest_run: 2026-06-21T10:00:17
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Ivan Marrero Curbelo | TENNIS/deep | ITF Kayseri: Ivan Marrero Curbelo 
+   db_price=0.350 ask=0.670 -> limit=0.350
+   BUY size=34.29 @ 0.350 = $12.00 | ev=+0.321
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc1449cf185e46b4094ec42fd91b147510fea69929b062cd8783f7e710165be8f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.550 ask=0.680 -> limit=0.550
+   BUY size=18.23 @ 0.550 = $10.02 | ev=+0.068
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 11:00 ===
+latest_run: 2026-06-21T11:00:15
+approved rows: 2
+[TICK_BUMP] 9228230027065327917837132976805407447811287424961043045362406925152505473976 spread=0.030 limit 0.520->0.530 (ask=0.540)
+plans: 2 | skips: 0
+execute: true
+
+#1 Selena Janicijevic | TENNIS/mid | ITF Haskovo: Selena Janicijevic vs
+   db_price=0.525 ask=0.540 -> limit=0.530
+   BUY size=17.78 @ 0.530 = $9.42 | ev=+0.068
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x41c3cc8bee4a338b5f28740d60a57ec198d2b583635c7756eec0b98712b71bb7', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.545 ask=0.670 -> limit=0.540
+   BUY size=19.7 @ 0.540 = $10.64 | ev=+0.073
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 12:00 ===
+latest_run: 2026-06-21T12:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 13:00 ===
+latest_run: 2026-06-21T13:00:15
+approved rows: 2
+[TICK_BUMP] 8193652080113929792992054831942075918309174550214976529366362936257947473303 spread=0.010 limit 0.620->0.630 (ask=0.630)
+plans: 2 | skips: 0
+execute: true
+
+#1 Emma Navarro | TENNIS/stable | Bad Homburg Open: Eva Lys vs Emma 
+   db_price=0.625 ask=0.630 -> limit=0.630
+   BUY size=21.62 @ 0.630 = $13.62 | ev=+0.057
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6502f16c74393133986332adcfc0158a31828476fa2475601bff19baaecbdcda', 'takingAmount': '21.62', 'makingAmount': '13.6206', 'status': 'matched', 'transactionsHashes': ['0x7dac5d4bcbdf14c2a17b112a2cd6146a04022792369924ff590d28d391aeae1a'], 'success': True}
+
+#2 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.550 ask=0.670 -> limit=0.550
+   BUY size=17.58 @ 0.550 = $9.67 | ev=+0.066
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 14:00 ===
+latest_run: 2026-06-21T14:00:17
+approved rows: 2
+[TICK_BUMP] 8193652080113929792992054831942075918309174550214976529366362936257947473303 spread=0.010 limit 0.620->0.630 (ask=0.630)
+plans: 2 | skips: 0
+execute: true
+
+#1 Emma Navarro | TENNIS/stable | Bad Homburg Open: Eva Lys vs Emma 
+   db_price=0.625 ask=0.630 -> limit=0.630
+   BUY size=21.62 @ 0.630 = $13.62 | ev=+0.057
+   (已下过此标的, 跳过不重复)
+
+#2 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.550 ask=0.670 -> limit=0.550
+   BUY size=17.58 @ 0.550 = $9.67 | ev=+0.066
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 15:00 ===
+latest_run: 2026-06-21T15:00:15
+approved rows: 3
+[TICK_BUMP] 8193652080113929792992054831942075918309174550214976529366362936257947473303 spread=0.010 limit 0.620->0.630 (ask=0.630)
+plans: 3 | skips: 0
+execute: true
+
+#1 Emma Navarro | TENNIS/stable | Bad Homburg Open: Eva Lys vs Emma 
+   db_price=0.625 ask=0.630 -> limit=0.630
+   BUY size=21.62 @ 0.630 = $13.62 | ev=+0.057
+   (已下过此标的, 跳过不重复)
+
+#2 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.550 ask=0.670 -> limit=0.550
+   BUY size=17.58 @ 0.550 = $9.67 | ev=+0.066
+   (已下过此标的, 跳过不重复)
+
+#3 Jessica Bouzas Maneiro | TENNIS/stable | Lexus Eastbourne Open: Alicia Dude
+   db_price=0.635 ask=0.760 -> limit=0.640
+   BUY size=24.59 @ 0.640 = $15.74 | ev=+0.064
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x9f819c465befdf9824643043da725e270b0c3e1792eb26f8d98ef7a05ecd31c9', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 16:00 ===
+latest_run: 2026-06-21T16:00:17
+approved rows: 2
+[TICK_BUMP] 8193652080113929792992054831942075918309174550214976529366362936257947473303 spread=0.030 limit 0.620->0.630 (ask=0.650)
+plans: 2 | skips: 0
+execute: true
+
+#1 Emma Navarro | TENNIS/stable | Bad Homburg Open: Eva Lys vs Emma 
+   db_price=0.625 ask=0.650 -> limit=0.630
+   BUY size=21.62 @ 0.630 = $13.62 | ev=+0.057
+   (已下过此标的, 跳过不重复)
+
+#2 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.550 ask=0.670 -> limit=0.550
+   BUY size=17.58 @ 0.550 = $9.67 | ev=+0.066
+   (已下过此标的, 跳过不重复)
+[py_clob_client_v2] request error: The read operation timed out
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 17:00 ===
+latest_run: 2026-06-21T17:00:17
+approved rows: 2
+plans: 1 | skips: 1
+execute: true
+
+#1 Caty McNally | TENNIS/mid | Lexus Eastbourne Open: Janice Tjen
+   db_price=0.550 ask=0.670 -> limit=0.550
+   BUY size=17.58 @ 0.550 = $9.67 | ev=+0.066
+   (已下过此标的, 跳过不重复)
+
+=== SKIPS ===
+- Emma Navarro: no book: PolyApiException
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 18:00 ===
+latest_run: 2026-06-21T18:00:16
+approved rows: 3
+[TICK_BUMP] 8193652080113929792992054831942075918309174550214976529366362936257947473303 spread=0.010 limit 0.640->0.650 (ask=0.650)
+[TICK_BUMP] 4180147452999804759118673526946899665082827254072080230196140080341777794539 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 3 | skips: 0
+execute: true
+
+#1 Manoj Dhamne Manas | TENNIS/mid | Plovdiv: Eero Vasa vs Manoj Dhamne
+   db_price=0.475 ask=0.650 -> limit=0.480
+   BUY size=27.64 @ 0.480 = $13.27 | ev=+0.106
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7fc911fafff5b76d0964051e0d423bc47610bd8ea346be5048eb9c587a269e8b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Emma Navarro | TENNIS/stable | Bad Homburg Open: Eva Lys vs Emma 
+   db_price=0.645 ask=0.650 -> limit=0.650
+   BUY size=14.34 @ 0.650 = $9.32 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#3 Viktorija Golubic | TENNIS/mid | Lexus Eastbourne Open: Maya Joint 
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=24.93 @ 0.510 = $12.71 | ev=+0.095
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd8bc3595087c64cb2b19ea252d585ee191a73961b55a94b70e5bcc7e0c9d0d88', 'takingAmount': '24.93', 'makingAmount': '12.7143', 'status': 'matched', 'transactionsHashes': ['0x73032fc8b5a59a7cd28787de96876ef348d45494dde56b8cf8f8511d04e5b45a'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 19:00 ===
+latest_run: 2026-06-21T19:00:18
+approved rows: 6
+[TICK_BUMP] 4180147452999804759118673526946899665082827254072080230196140080341777794539 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 6 | skips: 0
+execute: true
+
+#1 Daniel Dutra da Silva | TENNIS/deep | Plovdiv: Daniel Dutra da Silva vs 
+   db_price=0.320 ask=0.440 -> limit=0.320
+   BUY size=18.43 @ 0.320 = $5.90 | ev=+0.095
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x1ac376220aaa28139b42bef72d0926c6c1e1311052f4093e9ddb8c994743fad3', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Marko Topo | TENNIS/mid | Targu Mures: Ilia Simakin vs Marko
+   db_price=0.530 ask=0.770 -> limit=0.530
+   BUY size=21.97 @ 0.530 = $11.64 | ev=+0.083
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7a7635fc3ba1deab0b4af385c76d3ae696034d711819b8b5f9881f30beeaf448', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Emma Navarro | TENNIS/stable | Bad Homburg Open: Eva Lys vs Emma 
+   db_price=0.635 ask=0.640 -> limit=0.640
+   BUY size=18.01 @ 0.640 = $11.53 | ev=+0.047
+   (已下过此标的, 跳过不重复)
+
+#4 Viktorija Golubic | TENNIS/mid | Lexus Eastbourne Open: Maya Joint 
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=24.93 @ 0.510 = $12.71 | ev=+0.095
+   (已下过此标的, 跳过不重复)
+
+#5 Nicolas Kicker | TENNIS/stable | Piracicaba: Nicolas Kicker vs Brun
+   db_price=0.655 ask=0.820 -> limit=0.660
+   BUY size=24.78 @ 0.660 = $16.36 | ev=+0.063
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x26e4d58a859f72650f9220edb194beda34e30ba11c695df0ac076b251895db63', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Santiago Rodriguez Taverna | TENNIS/mid | Piracicaba: Santiago De La Fuente 
+   db_price=0.540 ask=0.980 -> limit=0.540
+   BUY size=34.68 @ 0.540 = $18.73 | ev=+0.131
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf941220a14f26242e884d85b8565c16ec914845b39571e746f72ca17fcbc36c4', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 20:00 ===
+latest_run: 2026-06-21T20:00:19
+approved rows: 4
+[TICK_BUMP] 4180147452999804759118673526946899665082827254072080230196140080341777794539 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 4 | skips: 0
+execute: true
+
+#1 Michele Ribecai | TENNIS/mid | Targu Mures: Michele Ribecai vs Ni
+   db_price=0.480 ask=0.690 -> limit=0.480
+   BUY size=37.87 @ 0.480 = $18.18 | ev=+0.143
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x00264d24573f37c6ea38a50c238a1e0153dcc5f8aae65cdf30d39c3e1106ea45', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Emma Navarro | TENNIS/stable | Bad Homburg Open: Eva Lys vs Emma 
+   db_price=0.635 ask=0.640 -> limit=0.640
+   BUY size=18.01 @ 0.640 = $11.53 | ev=+0.047
+   (已下过此标的, 跳过不重复)
+
+#3 Viktorija Golubic | TENNIS/mid | Lexus Eastbourne Open: Maya Joint 
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=24.93 @ 0.510 = $12.71 | ev=+0.095
+   (已下过此标的, 跳过不重复)
+
+#4 Gonzalo Villanueva | TENNIS/stable | Piracicaba: Gonzalo Villanueva vs 
+   db_price=0.770 ask=0.850 -> limit=0.770
+   BUY size=20.73 @ 0.770 = $15.96 | ev=+0.041
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa1e3b7a049dd83c369db7659f8d4f7bbfefa7fe8649ac52d82152573405cfd97', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 21:00 ===
+latest_run: 2026-06-21T21:00:18
+approved rows: 4
+[TICK_BUMP] 4180147452999804759118673526946899665082827254072080230196140080341777794539 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 4 | skips: 0
+execute: true
+
+#1 Sascha Gueymard-Wayenburg | TENNIS/mid | Targu Mures: Sascha Gueymard-Wayen
+   db_price=0.410 ask=0.620 -> limit=0.410
+   BUY size=58.22 @ 0.410 = $23.87 | ev=+0.213
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfb804d10b39b1a1f89ac2113694918e6362cd45757c1b7c917171e2a45fea2e0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Emma Navarro | TENNIS/stable | Bad Homburg Open: Eva Lys vs Emma 
+   db_price=0.635 ask=0.640 -> limit=0.640
+   BUY size=18.01 @ 0.640 = $11.53 | ev=+0.047
+   (已下过此标的, 跳过不重复)
+
+#3 Viktorija Golubic | TENNIS/mid | Lexus Eastbourne Open: Maya Joint 
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=24.93 @ 0.510 = $12.71 | ev=+0.095
+   (已下过此标的, 跳过不重复)
+
+#4 Gonzalo Villanueva | TENNIS/stable | Piracicaba: Gonzalo Villanueva vs 
+   db_price=0.810 ask=0.850 -> limit=0.810
+   BUY size=14.77 @ 0.810 = $11.97 | ev=+0.025
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 22:00 ===
+latest_run: 2026-06-21T22:00:19
+approved rows: 5
+[TICK_BUMP] 4180147452999804759118673526946899665082827254072080230196140080341777794539 spread=0.010 limit 0.500->0.510 (ask=0.510)
+[TICK_BUMP] 73620422545596000838203664574471559867301450257873465336438093019851067246039 spread=0.040 limit 0.770->0.780 (ask=0.790)
+plans: 5 | skips: 0
+execute: true
+
+#1 Sascha Gueymard-Wayenburg | TENNIS/mid | Targu Mures: Sascha Gueymard-Wayen
+   db_price=0.515 ask=0.620 -> limit=0.520
+   BUY size=28.18 @ 0.520 = $14.65 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+
+#2 Max Alcala Gurri | TENNIS/mid | Targu Mures: Sergey Fomin vs Max A
+   db_price=0.595 ask=0.810 -> limit=0.590
+   BUY size=30.75 @ 0.590 = $18.14 | ev=+0.111
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8e2ce79f94151a03dae9445022543ea278c794c2c9628d128d2e699f60c57f12', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Miguel Damas | TENNIS/mid | Targu Mures: Miguel Damas vs Benja
+   db_price=0.490 ask=0.540 -> limit=0.490
+   BUY size=20.87 @ 0.490 = $10.22 | ev=+0.079
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x82b4799b8be69ad4989de857970287a4369b954dbe575cccac3758ba2f257c90', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Viktorija Golubic | TENNIS/mid | Lexus Eastbourne Open: Maya Joint 
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=24.93 @ 0.510 = $12.71 | ev=+0.095
+   (已下过此标的, 跳过不重复)
+
+#5 Matheus Pucinelli de Almeida | TENNIS/stable | Piracicaba: Matheus Pucinelli de A
+   db_price=0.770 ask=0.790 -> limit=0.780
+   BUY size=38.46 @ 0.780 = $30.00 | ev=+0.102
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5a0847b39d6bf4d7d1a4e16d1827a9a75d47dbe7ee9044e1eb2ff080f98d1d9f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+[py_clob_client_v2] request error: The read operation timed out
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-21 23:00 ===
+latest_run: 2026-06-21T23:00:18
+approved rows: 5
+[TICK_BUMP] 4180147452999804759118673526946899665082827254072080230196140080341777794539 spread=0.010 limit 0.500->0.510 (ask=0.510)
+[TICK_BUMP] 73620422545596000838203664574471559867301450257873465336438093019851067246039 spread=0.010 limit 0.780->0.790 (ask=0.790)
+plans: 4 | skips: 1
+execute: true
+
+#1 Sascha Gueymard-Wayenburg | TENNIS/mid | Targu Mures: Sascha Gueymard-Wayen
+   db_price=0.550 ask=0.690 -> limit=0.550
+   BUY size=18.24 @ 0.550 = $10.03 | ev=+0.068
+   (已下过此标的, 跳过不重复)
+
+#2 Viktorija Golubic | TENNIS/mid | Lexus Eastbourne Open: Maya Joint 
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=24.93 @ 0.510 = $12.71 | ev=+0.095
+   (已下过此标的, 跳过不重复)
+
+#3 Matheus Pucinelli de Almeida | TENNIS/stable | Piracicaba: Matheus Pucinelli de A
+   db_price=0.785 ask=0.790 -> limit=0.790
+   BUY size=37.97 @ 0.790 = $30.00 | ev=+0.087
+   (已下过此标的, 跳过不重复)
+
+#4 Matias Soto | TENNIS/stable | Piracicaba: Matias Soto vs Ignacio
+   db_price=0.745 ask=0.850 -> limit=0.740
+   BUY size=32.59 @ 0.740 = $24.12 | ev=+0.068
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2e50b1d9d3e03a5020f365d8e349eb3dced42376d427c618cafb55d327429008', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+
+=== SKIPS ===
+- Sandro Kopp: no book: PolyApiException
