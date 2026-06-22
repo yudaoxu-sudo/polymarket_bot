@@ -25,3 +25,12 @@
    pinnacle Taylor Fritz odds=1.45 devig=0.670
 
 [COMMIT] 已写入 18 行, 表内累计 190 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_bad_homburg_open'] | 配额剩余: 418 | 抓到行数: 304
+   pinnacle Anton Matusevich odds=2.04 devig=0.470
+   pinnacle Rei Sakamoto odds=1.81 devig=0.530
+   smarkets Anton Matusevich odds=2.14 devig=0.456
+   smarkets Rei Sakamoto odds=1.79 devig=0.544
+   betfair_ex_eu Anton Matusevich odds=2.18 devig=0.450
+   betfair_ex_eu Rei Sakamoto odds=1.78 devig=0.550
+
+[COMMIT] 已写入 304 行, 表内累计 494 行
