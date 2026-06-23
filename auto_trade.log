@@ -4141,3 +4141,108 @@ execute: true
    db_price=0.705 ask=0.710 -> limit=0.710
    BUY size=15.86 @ 0.710 = $11.26 | ev=+0.037
    (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 00:00 ===
+latest_run: 2026-06-23T00:00:22
+approved rows: 2
+[TICK_BUMP] 73620422545596000838203664574471559867301450257873465336438093019851067246039 spread=0.020 limit 0.670->0.680 (ask=0.680)
+[TICK_BUMP] 61455889973856910923787059421489547844702129326509493994781000964431767085292 spread=0.010 limit 0.700->0.710 (ask=0.710)
+plans: 2 | skips: 0
+execute: true
+
+#1 Matheus Pucinelli de Almeida | TENNIS/stable | Piracicaba: Matheus Pucinelli de A
+   db_price=0.670 ask=0.680 -> limit=0.680
+   BUY size=18.04 @ 0.680 = $12.27 | ev=+0.045
+   (已下过此标的, 跳过不重复)
+
+#2 Zeynep Sonmez | TENNIS/stable | Lexus Eastbourne Open: Zeynep Sonm
+   db_price=0.705 ask=0.710 -> limit=0.710
+   BUY size=15.86 @ 0.710 = $11.26 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 08:00 ===
+latest_run: 2026-06-23T08:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 09:00 ===
+latest_run: 2026-06-23T09:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 10:00 ===
+latest_run: 2026-06-23T10:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 11:00 ===
+latest_run: 2026-06-23T11:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 12:00 ===
+latest_run: 2026-06-23T12:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 13:00 ===
+latest_run: 2026-06-23T13:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 14:00 ===
+latest_run: 2026-06-23T14:00:12
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 15:00 ===
+latest_run: 2026-06-23T15:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 16:00 ===
+latest_run: 2026-06-23T16:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 17:00 ===
+latest_run: 2026-06-23T17:00:12
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 18:00 ===
+latest_run: 2026-06-23T18:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 19:00 ===
+latest_run: 2026-06-23T19:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 20:00 ===
+latest_run: 2026-06-23T20:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 21:00 ===
+latest_run: 2026-06-23T21:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 22:00 ===
+latest_run: 2026-06-23T22:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-23 23:00 ===
+latest_run: 2026-06-23T23:00:15
+approved rows: 1
+[TICK_BUMP] 17404629330340150666508762531503299693270457550208259637590774919528875901282 spread=0.020 limit 0.640->0.650 (ask=0.710)
+plans: 1 | skips: 0
+execute: true
+
+#1 Akasha Urhobo | TENNIS/stable | Wimbledon, Qualification WTA: Mai 
+   db_price=0.635 ask=0.710 -> limit=0.650
+   BUY size=18.63 @ 0.650 = $12.11 | ev=+0.049
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x05cef707424cd70943616f306962bd12881ba98ae5649589f2df2d2e77ab6985', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知

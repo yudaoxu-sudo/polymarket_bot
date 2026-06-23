@@ -34,3 +34,12 @@
    betfair_ex_eu Rei Sakamoto odds=1.78 devig=0.550
 
 [COMMIT] 已写入 304 行, 表内累计 494 行
+活跃网球: ['tennis_wta_bad_homburg_open', 'tennis_wta_wimbledon'] | 配额剩余: 386 | 抓到行数: 318
+   pinnacle Emma Navarro odds=1.54 devig=0.631
+   pinnacle Eva Lys odds=2.63 devig=0.369
+   betfair_ex_eu Emma Navarro odds=1.57 devig=0.632
+   betfair_ex_eu Eva Lys odds=2.70 devig=0.368
+   smarkets Emma Navarro odds=1.56 devig=0.630
+   smarkets Eva Lys odds=2.66 devig=0.370
+
+[COMMIT] 已写入 318 行, 表内累计 812 行
