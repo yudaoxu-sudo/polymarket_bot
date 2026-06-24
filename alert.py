@@ -80,6 +80,25 @@ def _check_no_approved_24h():
                 f"可能原因: 法网期间机会少 / 数据源缺失 / 校准过严"]
     return []
 
+def _check_odds_api(remaining_threshold=50):
+    """E. the-odds-api fallback source health: active probe, 401 or low quota"""
+    try:
+        from config import ODDS_API_KEY
+        import requests
+        r = requests.get("https://api.the-odds-api.com/v4/sports/?apiKey="+ODDS_API_KEY, timeout=20)
+        if r.status_code == 401:
+            return ["\U0001F534 *\u62a5\u8b66 E: the-odds-api Key \u5931\u6548*\n"
+                    "\u5151\u5e95\u6e90(Pinnacle/NBA/\u4e16\u754c\u676f)\u5df2\u65ad! status=401\n"
+                    "\u7acb\u5373\u6362\u65b0 key (the-odds-api.com \u65b0\u90ae\u7bb1\u514d\u8d39\u9886, 32\u4f4d)"]
+        rem = r.headers.get("x-requests-remaining")
+        if rem is not None and int(float(rem)) < remaining_threshold:
+            return ["\U0001F7E1 *\u62a5\u8b66 E: the-odds-api \u914d\u989d\u544a\u6025*\n"
+                    "\u5151\u5e95\u6e90\u5269\u4f59 %s \u6b21 (<%d), \u6708\u521d\u91cd\u7f6e\n"
+                    "\u5feb\u8017\u5c3d\u524d\u6362 key \u6216\u5347\u7ea7\u4ed8\u8d39\u7248" % (rem, remaining_threshold)]
+    except Exception as e:
+        return ["\U0001F534 *\u62a5\u8b66 E: the-odds-api \u63a2\u6d3b\u5931\u8d25*\n\u8fde\u63a5\u5931\u8d25: %s" % type(e).__name__]
+    return []
+
 def _check_api_tennis_quota(log_path=LOG_PATH, lookback_lines=200, threshold_days=5):
     """D. 扫 run.log 最近 API-Tennis 剩余天数,< 5 天报警"""
     try:
@@ -119,6 +138,10 @@ def run_alerts(pm_event_count):
         alerts += _check_api_tennis_quota()
     except Exception as e:
         print(f"  [alert D 异常] {e}")
+    try:
+        alerts += _check_odds_api()
+    except Exception as e:
+        print("  [alert E error]", e)
     if not alerts:
         return
     msg = "🚨 *系统警报* 🚨\n" + ("\n\n".join(alerts))

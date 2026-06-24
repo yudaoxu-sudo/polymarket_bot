@@ -43,3 +43,12 @@
    smarkets Eva Lys odds=2.66 devig=0.370
 
 [COMMIT] 已写入 318 行, 表内累计 812 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_bad_homburg_open', 'tennis_wta_wimbledon'] | 配额剩余: 336 | 抓到行数: 292
+   pinnacle Alexis Galarneau odds=2.49 devig=0.387
+   pinnacle Oliver Tarvet odds=1.57 devig=0.613
+   smarkets Alexis Galarneau odds=2.40 devig=0.392
+   smarkets Oliver Tarvet odds=1.55 devig=0.608
+   betfair_ex_eu Alexis Galarneau odds=2.50 devig=0.387
+   betfair_ex_eu Oliver Tarvet odds=1.58 devig=0.613
+
+[COMMIT] 已写入 292 行, 表内累计 1104 行

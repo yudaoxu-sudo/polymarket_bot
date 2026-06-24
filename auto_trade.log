@@ -4246,3 +4246,142 @@ execute: true
    >>> 已提交: {'errorMsg': '', 'orderID': '0x05cef707424cd70943616f306962bd12881ba98ae5649589f2df2d2e77ab6985', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 00:00 ===
+latest_run: 2026-06-24T00:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 08:00 ===
+latest_run: 2026-06-24T08:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 09:00 ===
+latest_run: 2026-06-24T09:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 10:00 ===
+latest_run: 2026-06-24T10:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 11:00 ===
+latest_run: 2026-06-24T11:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 12:00 ===
+latest_run: 2026-06-24T12:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 13:00 ===
+latest_run: 2026-06-24T13:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 14:00 ===
+latest_run: 2026-06-24T14:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 15:00 ===
+latest_run: 2026-06-24T15:00:12
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 15:16 ===
+latest_run: 2026-06-24T15:16:29
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Lucas Da Silva | TENNIS/mid | Piracicaba: Lucas Da Silva vs Conn
+   db_price=0.460 ask=0.610 -> limit=0.460
+   BUY size=25.1 @ 0.460 = $11.55 | ev=+0.094
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3dc63cc469ecb9f6ddbe28a800a9f9a2bda82e1adc7a543d597159cc0d5a359f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 16:00 ===
+latest_run: 2026-06-24T16:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 17:00 ===
+latest_run: 2026-06-24T17:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 18:00 ===
+latest_run: 2026-06-24T18:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 19:00 ===
+latest_run: 2026-06-24T19:00:20
+approved rows: 1
+[TICK_BUMP] 91958582086970189140814392301809860168572120096924431467041337547623911961672 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 1 | skips: 0
+execute: true
+
+#1 Zeynep Sonmez | TENNIS/mid | Lexus Eastbourne Open: Zeynep Sonm
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=19.09 @ 0.510 = $9.74 | ev=+0.073
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x08dc35abdefb85b9aa1374589e8c7cabc7db695cef11fda18f9ee7dde862424f', 'takingAmount': '19.09', 'makingAmount': '9.7359', 'status': 'matched', 'transactionsHashes': ['0xc36a0856021108a1952aa42490f018f2ef79c19757a37326af04a891bfebab26'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 20:00 ===
+latest_run: 2026-06-24T20:00:21
+approved rows: 2
+[TICK_BUMP] 2066451955023275971424944918804037142492768181317180451559734029161744179094 spread=0.010 limit 0.500->0.510 (ask=0.510)
+[TICK_BUMP] 91958582086970189140814392301809860168572120096924431467041337547623911961672 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 2 | skips: 0
+execute: true
+
+#1 Taylor Fritz | TENNIS/mid | Lexus Eastbourne Open: Taylor Frit
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.294
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8b27a81d9f2f282a1ace961d11861ababf00a94f3be543da6d4b2abc4143aa42', 'takingAmount': '52.94', 'makingAmount': '26.9994', 'status': 'matched', 'transactionsHashes': ['0x3f9bf0657153e850ef7b33f3ec5e66c5a934dd1b5788e5926f526f08d9db324d'], 'success': True}
+
+#2 Zeynep Sonmez | TENNIS/mid | Lexus Eastbourne Open: Zeynep Sonm
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=19.09 @ 0.510 = $9.74 | ev=+0.073
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 21:00 ===
+latest_run: 2026-06-24T21:00:22
+approved rows: 1
+[TICK_BUMP] 91958582086970189140814392301809860168572120096924431467041337547623911961672 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 1 | skips: 0
+execute: true
+
+#1 Zeynep Sonmez | TENNIS/mid | Lexus Eastbourne Open: Zeynep Sonm
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=19.09 @ 0.510 = $9.74 | ev=+0.073
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 22:00 ===
+latest_run: 2026-06-24T22:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-24 23:00 ===
+latest_run: 2026-06-24T23:00:20
+approved rows: 2
+[TICK_BUMP] 42358986902268106256884573607677383386087114337434669202250365859878072488745 spread=0.010 limit 0.660->0.670 (ask=0.770)
+[TICK_BUMP] 24795522115715612695853370532616292045254030882073829992468748464288282336451 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 2 | skips: 0
+execute: true
+
+#1 Tristan Boyer | TENNIS/stable | Wimbledon, Qualification ATP: Tris
+   db_price=0.665 ask=0.770 -> limit=0.670
+   BUY size=38.46 @ 0.670 = $25.77 | ev=+0.096
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x78e1454201ea551ea2629927ed7129291aa0a31be7d3c8deeb363899b1346773', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Elina Svitolina | TENNIS/mid | Bad Homburg Open: Xinyu Wang vs El
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=41.0 @ 0.510 = $20.91 | ev=+0.157
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x762b15d2b74dc8ed2e56e8e9903c624f8c55e169d4ac68fd6f3062749b1b0225', 'takingAmount': '41', 'makingAmount': '20.91', 'status': 'matched', 'transactionsHashes': ['0xb6a5b2d18cf264ed87d10dfe0d0b25a3cc96658ea6a35bada95db56ced3adc74'], 'success': True}
+
+✓ 已推送下单通知
