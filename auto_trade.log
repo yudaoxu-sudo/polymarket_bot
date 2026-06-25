@@ -4385,3 +4385,101 @@ execute: true
    >>> 已提交: {'errorMsg': '', 'orderID': '0x762b15d2b74dc8ed2e56e8e9903c624f8c55e169d4ac68fd6f3062749b1b0225', 'takingAmount': '41', 'makingAmount': '20.91', 'status': 'matched', 'transactionsHashes': ['0xb6a5b2d18cf264ed87d10dfe0d0b25a3cc96658ea6a35bada95db56ced3adc74'], 'success': True}
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 00:00 ===
+latest_run: 2026-06-25T00:00:21
+approved rows: 1
+[TICK_BUMP] 11815174828489066797315591825818598187623368250964364603539241328231174624909 spread=0.020 limit 0.480->0.490 (ask=0.490)
+plans: 1 | skips: 0
+execute: true
+
+#1 Lucas Da Silva | TENNIS/mid | Piracicaba: Lucas Da Silva vs Conn
+   db_price=0.480 ask=0.490 -> limit=0.490
+   BUY size=19.29 @ 0.490 = $9.45 | ev=+0.074
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 08:00 ===
+latest_run: 2026-06-25T08:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 09:00 ===
+latest_run: 2026-06-25T09:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 10:00 ===
+latest_run: 2026-06-25T10:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 11:00 ===
+latest_run: 2026-06-25T11:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Savannah Broadus | TENNIS/stable | ITF Rome: Savannah Broadus vs Alic
+   db_price=0.710 ask=0.800 -> limit=0.710
+   BUY size=25.96 @ 0.710 = $18.43 | ev=+0.059
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb5a3a71632c3c04fc3334caf769538b1f709d6cf4665e069f95012e0e533cd2d', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 12:00 ===
+latest_run: 2026-06-25T12:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 13:00 ===
+latest_run: 2026-06-25T13:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 14:00 ===
+latest_run: 2026-06-25T14:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 15:00 ===
+latest_run: 2026-06-25T15:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 16:00 ===
+latest_run: 2026-06-25T16:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 17:00 ===
+latest_run: 2026-06-25T17:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 18:00 ===
+latest_run: 2026-06-25T18:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 19:00 ===
+latest_run: 2026-06-25T19:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 20:00 ===
+latest_run: 2026-06-25T20:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 21:00 ===
+latest_run: 2026-06-25T21:00:26
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 22:00 ===
+latest_run: 2026-06-25T22:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-25 23:00 ===
+latest_run: 2026-06-25T23:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true

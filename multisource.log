@@ -52,3 +52,12 @@
    betfair_ex_eu Oliver Tarvet odds=1.58 devig=0.613
 
 [COMMIT] 已写入 292 行, 表内累计 1104 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_bad_homburg_open', 'tennis_wta_wimbledon'] | 配额剩余: 279 | 抓到行数: 192
+   pinnacle Billy Harris odds=1.42 devig=0.676
+   pinnacle Yi Zhou odds=2.96 devig=0.324
+   smarkets Billy Harris odds=1.44 devig=0.679
+   smarkets Yi Zhou odds=3.05 devig=0.321
+   betfair_ex_eu Billy Harris odds=1.46 devig=0.680
+   betfair_ex_eu Yi Zhou odds=3.10 devig=0.320
+
+[COMMIT] 已写入 192 行, 表内累计 1296 行
