@@ -61,3 +61,12 @@
    betfair_ex_eu Yi Zhou odds=3.10 devig=0.320
 
 [COMMIT] 已写入 192 行, 表内累计 1296 行
+活跃网球: ['tennis_wta_bad_homburg_open'] | 配额剩余: 241 | 抓到行数: 12
+   pinnacle Naomi Osaka odds=1.32 devig=0.738
+   pinnacle Xinyu Wang odds=3.72 devig=0.262
+   smarkets Naomi Osaka odds=1.29 devig=0.756
+   smarkets Xinyu Wang odds=4.00 devig=0.244
+   betfair_ex_eu Naomi Osaka odds=1.31 devig=0.753
+   betfair_ex_eu Xinyu Wang odds=4.00 devig=0.247
+
+[COMMIT] 已写入 12 行, 表内累计 1308 行
