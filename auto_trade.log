@@ -4568,3 +4568,114 @@ latest_run: 2026-06-26T23:00:17
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 00:00 ===
+latest_run: 2026-06-27T00:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 08:00 ===
+latest_run: 2026-06-27T08:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 09:00 ===
+latest_run: 2026-06-27T09:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 10:00 ===
+latest_run: 2026-06-27T10:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 11:00 ===
+latest_run: 2026-06-27T11:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 12:00 ===
+latest_run: 2026-06-27T12:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 13:00 ===
+latest_run: 2026-06-27T13:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 14:00 ===
+latest_run: 2026-06-27T14:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 15:00 ===
+latest_run: 2026-06-27T15:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 16:00 ===
+latest_run: 2026-06-27T16:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 17:00 ===
+latest_run: 2026-06-27T17:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 18:00 ===
+latest_run: 2026-06-27T18:00:19
+approved rows: 1
+[TICK_BUMP] 75863668986083212859348526268106511112339638109993463899294946955711332995117 spread=0.020 limit 0.690->0.700 (ask=0.700)
+plans: 1 | skips: 0
+execute: true
+
+#1 Emma Raducanu | TENNIS/stable | Wimbledon WTA: Antonia Ruzic vs Em
+   db_price=0.690 ask=0.700 -> limit=0.700
+   BUY size=18.39 @ 0.700 = $12.88 | ev=+0.044
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x9e7969e37318f4ab32735106d27bcd25040f087e1f8564bb47afe671701db8e1', 'takingAmount': '18.39', 'makingAmount': '12.873', 'status': 'matched', 'transactionsHashes': ['0x3d0823920bb230a1c64de9c408df78408606f156a4f27faa6011bf6bfaa8604b'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 19:00 ===
+latest_run: 2026-06-27T19:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 20:00 ===
+latest_run: 2026-06-27T20:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 21:00 ===
+latest_run: 2026-06-27T21:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Emma Raducanu | TENNIS/stable | Wimbledon WTA: Antonia Ruzic vs Em
+   db_price=0.625 ask=0.710 -> limit=0.620
+   BUY size=34.35 @ 0.620 = $21.30 | ev=+0.089
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 22:00 ===
+latest_run: 2026-06-27T22:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Emma Raducanu | TENNIS/mid | Wimbledon WTA: Antonia Ruzic vs Em
+   db_price=0.615 ask=0.620 -> limit=0.620
+   BUY size=27.3 @ 0.620 = $16.93 | ev=+0.099
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-27 23:00 ===
+latest_run: 2026-06-27T23:00:21
+approved rows: 2
+plans: 1 | skips: 1
+execute: true
+
+#1 Emma Raducanu | TENNIS/mid | Wimbledon WTA: Antonia Ruzic vs Em
+   db_price=0.565 ask=0.570 -> limit=0.560
+   BUY size=40.3 @ 0.560 = $22.57 | ev=+0.149
+   (已下过此标的, 跳过不重复)
+
+=== SKIPS ===
+- Fausto Tabacco: amount $4.99 < min $5.0

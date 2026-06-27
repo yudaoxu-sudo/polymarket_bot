@@ -70,3 +70,12 @@
    betfair_ex_eu Xinyu Wang odds=4.00 devig=0.247
 
 [COMMIT] 已写入 12 行, 表内累计 1308 行
+活跃网球: ['tennis_wta_bad_homburg_open', 'tennis_wta_wimbledon'] | 配额剩余: 210 | 抓到行数: 338
+   pinnacle Karolina Muchova odds=2.32 devig=0.420
+   pinnacle Naomi Osaka odds=1.68 devig=0.580
+   smarkets Karolina Muchova odds=2.38 devig=0.412
+   smarkets Naomi Osaka odds=1.67 devig=0.588
+   betfair_ex_eu Karolina Muchova odds=2.42 devig=0.411
+   betfair_ex_eu Naomi Osaka odds=1.69 devig=0.589
+
+[COMMIT] 已写入 338 行, 表内累计 1646 行
