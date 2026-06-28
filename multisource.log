@@ -79,3 +79,12 @@
    betfair_ex_eu Naomi Osaka odds=1.69 devig=0.589
 
 [COMMIT] 已写入 338 行, 表内累计 1646 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 158 | 抓到行数: 712
+   smarkets Aleksandar Kovac odds=2.64 devig=0.371
+   smarkets Botic van de Zan odds=1.56 devig=0.629
+   betfair_ex_eu Aleksandar Kovac odds=2.66 devig=0.371
+   betfair_ex_eu Botic van de Zan odds=1.57 devig=0.629
+   pinnacle Aleksandar Kovac odds=2.58 devig=0.377
+   pinnacle Botic van de Zan odds=1.56 devig=0.623
+
+[COMMIT] 已写入 712 行, 表内累计 2358 行

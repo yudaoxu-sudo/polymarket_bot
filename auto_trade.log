@@ -4679,3 +4679,186 @@ execute: true
 
 === SKIPS ===
 - Fausto Tabacco: amount $4.99 < min $5.0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 00:00 ===
+latest_run: 2026-06-28T00:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Emma Raducanu | TENNIS/mid | Wimbledon WTA: Antonia Ruzic vs Em
+   db_price=0.615 ask=0.620 -> limit=0.620
+   BUY size=27.3 @ 0.620 = $16.93 | ev=+0.099
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 08:00 ===
+latest_run: 2026-06-28T08:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 09:00 ===
+latest_run: 2026-06-28T09:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 10:00 ===
+latest_run: 2026-06-28T10:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 11:00 ===
+latest_run: 2026-06-28T11:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 12:00 ===
+latest_run: 2026-06-28T12:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 13:00 ===
+latest_run: 2026-06-28T13:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Naomi Osaka | TENNIS/stable | Wimbledon WTA: Elsa Jacquemot vs N
+   db_price=0.815 ask=0.820 -> limit=0.820
+   BUY size=20.75 @ 0.820 = $17.02 | ev=+0.035
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x428aef55fecc0c5b6e28b52f8acd4f5e85a4e1f6028aac2f3326f65ed1032b0f', 'takingAmount': '5', 'makingAmount': '4.1', 'status': 'matched', 'transactionsHashes': ['0x17f91fc3a21f5db13d71eb10f0f193909a216cc6a9eb9eee0d79565db647513d'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 14:00 ===
+latest_run: 2026-06-28T14:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 15:00 ===
+latest_run: 2026-06-28T15:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Facundo Acosta | TENNIS/stable | Milan: Facundo Acosta vs Miguel To
+   db_price=0.720 ask=0.930 -> limit=0.720
+   BUY size=14.38 @ 0.720 = $10.35 | ev=+0.032
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7e70c7b95b19adcac7ed4996d3d21b522f1999737588e16b13dd3f4595d58f61', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Nikoloz Basilashvili | TENNIS/stable | Milan: Raul Brancaccio vs Nikoloz 
+   db_price=0.620 ask=0.740 -> limit=0.620
+   BUY size=12.64 @ 0.620 = $7.83 | ev=+0.033
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb18f95241f4c3ca91ee7d1168ae757667c910202998d9b4329f365f0f2ae3c2c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 16:00 ===
+latest_run: 2026-06-28T16:00:18
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/deep | Milan: David Jorda Sanchis vs Juan
+   db_price=0.271 ask=0.510 -> limit=0.270
+   BUY size=42.64 @ 0.270 = $11.51 | ev=+0.200
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x85b5fe77089dec8f40cda3acf8c759d9e8b4c2fb4041584f38994dd5cc9e01c8', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Nikoloz Basilashvili | TENNIS/stable | Milan: Raul Brancaccio vs Nikoloz 
+   db_price=0.620 ask=0.740 -> limit=0.620
+   BUY size=13.51 @ 0.620 = $8.37 | ev=+0.035
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 17:00 ===
+latest_run: 2026-06-28T17:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Jacopo Vasami | TENNIS/mid | Milan: Daniel Rincon vs Jacopo Vas
+   db_price=0.510 ask=0.620 -> limit=0.510
+   BUY size=31.69 @ 0.510 = $16.16 | ev=+0.120
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8c6a518b5cb9d0a9a35e809e95e0432ab5eb59ca65b64051128f6767435ac9a3', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 18:00 ===
+latest_run: 2026-06-28T18:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Giles Hussey | TENNIS/stable | Cary: Giles Hussey vs William Mann
+   db_price=0.715 ask=0.930 -> limit=0.715
+   BUY size=25.74 @ 0.715 = $18.41 | ev=+0.058
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd94c119db13596470843e6e004a0ada588a95a5531653fc03cef1621f4de8cfc', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Liam Broady | TENNIS/stable | Cary: Liam Broady vs Hayato Matsuo
+   db_price=0.630 ask=0.779 -> limit=0.630
+   BUY size=13.74 @ 0.630 = $8.65 | ev=+0.036
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x03dd65a5f77708e7d47595205fafa004f7c59a7028ecb02ff1eded64a64fd816', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 19:00 ===
+latest_run: 2026-06-28T19:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Nikoloz Basilashvili | TENNIS/stable | Milan: Raul Brancaccio vs Nikoloz 
+   db_price=0.620 ask=0.690 -> limit=0.620
+   BUY size=13.51 @ 0.620 = $8.37 | ev=+0.035
+   (已下过此标的, 跳过不重复)
+
+#2 Facundo Mena | TENNIS/mid | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.505 ask=0.979 -> limit=0.505
+   BUY size=53.46 @ 0.505 = $27.00 | ev=+0.202
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x63d47a013756d29ac07b430dfa9385eecde9a21d17c1e8c2d4c880efe989b056', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 20:00 ===
+latest_run: 2026-06-28T20:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 21:01 ===
+latest_run: 2026-06-28T21:01:05
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/deep | Milan: David Jorda Sanchis vs Juan
+   db_price=0.390 ask=0.510 -> limit=0.390
+   BUY size=14.45 @ 0.390 = $5.64 | ev=+0.082
+   (已下过此标的, 跳过不重复)
+
+#2 Jack Kennedy | TENNIS/stable | Cary: Jack Kennedy vs Kaichi Uchid
+   db_price=0.625 ask=0.749 -> limit=0.625
+   BUY size=10.42 @ 0.625 = $6.51 | ev=+0.027
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xce4c69da1aa34046655f554a13b5397262261f90ff65cfb7a2657f48915aca4f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 22:00 ===
+latest_run: 2026-06-28T22:00:22
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Rei Sakamoto | TENNIS/stable | Cary: Rei Sakamoto vs Jules Leroux
+   db_price=0.715 ask=0.920 -> limit=0.720
+   BUY size=41.67 @ 0.720 = $30.00 | ev=+0.125
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6bcc15f2360cf2dee97a487bdd510b318236b91779cddbedcc04108227214e92', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-28 23:00 ===
+latest_run: 2026-06-28T23:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Ignacio Monzon | TENNIS/deep | Quito: Juan Sebastian Gomez vs Ign
+   db_price=0.285 ask=0.500 -> limit=0.280
+   BUY size=40.91 @ 0.280 = $11.45 | ev=+0.195
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x215821fbc045865dc1f029560a4cb8ce6ea53ba182841b6e22f7ebd1f8c2de7a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 David Jorda Sanchis | TENNIS/deep | Milan: David Jorda Sanchis vs Juan
+   db_price=0.391 ask=0.729 -> limit=0.391
+   BUY size=16.63 @ 0.391 = $6.50 | ev=+0.094
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6a03eaaa91d533ae35a80bdaa71430a804ca1c2bfbc66ea295df3bf0955888ea', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
