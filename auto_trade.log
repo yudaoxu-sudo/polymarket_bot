@@ -4862,3 +4862,292 @@ execute: true
    >>> 已提交: {'errorMsg': '', 'orderID': '0x6a03eaaa91d533ae35a80bdaa71430a804ca1c2bfbc66ea295df3bf0955888ea', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 00:00 ===
+latest_run: 2026-06-29T00:00:22
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Rei Sakamoto | TENNIS/stable | Cary: Rei Sakamoto vs Jules Leroux
+   db_price=0.810 ask=0.880 -> limit=0.810
+   BUY size=21.25 @ 0.810 = $17.21 | ev=+0.036
+   (已下过此标的, 跳过不重复)
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.632 ask=0.759 -> limit=0.632
+   BUY size=29.2 @ 0.632 = $18.46 | ev=+0.075
+   (已下过此标的, 跳过不重复)
+
+#3 Rodrigo Pacheco | TENNIS/mid | Quito: Bruno Fernandez vs Rodrigo 
+   db_price=0.465 ask=0.860 -> limit=0.460
+   BUY size=58.7 @ 0.460 = $27.00 | ev=+0.329
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa78ce81c8f2b977cfaa61010676c8fb44cfc60ae407f9b66efb4ebbfc487f70f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Filippo Romano | TENNIS/deep | Milan: Filippo Romano vs Marco Cec
+   db_price=0.315 ask=0.550 -> limit=0.320
+   BUY size=16.49 @ 0.320 = $5.28 | ev=+0.086
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc66a77b5e021ecb18c228b25d0d0b935585196c836aedf603953b58931e29d5d', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 08:00 ===
+latest_run: 2026-06-29T08:00:22
+approved rows: 7
+[TICK_BUMP] 75863668986083212859348526268106511112339638109993463899294946955711332995117 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 7 | skips: 0
+execute: true
+
+#1 Emma Raducanu | TENNIS/mid | Wimbledon WTA: Antonia Ruzic vs Em
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=18.3 @ 0.510 = $9.33 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+
+#2 Juan Carlos Prado | TENNIS/mid | Milan: David Jorda Sanchis vs Juan
+   db_price=0.406 ask=0.500 -> limit=0.406
+   BUY size=20.25 @ 0.406 = $8.22 | ev=+0.074
+   (已下过此标的, 跳过不重复)
+
+#3 Franco Agamenone | TENNIS/deep | Brasov: Guido Justo vs Franco Agam
+   db_price=0.275 ask=0.490 -> limit=0.280
+   BUY size=30.31 @ 0.280 = $8.49 | ev=+0.146
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x239840409cd3fa8ed38b943ec55f67436bb3568b616236ee63f2051130c6171c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Edas Butvilas | TENNIS/mid | Brasov: Frederico Ferreira Silva v
+   db_price=0.505 ask=0.977 -> limit=0.505
+   BUY size=16.9 @ 0.505 = $8.53 | ev=+0.064
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfc9d08bc52463b8a14e266b7dc13d829a71fef66a81b69438764a3b2a745bfbf', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Tung-Lin Wu | TENNIS/mid | Cary: Tung-Lin Wu vs Bernard Tomic
+   db_price=0.465 ask=0.602 -> limit=0.464
+   BUY size=19.66 @ 0.464 = $9.12 | ev=+0.074
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2ce952e15ec7c18dac1e8952e4cb494adee1a31fe402ad03d2118c5b39d949c5', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.666 ask=0.780 -> limit=0.666
+   BUY size=18.52 @ 0.666 = $12.34 | ev=+0.046
+   (已下过此标的, 跳过不重复)
+
+#7 Rodrigo Pacheco | TENNIS/stable | Quito: Bruno Fernandez vs Rodrigo 
+   db_price=0.700 ask=0.880 -> limit=0.700
+   BUY size=40.43 @ 0.700 = $28.30 | ev=+0.094
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 09:00 ===
+latest_run: 2026-06-29T09:00:20
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/deep | Milan: David Jorda Sanchis vs Juan
+   db_price=0.386 ask=0.500 -> limit=0.386
+   BUY size=16.66 @ 0.386 = $6.43 | ev=+0.094
+   (已下过此标的, 跳过不重复)
+
+#2 Ognjen Milic | TENNIS/deep | Brasov: Francesco Maestrelli vs Og
+   db_price=0.225 ask=0.410 -> limit=0.220
+   BUY size=27.02 @ 0.220 = $5.94 | ev=+0.110
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x58738f9bf36a8f1b4a5b180d9edf047a7a79e87fcae65ffac62ee47e83d6be42', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Frederico Ferreira Silva | TENNIS/deep | Brasov: Frederico Ferreira Silva v
+   db_price=0.260 ask=0.495 -> limit=0.260
+   BUY size=28.69 @ 0.260 = $7.46 | ev=+0.131
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x88995c23540afec2725fb5e6172fc01c7fd8a391b208ee6f32284dcd974c11f0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Fajing Sun | TENNIS/deep | Cary: Fajing Sun vs Braden Shick
+   db_price=0.390 ask=0.488 -> limit=0.390
+   BUY size=22.53 @ 0.390 = $8.79 | ev=+0.128
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6d41a567f6dad16bc1e31b59b68da38ac298691df4bbb6bfd9281c70e856509e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.646 ask=0.780 -> limit=0.646
+   BUY size=25.9 @ 0.646 = $16.73 | ev=+0.066
+   (已下过此标的, 跳过不重复)
+
+#6 Rodrigo Pacheco | TENNIS/stable | Quito: Bruno Fernandez vs Rodrigo 
+   db_price=0.680 ask=0.880 -> limit=0.680
+   BUY size=44.12 @ 0.680 = $30.00 | ev=+0.114
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 10:00 ===
+latest_run: 2026-06-29T10:00:21
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/deep | Milan: David Jorda Sanchis vs Juan
+   db_price=0.387 ask=0.500 -> limit=0.387
+   BUY size=16.46 @ 0.387 = $6.37 | ev=+0.093
+   (已下过此标的, 跳过不重复)
+
+#2 Fajing Sun | TENNIS/mid | Cary: Fajing Sun vs Braden Shick
+   db_price=0.439 ask=0.488 -> limit=0.439
+   BUY size=21.07 @ 0.439 = $9.25 | ev=+0.079
+   (已下过此标的, 跳过不重复)
+
+#3 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.652 ask=0.780 -> limit=0.652
+   BUY size=23.72 @ 0.652 = $15.47 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+
+#4 Rodrigo Pacheco | TENNIS/stable | Quito: Bruno Fernandez vs Rodrigo 
+   db_price=0.700 ask=0.880 -> limit=0.700
+   BUY size=40.43 @ 0.700 = $28.30 | ev=+0.094
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 11:00 ===
+latest_run: 2026-06-29T11:00:23
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/mid | Milan: David Jorda Sanchis vs Juan
+   db_price=0.410 ask=0.500 -> limit=0.410
+   BUY size=19.1 @ 0.410 = $7.83 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+
+#2 Bernard Tomic | TENNIS/deep | Cary: Tung-Lin Wu vs Bernard Tomic
+   db_price=0.321 ask=0.480 -> limit=0.321
+   BUY size=19.36 @ 0.321 = $6.22 | ev=+0.100
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x0ae0e32d3b323539a18cc303f088013f31a0adde8db1ce0210c19b29b2d4f07f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 12:00 ===
+latest_run: 2026-06-29T12:00:46
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/mid | Milan: David Jorda Sanchis vs Juan
+   db_price=0.415 ask=0.500 -> limit=0.415
+   BUY size=17.67 @ 0.415 = $7.33 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 13:00 ===
+latest_run: 2026-06-29T13:00:22
+approved rows: 3
+plans: 2 | skips: 1
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/mid | Milan: David Jorda Sanchis vs Juan
+   db_price=0.415 ask=0.500 -> limit=0.415
+   BUY size=17.67 @ 0.415 = $7.33 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+
+#2 Alan Magadan | TENNIS/deep | Quito: Pedro Sakamoto vs Alan Maga
+   db_price=0.290 ask=0.700 -> limit=0.290
+   BUY size=36.0 @ 0.290 = $10.44 | ev=+0.176
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7c8b5b2437d8bbd70b57a00b2662c602f4092fa832bed3cdc926052325f6c549', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+
+=== SKIPS ===
+- Blake Ellis: amount $4.82 < min $5.0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 14:00 ===
+latest_run: 2026-06-29T14:00:23
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/mid | Milan: David Jorda Sanchis vs Juan
+   db_price=0.415 ask=0.500 -> limit=0.415
+   BUY size=17.67 @ 0.415 = $7.33 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 15:00 ===
+latest_run: 2026-06-29T15:00:23
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/mid | Milan: David Jorda Sanchis vs Juan
+   db_price=0.415 ask=0.500 -> limit=0.415
+   BUY size=17.67 @ 0.415 = $7.33 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 16:00 ===
+latest_run: 2026-06-29T16:00:24
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Juan Carlos Prado | TENNIS/mid | Milan: David Jorda Sanchis vs Juan
+   db_price=0.415 ask=0.500 -> limit=0.415
+   BUY size=17.67 @ 0.415 = $7.33 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.675 ask=0.710 -> limit=0.675
+   BUY size=15.27 @ 0.675 = $10.31 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 17:00 ===
+latest_run: 2026-06-29T17:00:24
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Blake Ellis | TENNIS/deep | Cary: Blake Ellis vs Philip Sekuli
+   db_price=0.285 ask=0.450 -> limit=0.285
+   BUY size=17.9 @ 0.285 = $5.10 | ev=+0.087
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc8f4bacd4ae2285f028db45ffa7bb4291605ee1cb358bb5924513b13382f9e5a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.675 ask=0.780 -> limit=0.675
+   BUY size=15.27 @ 0.675 = $10.31 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 18:00 ===
+latest_run: 2026-06-29T18:00:23
+approved rows: 1
+[TICK_BUMP] 19566105820627259692772856356615798722591467971562309541296214135600016268414 spread=0.015 limit 0.336->0.337 (ask=0.337)
+plans: 1 | skips: 0
+execute: true
+
+#1 Miguel Damas | TENNIS/deep | Milan: Diego Dedura-Palomero vs Mi
+   db_price=0.337 ask=0.337 -> limit=0.337
+   BUY size=15.96 @ 0.337 = $5.38 | ev=+0.085
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5dde9eaf364976630b0938a2efa0beedeae1d52812c9e906832270fcc21afca8', 'takingAmount': '5.9', 'makingAmount': '1.9883', 'status': 'matched', 'transactionsHashes': ['0xde09eac8e5978b6d3b8d56219f5849f201fd4f30ca6d0261e4a86eaaae435b44'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 19:00 ===
+latest_run: 2026-06-29T19:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 20:00 ===
+latest_run: 2026-06-29T20:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 21:00 ===
+latest_run: 2026-06-29T21:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 22:00 ===
+latest_run: 2026-06-29T22:00:24
+approved rows: 1
+[TICK_BUMP] 15918625268562428335624935097039640969314065174433463096936220690127624962353 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 1 | skips: 0
+execute: true
+
+#1 Taylor Fritz | TENNIS/mid | Wimbledon ATP: Taylor Fritz vs Jac
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=21.41 @ 0.510 = $10.92 | ev=+0.082
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3b010d63ee8c8db4a095cae3ce98e5ce3f1cf935b07a68b70e6b3c8c9d18150f', 'takingAmount': '21.41', 'makingAmount': '10.9191', 'status': 'matched', 'transactionsHashes': ['0xd47719d2b7746bf9eeee9f4294a8cf690a5e5403f06559e75d431584e7647c11'], 'success': True}
+
+✓ 已推送下单通知
+[py_clob_client_v2] request error status=404 url=https://clob.polymarket.com/price body={"error":"No orderbook exists for the requested token id"}
+
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-29 23:00 ===
+latest_run: 2026-06-29T23:00:28
+approved rows: 2
+plans: 1 | skips: 1
+execute: true
+
+#1 Marko Topo | TENNIS/stable | Troyes: Marko Topo vs Leo Raquille
+   db_price=0.700 ask=0.810 -> limit=0.700
+   BUY size=19.84 @ 0.700 = $13.89 | ev=+0.046
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x179b0667733c55af7f2dd5eb778ca0f9c4c520838eb9fa06e5d932e6e3022946', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+
+=== SKIPS ===
+- Taylor Fritz: no book: PolyApiException
