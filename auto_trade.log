@@ -5151,3 +5151,220 @@ execute: true
 
 === SKIPS ===
 - Taylor Fritz: no book: PolyApiException
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 00:00 ===
+latest_run: 2026-06-30T00:00:25
+approved rows: 2
+[TICK_BUMP] 15122711870927597888975708842560331369366225936396517100730802077399003757528 spread=0.020 limit 0.650->0.660 (ask=0.660)
+plans: 2 | skips: 0
+execute: true
+
+#1 Francesco Passaro | TENNIS/stable | Milan: Daniel Michalski vs Frances
+   db_price=0.650 ask=0.660 -> limit=0.660
+   BUY size=20.81 @ 0.660 = $13.73 | ev=+0.053
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x961eaf210d5949782677243d5996b304bd2e861b1a9f94ff7eff801c38e65744', 'takingAmount': '20.81', 'makingAmount': '13.7346', 'status': 'matched', 'transactionsHashes': ['0x002c221174472286b21fa19972afbfa8fd0e269279dc3afd919b019b12c199aa'], 'success': True}
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.634 ask=0.758 -> limit=0.634
+   BUY size=30.34 @ 0.634 = $19.23 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 08:00 ===
+latest_run: 2026-06-30T08:00:24
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Marko Topo | TENNIS/stable | Troyes: Marko Topo vs Leo Raquille
+   db_price=0.695 ask=0.700 -> limit=0.700
+   BUY size=21.62 @ 0.700 = $15.13 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.659 ask=0.708 -> limit=0.659
+   BUY size=21.31 @ 0.659 = $14.05 | ev=+0.053
+   (已下过此标的, 跳过不重复)
+
+#3 Ekaterina Alexandrova | TENNIS/mid | Wimbledon WTA: Ekaterina Alexandro
+   db_price=0.445 ask=0.790 -> limit=0.440
+   BUY size=61.36 @ 0.440 = $27.00 | ev=+0.304
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x01f6dd28e8f5f67d64c24d9d6af2fb71df969bf43accb101468c850e9d8eaf01', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 09:00 ===
+latest_run: 2026-06-30T09:00:21
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Marko Topo | TENNIS/stable | Troyes: Marko Topo vs Leo Raquille
+   db_price=0.695 ask=0.700 -> limit=0.700
+   BUY size=21.62 @ 0.700 = $15.13 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.679 ask=0.709 -> limit=0.680
+   BUY size=13.51 @ 0.680 = $9.19 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#3 Gustavo Heide | TENNIS/mid | Milan: Gustavo Heide vs Alex Barre
+   db_price=0.515 ask=0.940 -> limit=0.520
+   BUY size=51.92 @ 0.520 = $27.00 | ev=+0.247
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x1d88c0c7673463ba15b9c422e475efc7b061b4e5d77884a895ccb977f4ac92fa', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 10:00 ===
+latest_run: 2026-06-30T10:00:23
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Marko Topo | TENNIS/stable | Troyes: Marko Topo vs Leo Raquille
+   db_price=0.695 ask=0.700 -> limit=0.700
+   BUY size=21.62 @ 0.700 = $15.13 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.679 ask=0.709 -> limit=0.680
+   BUY size=13.51 @ 0.680 = $9.19 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#3 Gustavo Heide | TENNIS/stable | Milan: Gustavo Heide vs Alex Barre
+   db_price=0.730 ask=0.840 -> limit=0.730
+   BUY size=15.65 @ 0.730 = $11.43 | ev=+0.034
+   (已下过此标的, 跳过不重复)
+
+#4 Dominic Stephan Stricker | TENNIS/mid | Troyes: Marat Sharipov vs Dominic 
+   db_price=0.410 ask=0.720 -> limit=0.410
+   BUY size=27.25 @ 0.410 = $11.17 | ev=+0.100
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7d52d58046e9f665c0479b2ae15c89794310d17dba584788439f3afea47e7a80', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 11:00 ===
+latest_run: 2026-06-30T11:00:24
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Marko Topo | TENNIS/stable | Troyes: Marko Topo vs Leo Raquille
+   db_price=0.695 ask=0.700 -> limit=0.700
+   BUY size=21.62 @ 0.700 = $15.13 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.679 ask=0.709 -> limit=0.680
+   BUY size=13.51 @ 0.680 = $9.19 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 12:00 ===
+latest_run: 2026-06-30T12:00:20
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Marko Topo | TENNIS/stable | Troyes: Marko Topo vs Leo Raquille
+   db_price=0.695 ask=0.700 -> limit=0.700
+   BUY size=21.62 @ 0.700 = $15.13 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#2 Facundo Mena | TENNIS/stable | Quito: Facundo Mena vs Valerio Abo
+   db_price=0.679 ask=0.709 -> limit=0.680
+   BUY size=13.51 @ 0.680 = $9.19 | ev=+0.033
+   (已下过此标的, 跳过不重复)
+
+#3 J.J. Wolf | TENNIS/mid | Cary: J.J. Wolf vs Jay Dylan Frien
+   db_price=0.500 ask=0.990 -> limit=0.500
+   BUY size=24.5 @ 0.500 = $12.25 | ev=+0.093
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb5863ef32863d2767c0d0f326f1b588e238c4980dc5ec42701d8ebc01b922326', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 13:00 ===
+latest_run: 2026-06-30T13:00:23
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Jay Dylan Friend | TENNIS/deep | Cary: J.J. Wolf vs Jay Dylan Frien
+   db_price=0.255 ask=0.500 -> limit=0.255
+   BUY size=25.93 @ 0.255 = $6.61 | ev=+0.117
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4145ddb312fa614248f8c908f7fee3d947a7564ac290cdf274a381dfa75e2d7b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Rodrigo Pacheco | TENNIS/stable | Quito: Bruno Fernandez vs Rodrigo 
+   db_price=0.725 ask=0.840 -> limit=0.720
+   BUY size=31.51 @ 0.720 = $22.69 | ev=+0.069
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 14:00 ===
+latest_run: 2026-06-30T14:00:24
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Rodrigo Pacheco | TENNIS/stable | Quito: Bruno Fernandez vs Rodrigo 
+   db_price=0.655 ask=0.840 -> limit=0.660
+   BUY size=45.45 @ 0.660 = $30.00 | ev=+0.139
+   (已下过此标的, 跳过不重复)
+
+#2 Marat Sharipov | TENNIS/deep | Troyes: Marat Sharipov vs Dominic 
+   db_price=0.315 ask=0.480 -> limit=0.320
+   BUY size=23.61 @ 0.320 = $7.56 | ev=+0.123
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa8890bebc51dda6d2b51d60d4f5dccc82f43a67bf244c3d225b907991bf0dd92', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 15:00 ===
+latest_run: 2026-06-30T15:00:25
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Rodrigo Pacheco | TENNIS/stable | Quito: Bruno Fernandez vs Rodrigo 
+   db_price=0.655 ask=0.840 -> limit=0.660
+   BUY size=45.45 @ 0.660 = $30.00 | ev=+0.139
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 16:00 ===
+latest_run: 2026-06-30T16:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 17:00 ===
+latest_run: 2026-06-30T17:00:23
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Andrej Nedic | TENNIS/stable | Brasov: Andrej Nedic vs Franco Ron
+   db_price=0.635 ask=0.690 -> limit=0.640
+   BUY size=21.04 @ 0.640 = $13.46 | ev=+0.055
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x632e01fa64f0f7d4690a7141e7dbd7be13d6f27a409328fbb0e86f280f3ffade', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 18:00 ===
+latest_run: 2026-06-30T18:00:25
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 19:00 ===
+latest_run: 2026-06-30T19:00:24
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 20:00 ===
+latest_run: 2026-06-30T20:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 21:00 ===
+latest_run: 2026-06-30T21:00:27
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 22:00 ===
+latest_run: 2026-06-30T22:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-06-30 23:00 ===
+latest_run: 2026-06-30T23:00:24
+approved rows: 0
+plans: 0 | skips: 0
+execute: true

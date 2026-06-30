@@ -97,3 +97,12 @@
    pinnacle Botic van de Zan odds=1.54 devig=0.631
 
 [COMMIT] 已写入 706 行, 表内累计 3064 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 52 | 抓到行数: 516
+   betfair_ex_eu Brandon Nakashim odds=1.05 devig=0.940
+   betfair_ex_eu Jack Pinnington  odds=16.50 devig=0.060
+   smarkets Jesper De Jong odds=1.50 devig=0.423
+   smarkets Rinky Hijikata odds=1.10 devig=0.577
+   betfair_ex_eu Jesper De Jong odds=6.00 devig=0.166
+   betfair_ex_eu Rinky Hijikata odds=1.19 devig=0.835
+
+[COMMIT] 已写入 516 行, 表内累计 3580 行
