@@ -106,3 +106,12 @@
    betfair_ex_eu Rinky Hijikata odds=1.19 devig=0.835
 
 [COMMIT] 已写入 516 行, 表内累计 3580 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 480 | 抓到行数: 296
+   betfair_ex_eu Alex Molcan odds=1.40 devig=0.702
+   betfair_ex_eu Daniel Altmaier odds=3.30 devig=0.298
+   betfair_ex_eu Flavio Cobolli odds=1.13 devig=0.879
+   betfair_ex_eu Mariano Navone odds=8.20 devig=0.121
+   betfair_ex_eu Frances Tiafoe odds=1.18 devig=0.836
+   betfair_ex_eu Terence Atmane odds=6.00 devig=0.164
+
+[COMMIT] 已写入 296 行, 表内累计 3876 行

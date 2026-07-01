@@ -5368,3 +5368,203 @@ latest_run: 2026-06-30T23:00:24
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 00:00 ===
+latest_run: 2026-07-01T00:00:27
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Rio Noguchi | TENNIS/stable | Cary: Rio Noguchi vs Alex Martinez
+   db_price=0.635 ask=0.640 -> limit=0.640
+   BUY size=12.74 @ 0.640 = $8.16 | ev=+0.033
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5f509ca39402481948a70da0e067d22972c581821e6fc3e7d64ef07910da5f15', 'takingAmount': '12.74', 'makingAmount': '8.1536', 'status': 'matched', 'transactionsHashes': ['0x4040bcb8d2593afd718866d1e0b0ef632f8d9df52a25b6252ff3e6fa159c77a8'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 08:00 ===
+latest_run: 2026-07-01T08:00:22
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Zsombor Piros | TENNIS/mid | Brasov: Stefan Palosi vs Zsombor P
+   db_price=0.505 ask=0.969 -> limit=0.505
+   BUY size=53.47 @ 0.505 = $27.00 | ev=+0.234
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6a2d85224c2ceed0a10531241733c5f665e5f89582593a56f8f67300de1644c2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Frederico Ferreira Silva | TENNIS/mid | Brasov: Olle Wallin vs Frederico F
+   db_price=0.500 ask=0.970 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.233
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6e6826da90f3c9050f2ef3030ae75c64d74fb37f9e90e94fcfc1d2b29a4802f0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Michael Mmoh | TENNIS/mid | Cary: William Manning vs Michael M
+   db_price=0.430 ask=0.820 -> limit=0.430
+   BUY size=62.79 @ 0.430 = $27.00 | ev=+0.333
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb6856a788a09969a8b83bbb795e8b983fa152f10c6cf5a9d22dbf9fdec88e160', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 09:00 ===
+latest_run: 2026-07-01T09:00:22
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Daniil Glinka | TENNIS/deep | Cary: Daniil Glinka vs Edward Wint
+   db_price=0.300 ask=0.570 -> limit=0.300
+   BUY size=40.0 @ 0.300 = $12.00 | ev=+0.274
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6f1fbe30050a80e6e647d2a4f1e7173cd49ee7349da44245998d04021ff60d0a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Kilian Feldbausch | TENNIS/stable | Troyes: Kilian Feldbausch vs Ioann
+   db_price=0.700 ask=0.870 -> limit=0.700
+   BUY size=32.17 @ 0.700 = $22.52 | ev=+0.075
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xcdf8d542786a4f88d0d9b41486163f9d0aa3e9859f19168809ae38ddba75e456', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Facundo Acosta | TENNIS/stable | Milan: Facundo Acosta vs Daniele R
+   db_price=0.700 ask=0.870 -> limit=0.700
+   BUY size=41.0 @ 0.700 = $28.70 | ev=+0.096
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa3db195454822c15ce44bea86bc38c774b17f23af159f18a4df6120d8571afe0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Raul Brancaccio | TENNIS/deep | Milan: Marco Cecchinato vs Raul Br
+   db_price=0.260 ask=0.490 -> limit=0.260
+   BUY size=33.94 @ 0.260 = $8.82 | ev=+0.155
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x696e2534bd402f4d60c77a593a732f11346eb25b9cfb13b09d74701e7dd0c50e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 10:00 ===
+latest_run: 2026-07-01T10:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Yosuke Watanuki | TENNIS/mid | Cary: Yosuke Watanuki vs Tung-Lin 
+   db_price=0.470 ask=0.580 -> limit=0.470
+   BUY size=19.3 @ 0.470 = $9.07 | ev=+0.073
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7e592f09ef6d7b9b9d75959c3abab8559e2fc9a7bf912eef130f229e578ba5a4', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 11:00 ===
+latest_run: 2026-07-01T11:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 12:00 ===
+latest_run: 2026-07-01T12:00:19
+approved rows: 2
+[TICK_BUMP] 69001650788597832239656041162531174140865562845642741475346296834596620827014 spread=0.030 limit 0.325->0.326 (ask=0.340)
+plans: 2 | skips: 0
+execute: true
+
+#1 Jack Kennedy | TENNIS/deep | Cary: Liam Broady vs Jack Kennedy
+   db_price=0.325 ask=0.340 -> limit=0.326
+   BUY size=18.7 @ 0.326 = $6.10 | ev=+0.098
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x905a8bd869e325f548271f278f3993a6f5e4bf8579b21f305efa5330e7db8c8e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Olle Wallin | TENNIS/deep | Brasov: Olle Wallin vs Frederico F
+   db_price=0.200 ask=0.500 -> limit=0.200
+   BUY size=30.8 @ 0.200 = $6.16 | ev=+0.117
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xae502048dc5fbb4da16b4aa8882e8dde836533cc28902e3a2e128969d9affb17', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 13:00 ===
+latest_run: 2026-07-01T13:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 14:00 ===
+latest_run: 2026-07-01T14:00:22
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Eduardo Ribeiro | TENNIS/mid | Quito: Samuel Heredia vs Eduardo R
+   db_price=0.495 ask=0.840 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.265
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x32e80392395beb033155ca506c862d0ed5e47ff074b5b94fa0b000c9b2a69043', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Rodrigo Pacheco | TENNIS/mid | Quito: Segundo Goity Zapico vs Rod
+   db_price=0.555 ask=0.970 -> limit=0.560
+   BUY size=48.21 @ 0.560 = $27.00 | ev=+0.325
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x80c14bb060b33b36efd22e1c937f65315b9c309a8ed11346f8241a9229bb2a2b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 15:00 ===
+latest_run: 2026-07-01T15:00:22
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Eduardo Ribeiro | TENNIS/stable | Quito: Samuel Heredia vs Eduardo R
+   db_price=0.695 ask=0.840 -> limit=0.700
+   BUY size=29.81 @ 0.700 = $20.87 | ev=+0.071
+   (已下过此标的, 跳过不重复)
+
+#2 Rodrigo Pacheco | TENNIS/stable | Quito: Segundo Goity Zapico vs Rod
+   db_price=0.800 ask=0.970 -> limit=0.800
+   BUY size=36.67 @ 0.800 = $29.34 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 16:00 ===
+latest_run: 2026-07-01T16:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Felipe Meligeni Alves | TENNIS/mid | Quito: Valerio Aboian vs Felipe Me
+   db_price=0.510 ask=0.810 -> limit=0.510
+   BUY size=21.87 @ 0.510 = $11.16 | ev=+0.083
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfb1f9c378640320139aa007cbc431752061241fffa2b5882a0b3d9e02ceee81d', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Eduardo Ribeiro | TENNIS/stable | Quito: Samuel Heredia vs Eduardo R
+   db_price=0.695 ask=0.840 -> limit=0.700
+   BUY size=29.81 @ 0.700 = $20.87 | ev=+0.071
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 17:00 ===
+latest_run: 2026-07-01T17:00:23
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Zsombor Piros | TENNIS/stable | Brasov: Stefan Palosi vs Zsombor P
+   db_price=0.703 ask=0.836 -> limit=0.703
+   BUY size=21.21 @ 0.703 = $14.91 | ev=+0.049
+   (已下过此标的, 跳过不重复)
+
+#2 Rodrigo Pacheco | TENNIS/stable | Quito: Segundo Goity Zapico vs Rod
+   db_price=0.810 ask=0.950 -> limit=0.810
+   BUY size=32.83 @ 0.810 = $26.59 | ev=+0.056
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 18:00 ===
+latest_run: 2026-07-01T18:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 19:00 ===
+latest_run: 2026-07-01T19:00:22
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Zsombor Piros | TENNIS/stable | Brasov: Stefan Palosi vs Zsombor P
+   db_price=0.722 ask=0.834 -> limit=0.722
+   BUY size=13.54 @ 0.722 = $9.78 | ev=+0.030
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 20:00 ===
+latest_run: 2026-07-01T20:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 21:00 ===
+latest_run: 2026-07-01T21:00:24
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 22:00 ===
+latest_run: 2026-07-01T22:00:27
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-01 23:00 ===
+latest_run: 2026-07-01T23:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
