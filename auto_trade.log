@@ -5568,3 +5568,180 @@ latest_run: 2026-07-01T23:00:23
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 00:00 ===
+latest_run: 2026-07-02T00:00:29
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 08:00 ===
+latest_run: 2026-07-02T08:00:17
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Eduardo Ribeiro | TENNIS/stable | Quito: Samuel Heredia vs Eduardo R
+   db_price=0.700 ask=0.810 -> limit=0.700
+   BUY size=27.0 @ 0.700 = $18.90 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+
+#2 Maks Kasnikowski | TENNIS/mid | Brasov: Sascha Gueymard-Wayenburg 
+   db_price=0.500 ask=0.790 -> limit=0.500
+   BUY size=23.15 @ 0.500 = $11.58 | ev=+0.088
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x159056f5c563caf2a2ab9bbfdb78bf4210078c9f5b0f2b5e032ebe136a768631', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Francisco Comesana | TENNIS/mid | Milan: Francisco Comesana vs Danie
+   db_price=0.495 ask=0.970 -> limit=0.500
+   BUY size=50.87 @ 0.500 = $25.43 | ev=+0.195
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf1ee3ce5b2250d3f23b38f4d5406a08128925173bc1edd28d69291f7a3c23fb5', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Matheus Pucinelli de Almeida | TENNIS/mid | Quito: Alan Magadan vs Matheus Puc
+   db_price=0.530 ask=0.970 -> limit=0.530
+   BUY size=32.19 @ 0.530 = $17.06 | ev=+0.121
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x12f07f3db558d4e211f4014bed6f563cf9ad985d0f4e6d80abb9dff9448dafd4', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 09:00 ===
+latest_run: 2026-07-02T09:00:17
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Eduardo Ribeiro | TENNIS/stable | Quito: Samuel Heredia vs Eduardo R
+   db_price=0.725 ask=0.810 -> limit=0.720
+   BUY size=17.27 @ 0.720 = $12.44 | ev=+0.038
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 10:00 ===
+latest_run: 2026-07-02T10:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 11:00 ===
+latest_run: 2026-07-02T11:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 12:00 ===
+latest_run: 2026-07-02T12:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 13:00 ===
+latest_run: 2026-07-02T13:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 14:00 ===
+latest_run: 2026-07-02T14:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 15:00 ===
+latest_run: 2026-07-02T15:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 16:00 ===
+latest_run: 2026-07-02T16:00:19
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Marat Sharipov | TENNIS/mid | Troyes: Marvin Moeller vs Marat Sh
+   db_price=0.490 ask=0.550 -> limit=0.490
+   BUY size=19.89 @ 0.490 = $9.74 | ev=+0.075
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x9a58fb901343085ae7f76ea4e64321cb098772cc10f22dd7fddc0fbd5b713063', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Yosuke Watanuki | TENNIS/mid | Cary: Jack Kennedy vs Yosuke Watan
+   db_price=0.525 ask=0.910 -> limit=0.525
+   BUY size=45.55 @ 0.525 = $23.91 | ev=+0.172
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x08a31f2c5d5502613b84d31cd00837b74eab6b0fbe5317e5eec3ea90a64c48cd', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 17:00 ===
+latest_run: 2026-07-02T17:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 18:00 ===
+latest_run: 2026-07-02T18:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Yosuke Watanuki | TENNIS/stable | Cary: Jack Kennedy vs Yosuke Watan
+   db_price=0.662 ask=0.799 -> limit=0.662
+   BUY size=13.94 @ 0.662 = $9.23 | ev=+0.035
+   (已下过此标的, 跳过不重复)
+
+#2 Edward Winter | TENNIS/stable | Cary: Edward Winter vs William Man
+   db_price=0.620 ask=0.740 -> limit=0.620
+   BUY size=33.86 @ 0.620 = $20.99 | ev=+0.089
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x83fa194ba8ef0a57952f4884da92177c3508d4602bc2ac342a1382f67bb4c27c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 19:00 ===
+latest_run: 2026-07-02T19:00:21
+approved rows: 2
+[TICK_BUMP] 73123267337345073896787346818667796309408241182080902017163949958572189069129 spread=0.010 limit 0.680->0.690 (ask=0.740)
+plans: 2 | skips: 0
+execute: true
+
+#1 Yosuke Watanuki | TENNIS/stable | Cary: Jack Kennedy vs Yosuke Watan
+   db_price=0.662 ask=0.799 -> limit=0.662
+   BUY size=12.8 @ 0.662 = $8.48 | ev=+0.032
+   (已下过此标的, 跳过不重复)
+
+#2 Edward Winter | TENNIS/stable | Cary: Edward Winter vs William Man
+   db_price=0.680 ask=0.740 -> limit=0.690
+   BUY size=11.67 @ 0.690 = $8.05 | ev=+0.029
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 20:00 ===
+latest_run: 2026-07-02T20:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Yosuke Watanuki | TENNIS/stable | Cary: Jack Kennedy vs Yosuke Watan
+   db_price=0.662 ask=0.799 -> limit=0.662
+   BUY size=12.99 @ 0.662 = $8.60 | ev=+0.032
+   (已下过此标的, 跳过不重复)
+
+#2 Edward Winter | TENNIS/stable | Cary: Edward Winter vs William Man
+   db_price=0.680 ask=0.740 -> limit=0.680
+   BUY size=15.59 @ 0.680 = $10.60 | ev=+0.038
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 21:00 ===
+latest_run: 2026-07-02T21:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Edward Winter | TENNIS/stable | Cary: Edward Winter vs William Man
+   db_price=0.680 ask=0.740 -> limit=0.680
+   BUY size=15.59 @ 0.680 = $10.60 | ev=+0.038
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 22:00 ===
+latest_run: 2026-07-02T22:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Yosuke Watanuki | TENNIS/stable | Cary: Jack Kennedy vs Yosuke Watan
+   db_price=0.642 ask=0.758 -> limit=0.642
+   BUY size=16.49 @ 0.642 = $10.58 | ev=+0.042
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-02 23:00 ===
+latest_run: 2026-07-02T23:00:22
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Yosuke Watanuki | TENNIS/stable | Cary: Jack Kennedy vs Yosuke Watan
+   db_price=0.665 ask=0.750 -> limit=0.665
+   BUY size=11.19 @ 0.665 = $7.44 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+#2 Edward Winter | TENNIS/stable | Cary: Edward Winter vs William Man
+   db_price=0.680 ask=0.730 -> limit=0.680
+   BUY size=12.69 @ 0.680 = $8.63 | ev=+0.031
+   (已下过此标的, 跳过不重复)
