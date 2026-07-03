@@ -5745,3 +5745,100 @@ execute: true
    db_price=0.680 ask=0.730 -> limit=0.680
    BUY size=12.69 @ 0.680 = $8.63 | ev=+0.031
    (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 00:00 ===
+latest_run: 2026-07-03T00:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 08:00 ===
+latest_run: 2026-07-03T08:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 09:00 ===
+latest_run: 2026-07-03T09:00:16
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Ozan Baris | TENNIS/mid | Cary: Timo Legout vs Ozan Baris
+   db_price=0.500 ask=0.590 -> limit=0.500
+   BUY size=18.22 @ 0.500 = $9.11 | ev=+0.069
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6a413ddae96612dd47eb5658cf1bbf8d0ee94651d8675cef1e3167a8e91607d6', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Samuel Heredia | TENNIS/deep | Quito: Ignacio Monzon vs Samuel He
+   db_price=0.390 ask=0.640 -> limit=0.390
+   BUY size=30.77 @ 0.390 = $12.00 | ev=+0.179
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x937fead2c25f58ccc4daa3fac4e6c58dd8489e3aa2ab668f28c5931e69a11772', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 10:00 ===
+latest_run: 2026-07-03T10:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 11:00 ===
+latest_run: 2026-07-03T11:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 12:00 ===
+latest_run: 2026-07-03T12:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 13:00 ===
+latest_run: 2026-07-03T13:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 14:00 ===
+latest_run: 2026-07-03T14:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 15:00 ===
+latest_run: 2026-07-03T15:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 16:00 ===
+latest_run: 2026-07-03T16:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 17:00 ===
+latest_run: 2026-07-03T17:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 18:00 ===
+latest_run: 2026-07-03T18:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 19:00 ===
+latest_run: 2026-07-03T19:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 20:00 ===
+latest_run: 2026-07-03T20:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 21:00 ===
+latest_run: 2026-07-03T21:00:25
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 22:00 ===
+latest_run: 2026-07-03T22:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-03 23:00 ===
+latest_run: 2026-07-03T23:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true

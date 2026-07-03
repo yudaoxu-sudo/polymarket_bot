@@ -2843,3 +2843,62 @@
   网球: WIN/LOSS 146 | REFUND 0 | 仍 PENDING 848
   NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
   兜底: 超48h强制 REFUND 18 条
+[2026-07-03T00:00:02] 赛果回填开始
+  待回填总数 1794: 网球 1794, NBA 0
+  [网球] 待回填 1794 条，查询 5 天 fixtures
+  [网球] 拉到 1178 场比赛
+  [兜底] 发现 30 条开赛超48h仍 PENDING
+    Polymarket 救回: WIN 15 | LOSS 15 | 真50-50 0 | 兜底REFUND 0
+[完成] 耗时 41.5s
+  网球: WIN/LOSS 440 | REFUND 0 | 仍 PENDING 1354
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 30 条
+[2026-07-03T06:00:02] 赛果回填开始
+  待回填总数 1972: 网球 1972, NBA 0
+  [网球] 待回填 1972 条，查询 4 天 fixtures
+  [网球] 拉到 1168 场比赛
+[完成] 耗时 44.7s
+  网球: WIN/LOSS 678 | REFUND 0 | 仍 PENDING 1294
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-07-03T10:00:02] 赛果回填开始
+  待回填总数 1294: 网球 1294, NBA 0
+  [网球] 待回填 1294 条，查询 4 天 fixtures
+  [网球] 拉到 1170 场比赛
+[完成] 耗时 28.5s
+  网球: WIN/LOSS 0 | REFUND 0 | 仍 PENDING 1294
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 0 条
+[2026-07-03T20:00:01] 赛果回填开始
+  待回填总数 1578: 网球 1578, NBA 0
+  [网球] 待回填 1578 条，查询 5 天 fixtures
+  [网球] 拉到 1256 场比赛
+  [兜底] 发现 568 条开赛超48h仍 PENDING
+    [Polymarket] 网络/解析失败 token=11262405197515882963... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=67830171386189062089... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=29342881549465887583... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=86987138052529286382... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=79538270769981470942... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=78415960835071446494... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=40399748886409730769... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=34594703065554862531... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=10483007402996383238... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=57832642979791468044... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=66380784991247907171... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=83975700959595161207... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=95891753813087531503... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=13021994020578354525... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=74161957887559179312... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=14791014948633295644... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=83238622478429109682... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=74818203635899032786... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=10090095847023463001... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=11506884885844060843... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=35393492891811978858... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=75411341893153906122... err=Expecting value: line 1 column 1 (char 0)
+    [Polymarket] 网络/解析失败 token=99880640591504370158... err=Expecting value: line 1 column 1 (char 0)
+    Polymarket 救回: WIN 222 | LOSS 221 | 真50-50 64 | 兜底REFUND 61
+[完成] 耗时 73.1s
+  网球: WIN/LOSS 202 | REFUND 0 | 仍 PENDING 1376
+  NBA:  WIN/LOSS 0 | REFUND 0 | 仍 PENDING 0
+  兜底: 超48h强制 REFUND 568 条

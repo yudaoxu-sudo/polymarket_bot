@@ -124,3 +124,12 @@
    betfair_ex_eu Alex de Minaur odds=1.18 devig=0.840
 
 [COMMIT] 已写入 262 行, 表内累计 4138 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 374 | 抓到行数: 174
+   smarkets Joao Fonseca odds=1.30 devig=0.755
+   smarkets Roman Safiullin odds=4.00 devig=0.245
+   betfair_ex_eu Joao Fonseca odds=1.32 devig=0.752
+   betfair_ex_eu Roman Safiullin odds=4.00 devig=0.248
+   pinnacle Joao Fonseca odds=1.29 devig=0.755
+   pinnacle Roman Safiullin odds=3.97 devig=0.245
+
+[COMMIT] 已写入 174 行, 表内累计 4312 行
