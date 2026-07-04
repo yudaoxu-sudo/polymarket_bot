@@ -5842,3 +5842,105 @@ latest_run: 2026-07-03T23:00:21
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 00:00 ===
+latest_run: 2026-07-04T00:00:24
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 08:00 ===
+latest_run: 2026-07-04T08:00:16
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Calvin Hemery | TENNIS/mid | Troyes: Calvin Hemery vs Marvin Mo
+   db_price=0.440 ask=0.700 -> limit=0.440
+   BUY size=50.07 @ 0.440 = $22.03 | ev=+0.187
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb788c773df79e4fa92cc7b990ee59e27fedb59bc842792680ef81b9679f3a56e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 09:00 ===
+latest_run: 2026-07-04T09:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 10:00 ===
+latest_run: 2026-07-04T10:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Calvin Hemery | TENNIS/mid | Troyes: Calvin Hemery vs Marvin Mo
+   db_price=0.540 ask=0.630 -> limit=0.540
+   BUY size=23.09 @ 0.540 = $12.47 | ev=+0.087
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 11:00 ===
+latest_run: 2026-07-04T11:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Calvin Hemery | TENNIS/mid | Troyes: Calvin Hemery vs Marvin Mo
+   db_price=0.545 ask=0.630 -> limit=0.540
+   BUY size=22.0 @ 0.540 = $11.88 | ev=+0.082
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 12:00 ===
+latest_run: 2026-07-04T12:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 13:00 ===
+latest_run: 2026-07-04T13:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 14:00 ===
+latest_run: 2026-07-04T14:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 15:00 ===
+latest_run: 2026-07-04T15:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 16:00 ===
+latest_run: 2026-07-04T16:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 17:00 ===
+latest_run: 2026-07-04T17:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 18:00 ===
+latest_run: 2026-07-04T18:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 19:00 ===
+latest_run: 2026-07-04T19:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 20:00 ===
+latest_run: 2026-07-04T20:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 21:00 ===
+latest_run: 2026-07-04T21:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 22:00 ===
+latest_run: 2026-07-04T22:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-04 23:00 ===
+latest_run: 2026-07-04T23:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true

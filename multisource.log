@@ -133,3 +133,12 @@
    pinnacle Roman Safiullin odds=3.97 devig=0.245
 
 [COMMIT] 已写入 174 行, 表内累计 4312 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 321 | 抓到行数: 130
+   betfair_ex_eu Alex de Minaur odds=1.18 devig=0.844
+   betfair_ex_eu Zachary Svajda odds=6.40 devig=0.156
+   smarkets Alex de Minaur odds=1.16 devig=0.838
+   smarkets Zachary Svajda odds=6.00 devig=0.162
+   pinnacle Alex de Minaur odds=1.18 devig=0.827
+   pinnacle Zachary Svajda odds=5.65 devig=0.173
+
+[COMMIT] 已写入 130 行, 表内累计 4442 行
