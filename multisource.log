@@ -142,3 +142,12 @@
    pinnacle Zachary Svajda odds=5.65 devig=0.173
 
 [COMMIT] 已写入 130 行, 表内累计 4442 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 268 | 抓到行数: 86
+   betfair_ex_eu Novak Djokovic odds=1.18 devig=0.840
+   betfair_ex_eu Roman Safiullin odds=6.20 devig=0.160
+   smarkets Novak Djokovic odds=1.17 devig=0.837
+   smarkets Roman Safiullin odds=6.00 devig=0.163
+   pinnacle Novak Djokovic odds=1.18 devig=0.829
+   pinnacle Roman Safiullin odds=5.72 devig=0.171
+
+[COMMIT] 已写入 86 行, 表内累计 4528 行

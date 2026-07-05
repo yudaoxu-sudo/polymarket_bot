@@ -5944,3 +5944,137 @@ latest_run: 2026-07-04T23:00:17
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 00:00 ===
+latest_run: 2026-07-05T00:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 08:00 ===
+latest_run: 2026-07-05T08:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 09:00 ===
+latest_run: 2026-07-05T09:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 10:00 ===
+latest_run: 2026-07-05T10:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 11:00 ===
+latest_run: 2026-07-05T11:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 12:00 ===
+latest_run: 2026-07-05T12:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 13:00 ===
+latest_run: 2026-07-05T13:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 14:00 ===
+latest_run: 2026-07-05T14:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 15:00 ===
+latest_run: 2026-07-05T15:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 16:00 ===
+latest_run: 2026-07-05T16:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 17:00 ===
+latest_run: 2026-07-05T17:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 18:00 ===
+latest_run: 2026-07-05T18:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 19:00 ===
+latest_run: 2026-07-05T19:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 20:00 ===
+latest_run: 2026-07-05T20:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 21:00 ===
+latest_run: 2026-07-05T21:00:19
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Taro Daniel | TENNIS/deep | Iasi: Genaro Alberto Olivieri vs T
+   db_price=0.276 ask=0.510 -> limit=0.276
+   BUY size=43.48 @ 0.276 = $12.00 | ev=+0.419
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x721e41dda8e9114f79fba357496d9d105a92c4562d7aa15841abbc9159888ce6', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Gustavo Heide | TENNIS/deep | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.285 ask=0.510 -> limit=0.285
+   BUY size=42.11 @ 0.285 = $12.00 | ev=+0.303
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf458bb13c02d0d7d20d9caa9bb9169b546de2c68654531b11a63f3ede81ed758', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Thomas Faurel | TENNIS/deep | Iasi: Jerome Kym vs Thomas Faurel
+   db_price=0.280 ask=0.500 -> limit=0.280
+   BUY size=24.49 @ 0.280 = $6.86 | ev=+0.118
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x44b67fc8136b3a99e6ca9d928d7c1f8cc770924563aa2aa968463750b420ae11', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Dino Prizmic | TENNIS/mid | Iasi: Sascha Gueymard-Wayenburg vs
+   db_price=0.525 ask=0.970 -> limit=0.520
+   BUY size=51.92 @ 0.520 = $27.00 | ev=+0.295
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe45265d231dfdcf9c23b5dc10a405c5db238cc79eb006a1f6c3a823a22aca842', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Eduardo Ribeiro | TENNIS/stable | Bogota: Juan Sebastian Gomez vs Ed
+   db_price=0.630 ask=0.740 -> limit=0.630
+   BUY size=43.63 @ 0.630 = $27.49 | ev=+0.113
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe8c334927e7450b63997cba5ef519a1095a19c69880d8538537f8ffee586e977', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 22:00 ===
+latest_run: 2026-07-05T22:00:21
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Taro Daniel | TENNIS/mid | Iasi: Genaro Alberto Olivieri vs T
+   db_price=0.400 ask=0.510 -> limit=0.400
+   BUY size=67.5 @ 0.400 = $27.00 | ev=+0.292
+   (已下过此标的, 跳过不重复)
+
+#2 Zdenek Kolar | TENNIS/mid | Iasi: Stefan Palosi vs Zdenek Kola
+   db_price=0.510 ask=0.960 -> limit=0.510
+   BUY size=41.02 @ 0.510 = $20.92 | ev=+0.155
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x0f8395b8b6119980eefc8f9f1858ded4f64ca389ceb1a5da5a94bdd3b8ff23d8', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Luka Pavlovic | TENNIS/deep | Iasi: Frederico Ferreira Silva vs 
+   db_price=0.280 ask=0.500 -> limit=0.280
+   BUY size=42.86 @ 0.280 = $12.00 | ev=+0.211
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xee37ea861c39c0c32d57470b0fe0f292e9aee8628f9adfc35e09a0e96ea11eec', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.405 ask=0.510 -> limit=0.405
+   BUY size=49.2 @ 0.405 = $19.93 | ev=+0.180
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-05 23:00 ===
+latest_run: 2026-07-05T23:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
