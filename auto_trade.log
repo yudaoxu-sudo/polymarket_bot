@@ -6078,3 +6078,328 @@ latest_run: 2026-07-05T23:00:18
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 00:00 ===
+latest_run: 2026-07-06T00:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 08:00 ===
+latest_run: 2026-07-06T08:00:20
+approved rows: 5
+[TICK_BUMP] 52537246566351327971195623571820584607132591079395451283101398086010204055231 spread=0.010 limit 0.520->0.530 (ask=0.530)
+[TICK_BUMP] 39825559003011434739954269937764567598725660150866219690930620827282417588788 spread=0.020 limit 0.420->0.430 (ask=0.430)
+plans: 5 | skips: 0
+execute: true
+
+#1 Michele Ribecai | TENNIS/mid | Trieste: Franco Roncadelli vs Mich
+   db_price=0.525 ask=0.530 -> limit=0.530
+   BUY size=20.97 @ 0.530 = $11.12 | ev=+0.080
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x93f870987aa188e954ea6dbba88939177306315d8338b0394b1fa7c631cb6687', 'takingAmount': '20.97', 'makingAmount': '11.1141', 'status': 'matched', 'transactionsHashes': ['0x36f383901de0200bc7e03da579182ae605619983d751d4edb2268c60d940e36f'], 'success': True}
+
+#2 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=23.26 @ 0.500 = $11.63 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+
+#3 Clement Tabur | TENNIS/mid | Braunschweig: Diego Dedura-Palomer
+   db_price=0.420 ask=0.430 -> limit=0.430
+   BUY size=15.88 @ 0.430 = $6.83 | ev=+0.060
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd59102174c564374d551006900dec8d80db18d73a48ac7ce0d4695c7552f7294', 'takingAmount': '5', 'makingAmount': '2.15', 'status': 'matched', 'transactionsHashes': ['0x277ee2c266ea1f12b949cc8f4360c23939e1460279286e1d1298535795a7916b'], 'success': True}
+
+#4 Mitsuki Wei Kang Leong | TENNIS/deep | Nottingham 3: Mitsuki Wei Kang Leo
+   db_price=0.305 ask=0.340 -> limit=0.306
+   BUY size=22.92 @ 0.306 = $7.01 | ev=+0.116
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf2b5adb1d0f4d8ae86075c7ab5131d4452dfc8a7ca056a3b95024ee08d423cf0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Facundo Mena | TENNIS/mid | Bogota: Facundo Mena vs Alafia Aye
+   db_price=0.550 ask=0.669 -> limit=0.550
+   BUY size=27.23 @ 0.550 = $14.98 | ev=+0.102
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x080670d46612d283dda19182eb2b4e4f6b7281d65dd9d2f237920c3d4994ab83', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 09:00 ===
+latest_run: 2026-07-06T09:00:21
+approved rows: 2
+[TICK_BUMP] 52537246566351327971195623571820584607132591079395451283101398086010204055231 spread=0.010 limit 0.520->0.530 (ask=0.530)
+plans: 2 | skips: 0
+execute: true
+
+#1 Michele Ribecai | TENNIS/mid | Trieste: Franco Roncadelli vs Mich
+   db_price=0.525 ask=0.530 -> limit=0.530
+   BUY size=20.97 @ 0.530 = $11.12 | ev=+0.080
+   (已下过此标的, 跳过不重复)
+
+#2 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=23.26 @ 0.500 = $11.63 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 10:00 ===
+latest_run: 2026-07-06T10:00:17
+approved rows: 4
+[TICK_BUMP] 52537246566351327971195623571820584607132591079395451283101398086010204055231 spread=0.010 limit 0.520->0.530 (ask=0.530)
+[TICK_BUMP] 57641556950428683558364249574487314661266742302419439370058999716280808084451 spread=0.018 limit 0.750->0.751 (ask=0.759)
+[TICK_BUMP] 74108037746103447857248708421710787680439397542521225760787753130463391037617 spread=0.032 limit 0.324->0.325 (ask=0.339)
+plans: 4 | skips: 0
+execute: true
+
+#1 Michele Ribecai | TENNIS/mid | Trieste: Franco Roncadelli vs Mich
+   db_price=0.525 ask=0.530 -> limit=0.530
+   BUY size=20.97 @ 0.530 = $11.12 | ev=+0.080
+   (已下过此标的, 跳过不重复)
+
+#2 Clement Chidekh | TENNIS/stable | Nottingham 3: Clement Chidekh vs M
+   db_price=0.750 ask=0.759 -> limit=0.751
+   BUY size=12.01 @ 0.751 = $9.02 | ev=+0.025
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x042f25d08750fcba312f91c3bc2366d2fb62e8e4a90dbbf17d765eec9258439c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=23.26 @ 0.500 = $11.63 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+
+#4 Mitsuki Wei Kang Leong | TENNIS/deep | Nottingham 3: Mitsuki Wei Kang Leo
+   db_price=0.324 ask=0.339 -> limit=0.325
+   BUY size=18.72 @ 0.325 = $6.08 | ev=+0.098
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 11:00 ===
+latest_run: 2026-07-06T11:00:22
+approved rows: 6
+[TICK_BUMP] 52537246566351327971195623571820584607132591079395451283101398086010204055231 spread=0.010 limit 0.520->0.530 (ask=0.530)
+[TICK_BUMP] 39825559003011434739954269937764567598725660150866219690930620827282417588788 spread=0.050 limit 0.380->0.390 (ask=0.410)
+[TICK_BUMP] 74108037746103447857248708421710787680439397542521225760787753130463391037617 spread=0.032 limit 0.323->0.324 (ask=0.339)
+plans: 6 | skips: 0
+execute: true
+
+#1 Michele Ribecai | TENNIS/mid | Trieste: Franco Roncadelli vs Mich
+   db_price=0.525 ask=0.530 -> limit=0.530
+   BUY size=20.97 @ 0.530 = $11.12 | ev=+0.080
+   (已下过此标的, 跳过不重复)
+
+#2 Sergey Fomin | TENNIS/mid | Liege: Sergey Fomin vs Manoj Dhamn
+   db_price=0.474 ask=0.477 -> limit=0.474
+   BUY size=16.73 @ 0.474 = $7.93 | ev=+0.063
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xae8a50fc7a44d02fa7aedcec07667c6db977dd5426a38222a4eee699de270297', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=23.26 @ 0.500 = $11.63 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+
+#4 Clement Tabur | TENNIS/deep | Braunschweig: Diego Dedura-Palomer
+   db_price=0.385 ask=0.410 -> limit=0.390
+   BUY size=16.64 @ 0.390 = $6.49 | ev=+0.095
+   (已下过此标的, 跳过不重复)
+
+#5 Mitsuki Wei Kang Leong | TENNIS/deep | Nottingham 3: Mitsuki Wei Kang Leo
+   db_price=0.323 ask=0.339 -> limit=0.324
+   BUY size=18.86 @ 0.324 = $6.11 | ev=+0.098
+   (已下过此标的, 跳过不重复)
+
+#6 Facundo Mena | TENNIS/stable | Bogota: Facundo Mena vs Alafia Aye
+   db_price=0.620 ask=0.670 -> limit=0.620
+   BUY size=12.27 @ 0.620 = $7.61 | ev=+0.032
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 12:00 ===
+latest_run: 2026-07-06T12:00:20
+approved rows: 6
+[TICK_BUMP] 52537246566351327971195623571820584607132591079395451283101398086010204055231 spread=0.010 limit 0.520->0.530 (ask=0.530)
+[TICK_BUMP] 74108037746103447857248708421710787680439397542521225760787753130463391037617 spread=0.034 limit 0.324->0.325 (ask=0.340)
+plans: 6 | skips: 0
+execute: true
+
+#1 Michele Ribecai | TENNIS/mid | Trieste: Franco Roncadelli vs Mich
+   db_price=0.525 ask=0.530 -> limit=0.530
+   BUY size=20.97 @ 0.530 = $11.12 | ev=+0.080
+   (已下过此标的, 跳过不重复)
+
+#2 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=23.26 @ 0.500 = $11.63 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+
+#3 Clement Tabur | TENNIS/deep | Braunschweig: Diego Dedura-Palomer
+   db_price=0.385 ask=0.420 -> limit=0.380
+   BUY size=17.07 @ 0.380 = $6.49 | ev=+0.095
+   (已下过此标的, 跳过不重复)
+
+#4 Henry Searle | TENNIS/stable | Nottingham 3: Patrick Zahraj vs He
+   db_price=0.719 ask=0.869 -> limit=0.719
+   BUY size=40.9 @ 0.719 = $29.41 | ev=+0.092
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd8fecac4965ba71b7bdd6d36acea81f88f55362cb32668d832538f2b063ec794', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Mitsuki Wei Kang Leong | TENNIS/deep | Nottingham 3: Mitsuki Wei Kang Leo
+   db_price=0.324 ask=0.340 -> limit=0.325
+   BUY size=18.72 @ 0.325 = $6.08 | ev=+0.098
+   (已下过此标的, 跳过不重复)
+
+#6 Facundo Mena | TENNIS/stable | Bogota: Facundo Mena vs Alafia Aye
+   db_price=0.625 ask=0.670 -> limit=0.625
+   BUY size=10.24 @ 0.625 = $6.40 | ev=+0.027
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 13:00 ===
+latest_run: 2026-07-06T13:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=28.55 @ 0.500 = $14.27 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 14:00 ===
+latest_run: 2026-07-06T14:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=28.55 @ 0.500 = $14.27 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 15:00 ===
+latest_run: 2026-07-06T15:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=28.55 @ 0.500 = $14.27 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 16:00 ===
+latest_run: 2026-07-06T16:00:21
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=28.55 @ 0.500 = $14.27 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+
+#2 Greet Minnen | TENNIS/stable | Newport: Mei Yamaguchi vs Greet Mi
+   db_price=0.625 ask=0.830 -> limit=0.625
+   BUY size=48.0 @ 0.625 = $30.00 | ev=+0.169
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xdec9531dbb4ba6dd5484e84c3c1804b6b9b576d86deed999385e567b97a41dc8', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Mary Stoiana | TENNIS/stable | Newport: Katrina Scott vs Mary Sto
+   db_price=0.635 ask=0.750 -> limit=0.635
+   BUY size=31.78 @ 0.635 = $20.18 | ev=+0.082
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3aff9780d498fe4cc8f1ad7eff0eca7e0f8a9757dd4a54481720e57f043dfd6e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Elizabeth Mandlik | TENNIS/mid | Newport: Momoko Kobori vs Elizabet
+   db_price=0.465 ask=0.670 -> limit=0.465
+   BUY size=46.04 @ 0.465 = $21.41 | ev=+0.174
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe6292486fd022fb11046a7d2adf4244b9e2c8fc7a0eb58f30941021d76cec911', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 17:00 ===
+latest_run: 2026-07-06T17:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=28.55 @ 0.500 = $14.27 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 18:00 ===
+latest_run: 2026-07-06T18:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=28.55 @ 0.500 = $14.27 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 19:00 ===
+latest_run: 2026-07-06T19:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=28.55 @ 0.500 = $14.27 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 20:00 ===
+latest_run: 2026-07-06T20:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/mid | Iasi: Borna Gojo vs Gustavo Heide
+   db_price=0.499 ask=0.500 -> limit=0.500
+   BUY size=28.55 @ 0.500 = $14.27 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 21:00 ===
+latest_run: 2026-07-06T21:00:21
+approved rows: 2
+[TICK_BUMP] 62129728099635151797249209089793117076111693351501098795904311751299641907414 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 2 | skips: 0
+execute: true
+
+#1 Dino Prizmic | TENNIS/mid | Iasi: Sascha Gueymard-Wayenburg vs
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.352
+   (已下过此标的, 跳过不重复)
+
+#2 Luca Castelnuovo | TENNIS/stable | Nottingham 3: Mitsuki Wei Kang Leo
+   db_price=0.631 ask=0.693 -> limit=0.631
+   BUY size=14.16 @ 0.631 = $8.93 | ev=+0.037
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x77b250d44d1659f7fda789936286b61064ca4240373c02d1a8ecfebe23d704bf', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 22:00 ===
+latest_run: 2026-07-06T22:00:21
+approved rows: 3
+[TICK_BUMP] 62129728099635151797249209089793117076111693351501098795904311751299641907414 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 3 | skips: 0
+execute: true
+
+#1 Taro Daniel | TENNIS/stable | Iasi: Genaro Alberto Olivieri vs T
+   db_price=0.640 ask=0.641 -> limit=0.640
+   BUY size=10.74 @ 0.640 = $6.88 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+#2 Dino Prizmic | TENNIS/mid | Iasi: Sascha Gueymard-Wayenburg vs
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.352
+   (已下过此标的, 跳过不重复)
+
+#3 Nick Hardt | TENNIS/stable | Bogota: Alex Hernandez vs Nick Har
+   db_price=0.755 ask=0.800 -> limit=0.755
+   BUY size=21.86 @ 0.755 = $16.51 | ev=+0.045
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe6dddf071d31f67a8c53cdf5ddda80fc0aa1dea253f8bb7eaff8c7ffc0e3967c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-06 23:00 ===
+latest_run: 2026-07-06T23:00:20
+approved rows: 3
+[TICK_BUMP] 62129728099635151797249209089793117076111693351501098795904311751299641907414 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 3 | skips: 0
+execute: true
+
+#1 Taro Daniel | TENNIS/stable | Iasi: Genaro Alberto Olivieri vs T
+   db_price=0.633 ask=0.636 -> limit=0.633
+   BUY size=13.19 @ 0.633 = $8.35 | ev=+0.034
+   (已下过此标的, 跳过不重复)
+
+#2 Valentin Royer | TENNIS/mid | Iasi: Valentin Royer vs Filip Jian
+   db_price=0.500 ask=0.501 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.219
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd74dee8dc4d9e8a5b63b92000ab5f8ca115c89e5a327277d84c1bd207a49e4ad', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Dino Prizmic | TENNIS/mid | Iasi: Sascha Gueymard-Wayenburg vs
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.352
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知

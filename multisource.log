@@ -151,3 +151,12 @@
    pinnacle Roman Safiullin odds=5.72 devig=0.171
 
 [COMMIT] 已写入 86 行, 表内累计 4528 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 215 | 抓到行数: 72
+   betfair_ex_eu Alex de Minaur odds=1.28 devig=0.778
+   betfair_ex_eu Flavio Cobolli odds=4.50 devig=0.222
+   smarkets Alex de Minaur odds=1.25 devig=0.775
+   smarkets Flavio Cobolli odds=4.30 devig=0.225
+   pinnacle Alex de Minaur odds=1.28 devig=0.763
+   pinnacle Flavio Cobolli odds=4.13 devig=0.237
+
+[COMMIT] 已写入 72 行, 表内累计 4600 行
