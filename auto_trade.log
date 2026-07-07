@@ -6403,3 +6403,157 @@ execute: true
    (已下过此标的, 跳过不重复)
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 00:00 ===
+latest_run: 2026-07-07T00:00:19
+approved rows: 2
+[TICK_BUMP] 62129728099635151797249209089793117076111693351501098795904311751299641907414 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 2 | skips: 0
+execute: true
+
+#1 Valentin Royer | TENNIS/mid | Iasi: Valentin Royer vs Filip Jian
+   db_price=0.500 ask=0.501 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.219
+   (已下过此标的, 跳过不重复)
+
+#2 Dino Prizmic | TENNIS/mid | Iasi: Sascha Gueymard-Wayenburg vs
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=52.94 @ 0.510 = $27.00 | ev=+0.352
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 08:00 ===
+latest_run: 2026-07-07T08:00:16
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Claire Liu | TENNIS/mid | Bastad: Sinja Kraus vs Claire Liu
+   db_price=0.456 ask=0.458 -> limit=0.456
+   BUY size=26.99 @ 0.456 = $12.31 | ev=+0.101
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xec51880335aef5c5f40b1fcc3b78394bba3e36428de870d2c4b3884d0aa6b5bc', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Irene Burillo Escorihuela | TENNIS/deep | Bastad: Moyuka Uchijima vs Irene B
+   db_price=0.155 ask=0.240 -> limit=0.155
+   BUY size=39.57 @ 0.155 = $6.13 | ev=+0.123
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8dbd939db98684c0e30ae2292469712ff70f9711514a1d108f649f736517c85c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Leyre Romero Gormaz | TENNIS/stable | Bastad: Miriam Bulgaru vs Leyre Ro
+   db_price=0.660 ask=0.970 -> limit=0.660
+   BUY size=45.45 @ 0.660 = $30.00 | ev=+0.126
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xbb22b584f8abde7a7d071df0f7bdac55533ce8a99a077e98eddf4ddac2234bd2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 09:00 ===
+latest_run: 2026-07-07T09:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 10:00 ===
+latest_run: 2026-07-07T10:00:17
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Cezar Cretu | TENNIS/stable | Iasi: Alex Marti Pujolras vs Cezar
+   db_price=0.620 ask=0.710 -> limit=0.620
+   BUY size=13.72 @ 0.620 = $8.51 | ev=+0.036
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x500916cf886c2084e5895cce7292a63d029ea16327cb9ed1bb38b3d6460904f2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 11:00 ===
+latest_run: 2026-07-07T11:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Claire Liu | TENNIS/mid | Bastad: Sinja Kraus vs Claire Liu
+   db_price=0.457 ask=0.457 -> limit=0.456
+   BUY size=26.88 @ 0.456 = $12.26 | ev=+0.101
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 12:00 ===
+latest_run: 2026-07-07T12:00:18
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Claire Liu | TENNIS/mid | Bastad: Sinja Kraus vs Claire Liu
+   db_price=0.457 ask=0.457 -> limit=0.456
+   BUY size=26.88 @ 0.456 = $12.26 | ev=+0.101
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 13:00 ===
+latest_run: 2026-07-07T13:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 14:00 ===
+latest_run: 2026-07-07T14:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 15:00 ===
+latest_run: 2026-07-07T15:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 16:00 ===
+latest_run: 2026-07-07T16:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 17:00 ===
+latest_run: 2026-07-07T17:00:22
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Lorenzo Joaquin Rodriguez | TENNIS/mid | Bogota: Lorenzo Joaquin Rodriguez 
+   db_price=0.415 ask=0.420 -> limit=0.420
+   BUY size=17.46 @ 0.420 = $7.33 | ev=+0.065
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x294c2e3e394eb49ed826f43636231516352942d7fc1a572c85094633f4343bc6', 'takingAmount': '17.46', 'makingAmount': '7.3332', 'status': 'matched', 'transactionsHashes': ['0xe5bf8d6670740e39977b7f0a264365c90e460e20ac1fcf88f70a901137bf4e86'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 18:00 ===
+latest_run: 2026-07-07T18:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 19:00 ===
+latest_run: 2026-07-07T19:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 20:00 ===
+latest_run: 2026-07-07T20:00:28
+approved rows: 1
+[TICK_BUMP] 114266663734584223163793107968866056876240069104005230209707344719241003547917 spread=0.030 limit 0.420->0.430 (ask=0.430)
+plans: 1 | skips: 0
+execute: true
+
+#1 Lorenzo Joaquin Rodriguez | TENNIS/mid | Bogota: Lorenzo Joaquin Rodriguez 
+   db_price=0.415 ask=0.430 -> limit=0.430
+   BUY size=17.05 @ 0.430 = $7.33 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 21:00 ===
+latest_run: 2026-07-07T21:00:26
+approved rows: 1
+[TICK_BUMP] 114266663734584223163793107968866056876240069104005230209707344719241003547917 spread=0.020 limit 0.410->0.420 (ask=0.420)
+plans: 1 | skips: 0
+execute: true
+
+#1 Lorenzo Joaquin Rodriguez | TENNIS/mid | Bogota: Lorenzo Joaquin Rodriguez 
+   db_price=0.410 ask=0.420 -> limit=0.420
+   BUY size=18.64 @ 0.420 = $7.83 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 22:01 ===
+latest_run: 2026-07-07T22:01:27
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Lorenzo Joaquin Rodriguez | TENNIS/mid | Bogota: Lorenzo Joaquin Rodriguez 
+   db_price=0.410 ask=0.410 -> limit=0.410
+   BUY size=19.1 @ 0.410 = $7.83 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-07 23:00 ===
+latest_run: 2026-07-07T23:00:26
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
