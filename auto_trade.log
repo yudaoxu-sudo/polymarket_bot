@@ -6557,3 +6557,318 @@ latest_run: 2026-07-07T23:00:26
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 00:00 ===
+latest_run: 2026-07-08T00:00:22
+approved rows: 1
+plans: 0 | skips: 1
+execute: true
+
+=== SKIPS ===
+- Emiliana Arango: amount $4.83 < min $5.0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 08:00 ===
+latest_run: 2026-07-08T08:00:23
+approved rows: 3
+[TICK_BUMP] 73012797640891172290027543899192744262761519486661510994567571410900736722099 spread=0.010 limit 0.660->0.670 (ask=0.670)
+plans: 3 | skips: 0
+execute: true
+
+#1 Laslo Djere | TENNIS/stable | Braunschweig: Max Schoenhaus vs La
+   db_price=0.665 ask=0.670 -> limit=0.670
+   BUY size=11.11 @ 0.670 = $7.44 | ev=+0.028
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3e8f45ddb7a13bf501e1c8184a3326c1f813cd8af2bdb7b632f4fa513b444b53', 'takingAmount': '11.11', 'makingAmount': '7.4437', 'status': 'matched', 'transactionsHashes': ['0xade2506f25e02131e73f0fdc72d25e78028c5524b00e9d15b0e5fc3f78fcb3ff'], 'success': True}
+
+#2 Gustavo Heide | TENNIS/mid | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.525 ask=0.980 -> limit=0.520
+   BUY size=46.94 @ 0.520 = $24.41 | ev=+0.176
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfebe23b9d7fe78e3a4205e325c9c6427759cc24d6e75033bc5f444c2684e0eba', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Guy Den Ouden | TENNIS/deep | Liege: Federico Coria vs Guy Den O
+   db_price=0.166 ask=0.260 -> limit=0.166
+   BUY size=72.29 @ 0.166 = $12.00 | ev=+0.435
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2eae6982a712cc6b8da3f6849b2d750e18b7f18e0484bddcd086039d53996967', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 09:00 ===
+latest_run: 2026-07-08T09:00:21
+approved rows: 4
+[TICK_BUMP] 73012797640891172290027543899192744262761519486661510994567571410900736722099 spread=0.010 limit 0.660->0.670 (ask=0.670)
+plans: 4 | skips: 0
+execute: true
+
+#1 Laslo Djere | TENNIS/stable | Braunschweig: Max Schoenhaus vs La
+   db_price=0.665 ask=0.670 -> limit=0.670
+   BUY size=11.11 @ 0.670 = $7.44 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+#2 Adolfo Vallejo | TENNIS/mid | Braunschweig: Marvin Moeller vs Ad
+   db_price=0.480 ask=0.880 -> limit=0.480
+   BUY size=56.25 @ 0.480 = $27.00 | ev=+0.344
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7220dd3474107cd268d49a1f0a6267ac60900f8fe579d8ffb1f12969fe00d500', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Guy Den Ouden | TENNIS/deep | Liege: Federico Coria vs Guy Den O
+   db_price=0.388 ask=0.609 -> limit=0.388
+   BUY size=30.93 @ 0.388 = $12.00 | ev=+0.217
+   (已下过此标的, 跳过不重复)
+
+#4 Gauthier Onclin | TENNIS/stable | Liege: Gauthier Onclin vs Florian 
+   db_price=0.644 ask=0.769 -> limit=0.644
+   BUY size=16.37 @ 0.644 = $10.54 | ev=+0.042
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x34e8783e7456d47b4c883e265f08295166f0ed9dce51b363619dd9232fd03515', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 10:00 ===
+latest_run: 2026-07-08T10:00:20
+approved rows: 2
+[TICK_BUMP] 73012797640891172290027543899192744262761519486661510994567571410900736722099 spread=0.010 limit 0.660->0.670 (ask=0.670)
+plans: 2 | skips: 0
+execute: true
+
+#1 Laslo Djere | TENNIS/stable | Braunschweig: Max Schoenhaus vs La
+   db_price=0.665 ask=0.670 -> limit=0.670
+   BUY size=11.11 @ 0.670 = $7.44 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+#2 Guy Den Ouden | TENNIS/deep | Liege: Federico Coria vs Guy Den O
+   db_price=0.388 ask=0.609 -> limit=0.388
+   BUY size=30.93 @ 0.388 = $12.00 | ev=+0.214
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 11:00 ===
+latest_run: 2026-07-08T11:00:18
+approved rows: 2
+[TICK_BUMP] 73012797640891172290027543899192744262761519486661510994567571410900736722099 spread=0.010 limit 0.660->0.670 (ask=0.670)
+plans: 2 | skips: 0
+execute: true
+
+#1 Laslo Djere | TENNIS/stable | Braunschweig: Max Schoenhaus vs La
+   db_price=0.665 ask=0.670 -> limit=0.670
+   BUY size=11.11 @ 0.670 = $7.44 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+#2 Guy Den Ouden | TENNIS/deep | Liege: Federico Coria vs Guy Den O
+   db_price=0.388 ask=0.609 -> limit=0.388
+   BUY size=30.93 @ 0.388 = $12.00 | ev=+0.214
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 12:00 ===
+latest_run: 2026-07-08T12:00:18
+approved rows: 7
+[TICK_BUMP] 73012797640891172290027543899192744262761519486661510994567571410900736722099 spread=0.010 limit 0.660->0.670 (ask=0.670)
+[TICK_BUMP] 91158899217146382405497614243599249464827839281605725783006554214537042959257 spread=0.044 limit 0.488->0.489 (ask=0.510)
+plans: 7 | skips: 0
+execute: true
+
+#1 Laslo Djere | TENNIS/stable | Braunschweig: Max Schoenhaus vs La
+   db_price=0.665 ask=0.670 -> limit=0.670
+   BUY size=11.11 @ 0.670 = $7.44 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+#2 Matias Soto | TENNIS/mid | Bogota: Alan Magadan vs Matias Sot
+   db_price=0.605 ask=0.710 -> limit=0.600
+   BUY size=21.08 @ 0.600 = $12.65 | ev=+0.076
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x68004b6422d51d02ba1564636ba28edfb6d38bac3de785a2e90d9c19f6d4adda', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Henry Bernet | TENNIS/deep | Trieste: Federico Agustin Gomez vs
+   db_price=0.320 ask=0.590 -> limit=0.320
+   BUY size=37.5 @ 0.320 = $12.00 | ev=+0.255
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x06bebc1fc6d97b26cad39551b2c74ee7eacd3c2abb0fbbfa1e2436d64cea4fe7', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Mika Petkovic | TENNIS/deep | Braunschweig: Hugo Gaston vs Mika 
+   db_price=0.175 ask=0.280 -> limit=0.180
+   BUY size=28.41 @ 0.180 = $5.11 | ev=+0.100
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7dbe8b4228007a5945af3d0ac7f9ab0c25b48e34f4dad49ae4b443e89b8d8eb0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Guy Den Ouden | TENNIS/mid | Liege: Federico Coria vs Guy Den O
+   db_price=0.487 ask=0.510 -> limit=0.489
+   BUY size=30.13 @ 0.489 = $14.73 | ev=+0.114
+   (已下过此标的, 跳过不重复)
+
+#6 Nick Hardt | TENNIS/mid | Bogota: Lorenzo Claverie vs Nick H
+   db_price=0.400 ask=0.770 -> limit=0.400
+   BUY size=67.5 @ 0.400 = $27.00 | ev=+0.357
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x54580d5ea5ccb85a9a154e5bffcb5dabc74ae2c653f9812542d03b3d7b836f30', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#7 Santiago Rodriguez Taverna | TENNIS/deep | Bogota: Nicolas Mejia vs Santiago 
+   db_price=0.175 ask=0.320 -> limit=0.180
+   BUY size=37.31 @ 0.180 = $6.72 | ev=+0.132
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3471f6aab149493e1d01adc59f9992ddf1d1840c94701b906686b45721eccca9', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 13:00 ===
+latest_run: 2026-07-08T13:00:19
+approved rows: 5
+[TICK_BUMP] 683438857114290919417495239484245363369501338707085260065823113381516805085 spread=0.030 limit 0.680->0.690 (ask=0.890)
+plans: 4 | skips: 1
+execute: true
+
+#1 Titouan Droguet | TENNIS/mid | Iasi: Titouan Droguet vs Luka Pavl
+   db_price=0.540 ask=0.930 -> limit=0.540
+   BUY size=30.04 @ 0.540 = $16.22 | ev=+0.113
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xbedb5e76319048ef312e221102bc2db4742c120fc2f6b2d5513b759e84b0a6d0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Facundo Acosta | TENNIS/deep | Braunschweig: Vilius Gaubas vs Fac
+   db_price=0.310 ask=0.590 -> limit=0.310
+   BUY size=38.71 @ 0.310 = $12.00 | ev=+0.278
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x68f35ec2a27162a9bd652b859ec9ff64895d62f90aed0789584d5966f1415689', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Adolfo Vallejo | TENNIS/stable | Braunschweig: Marvin Moeller vs Ad
+   db_price=0.680 ask=0.880 -> limit=0.680
+   BUY size=44.12 @ 0.680 = $30.00 | ev=+0.112
+   (已下过此标的, 跳过不重复)
+
+#4 Nick Hardt | TENNIS/stable | Bogota: Lorenzo Claverie vs Nick H
+   db_price=0.675 ask=0.890 -> limit=0.690
+   BUY size=39.59 @ 0.690 = $27.32 | ev=+0.099
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+
+=== SKIPS ===
+- Olle Wallin: amount $4.16 < min $5.0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 14:00 ===
+latest_run: 2026-07-08T14:00:24
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Facundo Mena | TENNIS/mid | Bogota: Facundo Mena vs Tristan Mc
+   db_price=0.470 ask=0.920 -> limit=0.470
+   BUY size=57.45 @ 0.470 = $27.00 | ev=+0.252
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf49372da45cda6d5d0de0fee9accdb0bfead626b7f8d5166875546685da091d3', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Luka Pavlovic | TENNIS/deep | Iasi: Titouan Droguet vs Luka Pavl
+   db_price=0.210 ask=0.300 -> limit=0.210
+   BUY size=24.54 @ 0.210 = $5.15 | ev=+0.097
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x25e87730bce02db2ac013257e6a25d953f1d2173cca1d8e12d94747c02672bc7', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.435 ask=0.550 -> limit=0.440
+   BUY size=24.21 @ 0.440 = $10.65 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+
+#4 Adolfo Vallejo | TENNIS/stable | Braunschweig: Marvin Moeller vs Ad
+   db_price=0.680 ask=0.880 -> limit=0.680
+   BUY size=44.12 @ 0.680 = $30.00 | ev=+0.112
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 15:00 ===
+latest_run: 2026-07-08T15:00:19
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Luciano Emanuel Ambrogi | TENNIS/deep | Bogota: Hernan Casanova vs Luciano
+   db_price=0.276 ask=0.520 -> limit=0.276
+   BUY size=40.59 @ 0.276 = $11.20 | ev=+0.193
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x83f51e892e0ffa6a33fb88c3528b25a2dc2d3050b8544a28249d6f9093090204', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.435 ask=0.550 -> limit=0.440
+   BUY size=24.21 @ 0.440 = $10.65 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+
+#3 Adolfo Vallejo | TENNIS/stable | Braunschweig: Marvin Moeller vs Ad
+   db_price=0.680 ask=0.880 -> limit=0.680
+   BUY size=44.12 @ 0.680 = $30.00 | ev=+0.112
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 16:00 ===
+latest_run: 2026-07-08T16:00:19
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.625 ask=0.730 -> limit=0.620
+   BUY size=30.35 @ 0.620 = $18.82 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+
+#2 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.435 ask=0.550 -> limit=0.440
+   BUY size=21.94 @ 0.440 = $9.65 | ev=+0.083
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 17:00 ===
+latest_run: 2026-07-08T17:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.625 ask=0.730 -> limit=0.620
+   BUY size=30.35 @ 0.620 = $18.82 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+
+#2 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.440 ask=0.550 -> limit=0.440
+   BUY size=20.79 @ 0.440 = $9.15 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 18:00 ===
+latest_run: 2026-07-08T18:00:22
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.625 ask=0.730 -> limit=0.620
+   BUY size=30.35 @ 0.620 = $18.82 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+
+#2 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.440 ask=0.550 -> limit=0.440
+   BUY size=20.79 @ 0.440 = $9.15 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 19:00 ===
+latest_run: 2026-07-08T19:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.625 ask=0.730 -> limit=0.620
+   BUY size=30.35 @ 0.620 = $18.82 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+
+#2 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.440 ask=0.550 -> limit=0.440
+   BUY size=20.79 @ 0.440 = $9.15 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 20:00 ===
+latest_run: 2026-07-08T20:00:22
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.655 ask=0.780 -> limit=0.660
+   BUY size=19.13 @ 0.660 = $12.63 | ev=+0.048
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 21:00 ===
+latest_run: 2026-07-08T21:00:24
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.645 ask=0.740 -> limit=0.640
+   BUY size=23.14 @ 0.640 = $14.81 | ev=+0.058
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 22:00 ===
+latest_run: 2026-07-08T22:00:28
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.630 ask=0.730 -> limit=0.630
+   BUY size=28.34 @ 0.630 = $17.86 | ev=+0.073
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-08 23:00 ===
+latest_run: 2026-07-08T23:00:25
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.630 ask=0.730 -> limit=0.630
+   BUY size=28.34 @ 0.630 = $17.86 | ev=+0.073
+   (已下过此标的, 跳过不重复)

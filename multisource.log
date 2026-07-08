@@ -169,3 +169,12 @@
    smarkets Jannik Sinner odds=1.05 devig=0.940
 
 [COMMIT] 已写入 46 行, 表内累计 4646 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 109 | 抓到行数: 34
+   betfair_ex_eu Alexander Zverev odds=2.20 devig=0.453
+   betfair_ex_eu Taylor Fritz odds=1.82 devig=0.547
+   smarkets Alexander Zverev odds=2.16 devig=0.455
+   smarkets Taylor Fritz odds=1.80 devig=0.545
+   pinnacle Alexander Zverev odds=2.13 devig=0.457
+   pinnacle Taylor Fritz odds=1.79 devig=0.543
+
+[COMMIT] 已写入 34 行, 表内累计 4680 行

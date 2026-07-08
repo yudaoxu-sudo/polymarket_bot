@@ -1254,3 +1254,24 @@ M	run.log
 M	settle.log
 M	shadow_book.db
 Your branch is up to date with 'origin/main'.
+[main 8ea58f2] auto backup 2026-07-07 23:30
+ 10 files changed, 8704 insertions(+)
+remote: warning: See https://gh.io/lfs for more information.        
+remote: warning: File shadow_book.db is 71.66 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+To github.com:yudaoxu-sudo/polymarket_bot.git
+   0ca8ca2..8ea58f2  HEAD -> main
+[2026-07-07 23:30:12] 推送完成
+[2026-07-08 23:30:01] 数据库已复制到项目目录
+M	.pair_alerted
+M	auto_trade.log
+M	daily_report.log
+M	fills_notify.log
+M	fills_sync.log
+M	multisource.log
+M	pair_alert.log
+M	push.log
+M	run.log
+M	settle.log
+M	shadow_book.db
+Your branch is up to date with 'origin/main'.
