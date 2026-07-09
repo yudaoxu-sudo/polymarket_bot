@@ -6872,3 +6872,297 @@ execute: true
    db_price=0.630 ask=0.730 -> limit=0.630
    BUY size=28.34 @ 0.630 = $17.86 | ev=+0.073
    (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 00:00 ===
+latest_run: 2026-07-09T00:00:23
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Jenson Brooksby | TENNIS/mid | Newport: Jenson Brooksby vs Patric
+   db_price=0.506 ask=0.501 -> limit=0.501
+   BUY size=53.89 @ 0.501 = $27.00 | ev=+0.331
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf1779129c2ab6b76be6002bf1c8611aae42de71392804b6bac66886ce6058994', 'takingAmount': '53.89', 'makingAmount': '26.99889', 'status': 'matched', 'transactionsHashes': ['0xb9608b7be9c98505732048d96ece60cc630a6d94cd215a16a496ba76aadb2822'], 'success': True}
+
+#2 Gustavo Heide | TENNIS/stable | Iasi: Cezar Cretu vs Gustavo Heide
+   db_price=0.635 ask=0.730 -> limit=0.640
+   BUY size=26.35 @ 0.640 = $16.87 | ev=+0.068
+   (已下过此标的, 跳过不重复)
+
+#3 Facundo Mena | TENNIS/stable | Bogota: Facundo Mena vs Tristan Mc
+   db_price=0.660 ask=0.770 -> limit=0.660
+   BUY size=19.04 @ 0.660 = $12.56 | ev=+0.047
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 08:00 ===
+latest_run: 2026-07-09T08:00:22
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gauthier Onclin | TENNIS/stable | Liege: Gauthier Onclin vs Florian 
+   db_price=0.709 ask=0.710 -> limit=0.709
+   BUY size=16.26 @ 0.709 = $11.53 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 09:00 ===
+latest_run: 2026-07-09T09:00:16
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Gauthier Onclin | TENNIS/stable | Liege: Gauthier Onclin vs Florian 
+   db_price=0.709 ask=0.710 -> limit=0.709
+   BUY size=16.26 @ 0.709 = $11.53 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 10:00 ===
+latest_run: 2026-07-09T10:00:18
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.455 ask=0.460 -> limit=0.460
+   BUY size=16.49 @ 0.460 = $7.59 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/deep | Newport: Reese Brantmeier vs Eliza
+   db_price=0.240 ask=0.470 -> limit=0.240
+   BUY size=50.0 @ 0.240 = $12.00 | ev=+0.276
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3863f66a174cc21f26b3bfab5a21ba91a41ce3b2909b04537825ce93bcd516c8', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Gauthier Onclin | TENNIS/stable | Liege: Gauthier Onclin vs Florian 
+   db_price=0.709 ask=0.710 -> limit=0.709
+   BUY size=16.26 @ 0.709 = $11.53 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 11:00 ===
+latest_run: 2026-07-09T11:00:19
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.455 ask=0.460 -> limit=0.460
+   BUY size=16.49 @ 0.460 = $7.59 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/deep | Newport: Reese Brantmeier vs Eliza
+   db_price=0.340 ask=0.440 -> limit=0.340
+   BUY size=32.98 @ 0.340 = $11.21 | ev=+0.176
+   (已下过此标的, 跳过不重复)
+
+#3 Gauthier Onclin | TENNIS/stable | Liege: Gauthier Onclin vs Florian 
+   db_price=0.709 ask=0.710 -> limit=0.709
+   BUY size=16.26 @ 0.709 = $11.53 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 12:00 ===
+latest_run: 2026-07-09T12:00:18
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Henry Bernet | TENNIS/mid | Trieste: Federico Agustin Gomez vs
+   db_price=0.455 ask=0.460 -> limit=0.460
+   BUY size=16.49 @ 0.460 = $7.59 | ev=+0.063
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/deep | Newport: Reese Brantmeier vs Eliza
+   db_price=0.330 ask=0.420 -> limit=0.330
+   BUY size=35.37 @ 0.330 = $11.67 | ev=+0.186
+   (已下过此标的, 跳过不重复)
+
+#3 Gauthier Onclin | TENNIS/stable | Liege: Gauthier Onclin vs Florian 
+   db_price=0.709 ask=0.710 -> limit=0.709
+   BUY size=16.26 @ 0.709 = $11.53 | ev=+0.037
+   (已下过此标的, 跳过不重复)
+
+#4 Zsombor Piros | TENNIS/mid | Iasi: Lautaro Midon vs Zsombor Pir
+   db_price=0.425 ask=0.710 -> limit=0.420
+   BUY size=56.56 @ 0.420 = $23.76 | ev=+0.207
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x36c9bc585ce7d0e5b376c9247f9ac186529b3dc94967f3eae89022c8743c5701', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Henri Squire | TENNIS/deep | Trieste: Lukas Neumayer vs Henri S
+   db_price=0.240 ask=0.420 -> limit=0.240
+   BUY size=21.8 @ 0.240 = $5.23 | ev=+0.095
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x54899078b049043592837484d9564f1f704aa82674ef810f5663f7b3e5020832', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 13:00 ===
+latest_run: 2026-07-09T13:00:19
+approved rows: 3
+[TICK_BUMP] 104188056553388476920386877263456495379211352483551526097081219057741196276228 spread=0.020 limit 0.250->0.260 (ask=0.260)
+plans: 3 | skips: 0
+execute: true
+
+#1 Reese Brantmeier | TENNIS/deep | Newport: Reese Brantmeier vs Eliza
+   db_price=0.250 ask=0.260 -> limit=0.260
+   BUY size=46.15 @ 0.260 = $12.00 | ev=+0.268
+   (已下过此标的, 跳过不重复)
+
+#2 Lukas Neumayer | TENNIS/mid | Trieste: Lukas Neumayer vs Henri S
+   db_price=0.530 ask=0.740 -> limit=0.530
+   BUY size=25.26 @ 0.530 = $13.39 | ev=+0.095
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x09c8370f85a1a4c409c6e7b78bdf39c309348a2f00ead936ea81152036523345', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Miguel Damas | TENNIS/mid | Liege: Manoj Dhamne Manas vs Migue
+   db_price=0.430 ask=0.630 -> limit=0.430
+   BUY size=34.31 @ 0.430 = $14.75 | ev=+0.127
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x917bfa490430b05268706314d3d8abd4de3a067d1df39f6b9fd2e5b1787a071c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 14:00 ===
+latest_run: 2026-07-09T14:00:19
+approved rows: 3
+[TICK_BUMP] 104188056553388476920386877263456495379211352483551526097081219057741196276228 spread=0.020 limit 0.250->0.260 (ask=0.260)
+plans: 3 | skips: 0
+execute: true
+
+#1 Reese Brantmeier | TENNIS/deep | Newport: Reese Brantmeier vs Eliza
+   db_price=0.250 ask=0.260 -> limit=0.260
+   BUY size=46.15 @ 0.260 = $12.00 | ev=+0.268
+   (已下过此标的, 跳过不重复)
+
+#2 Matheus Pucinelli de Almeida | TENNIS/mid | Bogota: Juan Pablo Varillas vs Mat
+   db_price=0.415 ask=0.660 -> limit=0.420
+   BUY size=51.04 @ 0.420 = $21.44 | ev=+0.190
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf1630c35593dca3f17963e1564f595ba0527b72a60e3f448673f1b1bb78e3dec', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Matias Soto | TENNIS/deep | Bogota: Lucas Da Silva vs Matias S
+   db_price=0.395 ask=0.610 -> limit=0.400
+   BUY size=14.75 @ 0.400 = $5.90 | ev=+0.085
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8ea80cf2658bb8c232f5557e862dc3cc12a3126fde639a6f3c555c2f7dc59bfe', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 15:00 ===
+latest_run: 2026-07-09T15:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Reese Brantmeier | TENNIS/deep | Newport: Reese Brantmeier vs Eliza
+   db_price=0.335 ask=0.340 -> limit=0.340
+   BUY size=33.93 @ 0.340 = $11.53 | ev=+0.183
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 16:00 ===
+latest_run: 2026-07-09T16:00:18
+approved rows: 2
+[TICK_BUMP] 29119007795543247040793643763341678218624291343509866024332204929676462537342 spread=0.010 limit 0.640->0.650 (ask=0.650)
+plans: 2 | skips: 0
+execute: true
+
+#1 Madison Brengle | TENNIS/stable | Newport: Madison Brengle vs Kayla 
+   db_price=0.645 ask=0.650 -> limit=0.650
+   BUY size=22.78 @ 0.650 = $14.81 | ev=+0.058
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc154eda76d0d4375843608ea803e26dce233a946efc97de75a1586f1124bc7eb', 'takingAmount': '22.78', 'makingAmount': '14.807', 'status': 'matched', 'transactionsHashes': ['0xdbcb78bacd4bacb83b8bca964901a37fea4797a4cf674522c1f2e9559cb001d0'], 'success': True}
+
+#2 Reese Brantmeier | TENNIS/mid | Newport: Reese Brantmeier vs Eliza
+   db_price=0.405 ask=0.410 -> limit=0.400
+   BUY size=31.23 @ 0.400 = $12.49 | ev=+0.113
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 17:00 ===
+latest_run: 2026-07-09T17:00:19
+approved rows: 2
+[TICK_BUMP] 29119007795543247040793643763341678218624291343509866024332204929676462537342 spread=0.010 limit 0.620->0.630 (ask=0.630)
+plans: 2 | skips: 0
+execute: true
+
+#1 Madison Brengle | TENNIS/stable | Newport: Madison Brengle vs Kayla 
+   db_price=0.625 ask=0.630 -> limit=0.630
+   BUY size=29.87 @ 0.630 = $18.82 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/mid | Newport: Reese Brantmeier vs Eliza
+   db_price=0.405 ask=0.410 -> limit=0.400
+   BUY size=31.23 @ 0.400 = $12.49 | ev=+0.113
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 18:00 ===
+latest_run: 2026-07-09T18:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Madison Brengle | TENNIS/mid | Newport: Madison Brengle vs Kayla 
+   db_price=0.615 ask=0.620 -> limit=0.620
+   BUY size=24.44 @ 0.620 = $15.16 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/mid | Newport: Reese Brantmeier vs Eliza
+   db_price=0.415 ask=0.420 -> limit=0.420
+   BUY size=27.57 @ 0.420 = $11.58 | ev=+0.103
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 19:00 ===
+latest_run: 2026-07-09T19:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Madison Brengle | TENNIS/mid | Newport: Madison Brengle vs Kayla 
+   db_price=0.615 ask=0.620 -> limit=0.620
+   BUY size=24.44 @ 0.620 = $15.16 | ev=+0.088
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/mid | Newport: Reese Brantmeier vs Eliza
+   db_price=0.415 ask=0.420 -> limit=0.420
+   BUY size=27.57 @ 0.420 = $11.58 | ev=+0.103
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 20:00 ===
+latest_run: 2026-07-09T20:00:24
+approved rows: 2
+[TICK_BUMP] 29119007795543247040793643763341678218624291343509866024332204929676462537342 spread=0.010 limit 0.600->0.610 (ask=0.610)
+plans: 2 | skips: 0
+execute: true
+
+#1 Madison Brengle | TENNIS/mid | Newport: Madison Brengle vs Kayla 
+   db_price=0.605 ask=0.610 -> limit=0.610
+   BUY size=26.95 @ 0.610 = $16.44 | ev=+0.098
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/mid | Newport: Reese Brantmeier vs Eliza
+   db_price=0.415 ask=0.420 -> limit=0.420
+   BUY size=27.57 @ 0.420 = $11.58 | ev=+0.103
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 21:00 ===
+latest_run: 2026-07-09T21:00:22
+approved rows: 2
+[TICK_BUMP] 29119007795543247040793643763341678218624291343509866024332204929676462537342 spread=0.010 limit 0.590->0.600 (ask=0.600)
+plans: 2 | skips: 0
+execute: true
+
+#1 Madison Brengle | TENNIS/mid | Newport: Madison Brengle vs Kayla 
+   db_price=0.595 ask=0.600 -> limit=0.600
+   BUY size=29.44 @ 0.600 = $17.67 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/mid | Newport: Reese Brantmeier vs Eliza
+   db_price=0.415 ask=0.420 -> limit=0.420
+   BUY size=27.57 @ 0.420 = $11.58 | ev=+0.103
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 22:00 ===
+latest_run: 2026-07-09T22:00:23
+approved rows: 2
+[TICK_BUMP] 29119007795543247040793643763341678218624291343509866024332204929676462537342 spread=0.010 limit 0.590->0.600 (ask=0.600)
+plans: 2 | skips: 0
+execute: true
+
+#1 Madison Brengle | TENNIS/mid | Newport: Madison Brengle vs Kayla 
+   db_price=0.595 ask=0.600 -> limit=0.600
+   BUY size=29.44 @ 0.600 = $17.67 | ev=+0.108
+   (已下过此标的, 跳过不重复)
+
+#2 Reese Brantmeier | TENNIS/mid | Newport: Reese Brantmeier vs Eliza
+   db_price=0.415 ask=0.420 -> limit=0.420
+   BUY size=27.57 @ 0.420 = $11.58 | ev=+0.103
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-09 23:00 ===
+latest_run: 2026-07-09T23:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Reese Brantmeier | TENNIS/mid | Newport: Reese Brantmeier vs Eliza
+   db_price=0.415 ask=0.420 -> limit=0.420
+   BUY size=27.57 @ 0.420 = $11.58 | ev=+0.103
+   (已下过此标的, 跳过不重复)

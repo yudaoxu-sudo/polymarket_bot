@@ -5,7 +5,7 @@
 
 # ============ API Keys ============
 # Pinnacle via The Odds API（兜底备用，主力已切换到 API-Tennis）
-ODDS_API_KEY = "9a9ec932280a386772021796e01a772e"
+ODDS_API_KEY = "c000cc3e5017cc3dd685888ae8e932da"
 
 # API-Tennis（主力赔率源，覆盖 ATP/WTA/Challenger/ITF）
 # 🚨 试用期到期日见下方 API_TENNIS_EXPIRES,到期前 Telegram 推送会倒计时提醒
