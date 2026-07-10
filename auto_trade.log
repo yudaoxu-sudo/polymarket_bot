@@ -7166,3 +7166,88 @@ execute: true
    db_price=0.415 ask=0.420 -> limit=0.420
    BUY size=27.57 @ 0.420 = $11.58 | ev=+0.103
    (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 00:00 ===
+latest_run: 2026-07-10T00:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 08:00 ===
+latest_run: 2026-07-10T08:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 09:00 ===
+latest_run: 2026-07-10T09:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 10:00 ===
+latest_run: 2026-07-10T10:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 11:00 ===
+latest_run: 2026-07-10T11:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 12:00 ===
+latest_run: 2026-07-10T12:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 13:00 ===
+latest_run: 2026-07-10T13:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 14:00 ===
+latest_run: 2026-07-10T14:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 15:00 ===
+latest_run: 2026-07-10T15:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 16:00 ===
+latest_run: 2026-07-10T16:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 17:00 ===
+latest_run: 2026-07-10T17:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 18:00 ===
+latest_run: 2026-07-10T18:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 19:00 ===
+latest_run: 2026-07-10T19:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 20:00 ===
+latest_run: 2026-07-10T20:00:15
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 21:00 ===
+latest_run: 2026-07-10T21:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 22:00 ===
+latest_run: 2026-07-10T22:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-10 23:00 ===
+latest_run: 2026-07-10T23:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true

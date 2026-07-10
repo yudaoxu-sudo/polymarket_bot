@@ -187,3 +187,12 @@
    smarkets Novak Djokovic odds=5.10 devig=0.192
 
 [COMMIT] 已写入 24 行, 表内累计 4704 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 456 | 抓到行数: 18
+   betfair_ex_eu Alexander Zverev odds=1.16 devig=0.858
+   betfair_ex_eu Arthur Fery odds=7.00 devig=0.142
+   smarkets Alexander Zverev odds=1.16 devig=0.858
+   smarkets Arthur Fery odds=7.00 devig=0.142
+   pinnacle Alexander Zverev odds=1.15 devig=0.849
+   pinnacle Arthur Fery odds=6.47 devig=0.151
+
+[COMMIT] 已写入 18 行, 表内累计 4722 行
