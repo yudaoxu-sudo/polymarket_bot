@@ -196,3 +196,12 @@
    pinnacle Arthur Fery odds=6.47 devig=0.151
 
 [COMMIT] 已写入 18 行, 表内累计 4722 行
+活跃网球: ['tennis_atp_wimbledon', 'tennis_wta_wimbledon'] | 配额剩余: 403 | 抓到行数: 12
+   betfair_ex_eu Alexander Zverev odds=5.10 devig=0.196
+   betfair_ex_eu Jannik Sinner odds=1.24 devig=0.804
+   smarkets Alexander Zverev odds=5.00 devig=0.196
+   smarkets Jannik Sinner odds=1.22 devig=0.804
+   pinnacle Alexander Zverev odds=4.79 devig=0.203
+   pinnacle Jannik Sinner odds=1.22 devig=0.797
+
+[COMMIT] 已写入 12 行, 表内累计 4734 行
