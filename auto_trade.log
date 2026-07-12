@@ -7336,3 +7336,100 @@ latest_run: 2026-07-11T23:00:14
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 00:00 ===
+latest_run: 2026-07-12T00:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 08:00 ===
+latest_run: 2026-07-12T08:00:14
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 09:00 ===
+latest_run: 2026-07-12T09:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 10:00 ===
+latest_run: 2026-07-12T10:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 11:00 ===
+latest_run: 2026-07-12T11:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 12:00 ===
+latest_run: 2026-07-12T12:00:13
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 13:00 ===
+latest_run: 2026-07-12T13:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 14:00 ===
+latest_run: 2026-07-12T14:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 15:00 ===
+latest_run: 2026-07-12T15:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 16:00 ===
+latest_run: 2026-07-12T16:00:18
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 17:00 ===
+latest_run: 2026-07-12T17:00:16
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 18:00 ===
+latest_run: 2026-07-12T18:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 18:17 ===
+latest_run: 2026-07-12T18:17:37
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Alycia Parks | TENNIS/stable | Athens Open: Valentini Grammatikop
+   db_price=0.735 ask=0.880 -> limit=0.740
+   BUY size=40.54 @ 0.740 = $30.00 | ev=+0.126
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf4275f968189544e023923e94552fe83605e4f2f3ec7557f8103b7d7466f3d91', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 19:00 ===
+latest_run: 2026-07-12T19:00:25
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 20:00 ===
+latest_run: 2026-07-12T20:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 21:00 ===
+latest_run: 2026-07-12T21:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 22:00 ===
+latest_run: 2026-07-12T22:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-12 23:00 ===
+latest_run: 2026-07-12T23:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
