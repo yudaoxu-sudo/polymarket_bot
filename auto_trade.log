@@ -7831,3 +7831,311 @@ execute: true
    db_price=0.611 ask=0.611 -> limit=0.610
    BUY size=21.97 @ 0.610 = $13.40 | ev=+0.079
    (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 00:00 ===
+latest_run: 2026-07-14T00:00:23
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Hynek Barton | TENNIS/mid | Bunschoten: Hynek Barton vs Joao L
+   db_price=0.620 ask=0.620 -> limit=0.620
+   BUY size=19.61 @ 0.620 = $12.16 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 08:00 ===
+latest_run: 2026-07-14T08:00:20
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Julia Riera | TENNIS/mid | Rome: Julia Riera vs Darja Semenis
+   db_price=0.411 ask=0.412 -> limit=0.411
+   BUY size=18.69 @ 0.411 = $7.68 | ev=+0.069
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x27140213ccbc32fa03a6321e272e9493b058a5e8521e9e5933fcc5b9ca08bb59', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Max Houkes | TENNIS/deep | Bunschoten: Max Schoenhaus vs Max 
+   db_price=0.270 ask=0.490 -> limit=0.270
+   BUY size=36.34 @ 0.270 = $9.81 | ev=+0.171
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe393123659fbdeb7e5af3181a59c808f47822e1cf42bb8833408f7e8e5b32908', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Lanlana Tararudee | TENNIS/stable | Istanbul 2: Gabriela Knutson vs La
+   db_price=0.740 ask=0.830 -> limit=0.740
+   BUY size=40.54 @ 0.740 = $30.00 | ev=+0.088
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x34c0e764ca4432f2e018c3768283126b9b5737ee670acaa4632ede469dd24250', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 09:00 ===
+latest_run: 2026-07-14T09:00:25
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Julia Riera | TENNIS/mid | Rome: Julia Riera vs Darja Semenis
+   db_price=0.402 ask=0.401 -> limit=0.401
+   BUY size=21.59 @ 0.401 = $8.66 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+
+#2 Lola Radivojevic | TENNIS/deep | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.390 ask=0.710 -> limit=0.390
+   BUY size=30.77 @ 0.390 = $12.00 | ev=+0.227
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x1796221344d514d16a3090acaf8d0c644ae5a0e97a6d4ab774bf16ade2a94f31', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Sofya Lansere | TENNIS/deep | Rome: Elizara Yaneva vs Sofya Lans
+   db_price=0.170 ask=0.300 -> limit=0.170
+   BUY size=34.73 @ 0.170 = $5.90 | ev=+0.117
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2a2792a2451e07e1a9d6eaf0873328eed66676fa3bcc179dfffb31d3b5897f80', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 10:00 ===
+latest_run: 2026-07-14T10:00:19
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Julia Riera | TENNIS/mid | Rome: Julia Riera vs Darja Semenis
+   db_price=0.401 ask=0.401 -> limit=0.400
+   BUY size=21.88 @ 0.400 = $8.75 | ev=+0.079
+   (已下过此标的, 跳过不重复)
+
+#2 Lola Radivojevic | TENNIS/mid | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.550 ask=0.690 -> limit=0.550
+   BUY size=17.76 @ 0.550 = $9.77 | ev=+0.067
+   (已下过此标的, 跳过不重复)
+
+#3 Noma Noha Akugue | TENNIS/mid | Rome: Darya Astakhova vs Noma Noha
+   db_price=0.495 ask=0.670 -> limit=0.500
+   BUY size=30.34 @ 0.500 = $15.17 | ev=+0.116
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x262d2a02c3116ff9184750745e298b07d516980f3ac03bf878dc04e7662e2eff', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 11:00 ===
+latest_run: 2026-07-14T11:00:18
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Julia Riera | TENNIS/mid | Rome: Julia Riera vs Darja Semenis
+   db_price=0.402 ask=0.402 -> limit=0.402
+   BUY size=21.41 @ 0.402 = $8.61 | ev=+0.078
+   (已下过此标的, 跳过不重复)
+
+#2 Lola Radivojevic | TENNIS/mid | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.540 ask=0.670 -> limit=0.540
+   BUY size=20.35 @ 0.540 = $10.99 | ev=+0.077
+   (已下过此标的, 跳过不重复)
+
+#3 Francesca Jones | TENNIS/mid | Rome: Francesca Jones vs Federica 
+   db_price=0.605 ask=0.670 -> limit=0.600
+   BUY size=17.21 @ 0.600 = $10.33 | ev=+0.062
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xdc8c5da4512104b19bc2132a77314a3ba1646553aada0b475039b899cce89cfb', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 12:00 ===
+latest_run: 2026-07-14T12:00:28
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Julia Riera | TENNIS/mid | Rome: Julia Riera vs Darja Semenis
+   db_price=0.401 ask=0.401 -> limit=0.400
+   BUY size=21.88 @ 0.400 = $8.75 | ev=+0.079
+   (已下过此标的, 跳过不重复)
+
+#2 Lola Radivojevic | TENNIS/mid | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.530 ask=0.660 -> limit=0.530
+   BUY size=22.94 @ 0.530 = $12.16 | ev=+0.087
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 13:00 ===
+latest_run: 2026-07-14T13:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Lola Radivojevic | TENNIS/mid | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.555 ask=0.700 -> limit=0.560
+   BUY size=18.62 @ 0.560 = $10.43 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 14:00 ===
+latest_run: 2026-07-14T14:00:20
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Lola Radivojevic | TENNIS/mid | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.545 ask=0.680 -> limit=0.540
+   BUY size=21.58 @ 0.540 = $11.65 | ev=+0.080
+   (已下过此标的, 跳过不重复)
+
+#2 Julia Grabher | TENNIS/stable | Kitzbuehel: Julia Grabher vs Ekate
+   db_price=0.655 ask=0.730 -> limit=0.655
+   BUY size=43.01 @ 0.655 = $28.17 | ev=+0.108
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x883f9b611c494fc25b1ccc3f59881af50b4c42cbbbf3ea36f204dfbe0c34d9ea', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 15:00 ===
+latest_run: 2026-07-14T15:00:21
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Lola Radivojevic | TENNIS/mid | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.515 ask=0.630 -> limit=0.520
+   BUY size=28.87 @ 0.520 = $15.01 | ev=+0.110
+   (已下过此标的, 跳过不重复)
+
+#2 Justin Boulais | TENNIS/deep | Granby: Yuta Shimizu vs Justin Bou
+   db_price=0.305 ask=0.560 -> limit=0.305
+   BUY size=34.67 @ 0.305 = $10.58 | ev=+0.175
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6e047ad7cc11dde8f76029b2066b764674238fcc8cfa497af3b7e7c7f6202c15', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 16:00 ===
+latest_run: 2026-07-14T16:00:27
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Max Schoenhaus | TENNIS/mid | Bunschoten: Max Schoenhaus vs Max 
+   db_price=0.430 ask=0.510 -> limit=0.430
+   BUY size=29.22 @ 0.430 = $12.56 | ev=+0.109
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7fa74bd2149ac96a89fe46e05a294649a9ccb5f39d472352c5a7e48c2e695fdb', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Lola Radivojevic | TENNIS/mid | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.510 ask=0.620 -> limit=0.510
+   BUY size=30.46 @ 0.510 = $15.53 | ev=+0.115
+   (已下过此标的, 跳过不重复)
+
+#3 Aleksandar Vukic | TENNIS/stable | Granby: Aleksandar Vukic vs Nicola
+   db_price=0.685 ask=0.890 -> limit=0.685
+   BUY size=42.32 @ 0.685 = $28.99 | ev=+0.101
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x805f74f6c37d94c019b2bea0a64eb2f472bad20a70c9fbd6a0c03440854414b4', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 17:00 ===
+latest_run: 2026-07-14T17:00:30
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Lola Radivojevic | TENNIS/mid | Rome: Lola Radivojevic vs Deborah 
+   db_price=0.555 ask=0.700 -> limit=0.560
+   BUY size=18.62 @ 0.560 = $10.43 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 18:00 ===
+latest_run: 2026-07-14T18:00:24
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Alastair Gray | TENNIS/stable | Pozoblanco: Izan Almazan Valiente 
+   db_price=0.727 ask=0.727 -> limit=0.726
+   BUY size=21.37 @ 0.726 = $15.52 | ev=+0.047
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x453d1a9345a8c8c0f257c033714b871b344b8653a669f01cf3c881efeca9270e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Bernard Tomic | TENNIS/deep | Lincoln: Darwin Blanch vs Bernard 
+   db_price=0.338 ask=0.340 -> limit=0.338
+   BUY size=16.03 @ 0.338 = $5.42 | ev=+0.085
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x8cafeaeff9868d374490a98b26670f4ebbcccb1d13ecb9c91020103543154e41', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Lanlana Tararudee | TENNIS/stable | Istanbul 2: Gabriela Knutson vs La
+   db_price=0.700 ask=0.800 -> limit=0.700
+   BUY size=19.84 @ 0.700 = $13.89 | ev=+0.046
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 19:00 ===
+latest_run: 2026-07-14T19:00:26
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Alastair Gray | TENNIS/stable | Pozoblanco: Izan Almazan Valiente 
+   db_price=0.727 ask=0.727 -> limit=0.726
+   BUY size=21.37 @ 0.726 = $15.52 | ev=+0.047
+   (已下过此标的, 跳过不重复)
+
+#2 Bernard Tomic | TENNIS/deep | Lincoln: Darwin Blanch vs Bernard 
+   db_price=0.339 ask=0.339 -> limit=0.338
+   BUY size=15.87 @ 0.338 = $5.36 | ev=+0.084
+   (已下过此标的, 跳过不重复)
+
+#3 Alejandro Davidovich Fokina | TENNIS/stable | Croatia Open: Marco Trungelliti vs
+   db_price=0.680 ask=0.680 -> limit=0.680
+   BUY size=18.83 @ 0.680 = $12.80 | ev=+0.046
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x967e5dcce37137d340426d2179ddc84be969ba406c27110cad08fb2d8562ac5f', 'takingAmount': '18.82', 'makingAmount': '12.7976', 'status': 'matched', 'transactionsHashes': ['0x0f1478e550680e0f8322ade0b97f9bfa3c1bad128a2c0c4add5287cc1df03a9c'], 'success': True}
+
+#4 Lanlana Tararudee | TENNIS/stable | Istanbul 2: Gabriela Knutson vs La
+   db_price=0.660 ask=0.680 -> limit=0.660
+   BUY size=34.61 @ 0.660 = $22.84 | ev=+0.086
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 20:00 ===
+latest_run: 2026-07-14T20:00:30
+approved rows: 3
+[TICK_BUMP] 102828972547010739220188249262014183356893095882715714420858810696491049992603 spread=0.014 limit 0.733->0.734 (ask=0.740)
+plans: 3 | skips: 0
+execute: true
+
+#1 Alastair Gray | TENNIS/stable | Pozoblanco: Izan Almazan Valiente 
+   db_price=0.733 ask=0.740 -> limit=0.734
+   BUY size=18.67 @ 0.734 = $13.70 | ev=+0.041
+   (已下过此标的, 跳过不重复)
+
+#2 Alejandro Davidovich Fokina | TENNIS/stable | Croatia Open: Marco Trungelliti vs
+   db_price=0.700 ask=0.730 -> limit=0.700
+   BUY size=10.94 @ 0.700 = $7.66 | ev=+0.026
+   (已下过此标的, 跳过不重复)
+
+#3 Elizara Yaneva | TENNIS/stable | Rome: Elizara Yaneva vs Sofya Lans
+   db_price=0.645 ask=0.760 -> limit=0.640
+   BUY size=11.91 @ 0.640 = $7.62 | ev=+0.030
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe364c1e8e7e3485140bb3f64e0937ad6f17eb59f9262d7b20141f5b512773ced', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 21:00 ===
+latest_run: 2026-07-14T21:00:25
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Alastair Gray | TENNIS/stable | Pozoblanco: Izan Almazan Valiente 
+   db_price=0.723 ask=0.726 -> limit=0.723
+   BUY size=22.76 @ 0.723 = $16.46 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+
+#2 Alejandro Davidovich Fokina | TENNIS/stable | Croatia Open: Marco Trungelliti vs
+   db_price=0.700 ask=0.730 -> limit=0.700
+   BUY size=10.94 @ 0.700 = $7.66 | ev=+0.026
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 22:00 ===
+latest_run: 2026-07-14T22:00:45
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Alastair Gray | TENNIS/stable | Pozoblanco: Izan Almazan Valiente 
+   db_price=0.718 ask=0.719 -> limit=0.718
+   BUY size=24.91 @ 0.718 = $17.89 | ev=+0.056
+   (已下过此标的, 跳过不重复)
+
+#2 Fabian Marozsan | TENNIS/mid | Croatia Open: Fabian Marozsan vs J
+   db_price=0.506 ask=0.507 -> limit=0.506
+   BUY size=49.71 @ 0.506 = $25.15 | ev=+0.188
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc2ec643e93958a18140e6d0de3b13a288161357110638bdab731de0c1e311c95', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Alejandro Davidovich Fokina | TENNIS/stable | Croatia Open: Marco Trungelliti vs
+   db_price=0.700 ask=0.730 -> limit=0.700
+   BUY size=10.94 @ 0.700 = $7.66 | ev=+0.026
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-14 23:00 ===
+latest_run: 2026-07-14T23:00:33
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Fabian Marozsan | TENNIS/mid | Croatia Open: Fabian Marozsan vs J
+   db_price=0.506 ask=0.507 -> limit=0.506
+   BUY size=49.71 @ 0.506 = $25.15 | ev=+0.188
+   (已下过此标的, 跳过不重复)
