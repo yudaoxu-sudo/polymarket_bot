@@ -8436,3 +8436,127 @@ execute: true
    >>> 已提交: {'errorMsg': '', 'orderID': '0xf5041fcec10fe50e9e10088ca22265ad024fc69ba42f9c448d05f8b1a7c0867b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 00:00 ===
+latest_run: 2026-07-16T00:00:22
+approved rows: 1
+[TICK_BUMP] 22333842775501247413104557810886743854804604041815602407345056751233698904240 spread=0.010 limit 0.620->0.630 (ask=0.630)
+plans: 1 | skips: 0
+execute: true
+
+#1 August Holmgren | TENNIS/stable | Granby: August Holmgren vs Aidan M
+   db_price=0.625 ask=0.630 -> limit=0.630
+   BUY size=16.41 @ 0.630 = $10.34 | ev=+0.043
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 08:00 ===
+latest_run: 2026-07-16T08:00:20
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Kimmer Coppejans | TENNIS/deep | Bunschoten: Daniel Galan vs Kimmer
+   db_price=0.305 ask=0.540 -> limit=0.305
+   BUY size=34.67 @ 0.305 = $10.58 | ev=+0.175
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xae340c31fd0742897976e381d158227de82814f7d825571cc33edea97ae7eeaf', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 09:00 ===
+latest_run: 2026-07-16T09:00:26
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 10:00 ===
+latest_run: 2026-07-16T10:00:22
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Francesca Jones | TENNIS/mid | Rome: Francesca Jones vs Noma Noha
+   db_price=0.415 ask=0.670 -> limit=0.420
+   BUY size=44.59 @ 0.420 = $18.73 | ev=+0.166
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xeab1d017ba162fd57a2755fdf67f5a0fcb630fde7bd038dab61e5414411d07e0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 11:00 ===
+latest_run: 2026-07-16T11:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 12:00 ===
+latest_run: 2026-07-16T12:00:25
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 13:00 ===
+latest_run: 2026-07-16T13:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 14:00 ===
+latest_run: 2026-07-16T14:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 15:00 ===
+latest_run: 2026-07-16T15:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 16:00 ===
+latest_run: 2026-07-16T16:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 17:00 ===
+latest_run: 2026-07-16T17:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Alexis Galarneau | TENNIS/deep | Granby: Aleksandar Vukic vs Alexis
+   db_price=0.276 ask=0.530 -> limit=0.276
+   BUY size=24.1 @ 0.276 = $6.65 | ev=+0.115
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xdca89a2c71c88d55d7f88721c115d81c19910a7be0bb3c8b9e29d23537a8a029', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 18:00 ===
+latest_run: 2026-07-16T18:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Alejo Sanchez Quilez | TENNIS/deep | Pozoblanco: Tiago Pereira vs Alejo
+   db_price=0.293 ask=0.539 -> limit=0.294
+   BUY size=37.71 @ 0.294 = $11.09 | ev=+0.186
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4533d4dfab01dd3b6e9d6cfc211ce8862ea361a2a69b9e33bb6872c1e3be7380', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 19:00 ===
+latest_run: 2026-07-16T19:00:19
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Alejo Sanchez Quilez | TENNIS/mid | Pozoblanco: Tiago Pereira vs Alejo
+   db_price=0.415 ask=0.535 -> limit=0.415
+   BUY size=17.67 @ 0.415 = $7.33 | ev=+0.065
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 20:00 ===
+latest_run: 2026-07-16T20:00:19
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 21:00 ===
+latest_run: 2026-07-16T21:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 22:00 ===
+latest_run: 2026-07-16T22:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-16 23:00 ===
+latest_run: 2026-07-16T23:00:32
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
