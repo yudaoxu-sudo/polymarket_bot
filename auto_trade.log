@@ -8738,3 +8738,140 @@ latest_run: 2026-07-17T23:00:30
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 00:00 ===
+latest_run: 2026-07-18T00:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 08:00 ===
+latest_run: 2026-07-18T08:00:17
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Vladyslav Orlov | TENNIS/stable | ITF Kramsach: Vladyslav Orlov vs L
+   db_price=0.775 ask=0.780 -> limit=0.780
+   BUY size=18.37 @ 0.780 = $14.33 | ev=+0.036
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2dc880b0db1a3f7ef6beebfc4b7f49c53404390ea506229fbbe179e306af5834', 'takingAmount': '18.18', 'makingAmount': '14.1804', 'status': 'matched', 'transactionsHashes': ['0x4f1d10825192ee886b8898a7b78e4ff8d85443c5a4404f9a0b1010959b9d008a'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 09:00 ===
+latest_run: 2026-07-18T09:00:16
+approved rows: 1
+[TICK_BUMP] 4979463683594416653119596600223831255993139685784558939824373029914084481278 spread=0.020 limit 0.780->0.790 (ask=0.790)
+plans: 1 | skips: 0
+execute: true
+
+#1 Vladyslav Orlov | TENNIS/stable | ITF Kramsach: Vladyslav Orlov vs L
+   db_price=0.780 ask=0.790 -> limit=0.790
+   BUY size=15.96 @ 0.790 = $12.61 | ev=+0.031
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 10:00 ===
+latest_run: 2026-07-18T10:00:19
+approved rows: 1
+[TICK_BUMP] 4979463683594416653119596600223831255993139685784558939824373029914084481278 spread=0.020 limit 0.780->0.790 (ask=0.790)
+plans: 1 | skips: 0
+execute: true
+
+#1 Vladyslav Orlov | TENNIS/stable | ITF Kramsach: Vladyslav Orlov vs L
+   db_price=0.780 ask=0.790 -> limit=0.790
+   BUY size=15.96 @ 0.790 = $12.61 | ev=+0.031
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 11:00 ===
+latest_run: 2026-07-18T11:00:22
+approved rows: 1
+[TICK_BUMP] 4979463683594416653119596600223831255993139685784558939824373029914084481278 spread=0.020 limit 0.780->0.790 (ask=0.790)
+plans: 1 | skips: 0
+execute: true
+
+#1 Vladyslav Orlov | TENNIS/stable | ITF Kramsach: Vladyslav Orlov vs L
+   db_price=0.780 ask=0.790 -> limit=0.790
+   BUY size=15.96 @ 0.790 = $12.61 | ev=+0.031
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 12:00 ===
+latest_run: 2026-07-18T12:00:22
+approved rows: 1
+[TICK_BUMP] 4979463683594416653119596600223831255993139685784558939824373029914084481278 spread=0.040 limit 0.780->0.790 (ask=0.810)
+plans: 1 | skips: 0
+execute: true
+
+#1 Vladyslav Orlov | TENNIS/stable | ITF Kramsach: Vladyslav Orlov vs L
+   db_price=0.785 ask=0.810 -> limit=0.790
+   BUY size=13.68 @ 0.790 = $10.81 | ev=+0.026
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 13:00 ===
+latest_run: 2026-07-18T13:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 14:00 ===
+latest_run: 2026-07-18T14:00:23
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 15:00 ===
+latest_run: 2026-07-18T15:00:25
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 16:00 ===
+latest_run: 2026-07-18T16:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 17:00 ===
+latest_run: 2026-07-18T17:00:22
+approved rows: 1
+[TICK_BUMP] 31109837071345049226686072896807870234660435516481012737361060468780335604552 spread=0.020 limit 0.590->0.600 (ask=0.600)
+plans: 1 | skips: 0
+execute: true
+
+#1 Oleksii Krutykh | TENNIS/mid | ITF Uslar: Tomasz Berkieta vs Olek
+   db_price=0.590 ask=0.600 -> limit=0.600
+   BUY size=17.09 @ 0.600 = $10.26 | ev=+0.064
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc103d86bc3b03ede7260b7bd9816a5124ef87aeb4f7c81e325cc11402f49fe2b', 'takingAmount': '17.09', 'makingAmount': '10.254', 'status': 'matched', 'transactionsHashes': ['0xe8eb7f6060ef36f03dec42a6b82fb336c064b1ef8309aa9b6a5815944c7c15ae'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 18:00 ===
+latest_run: 2026-07-18T18:00:16
+approved rows: 1
+[TICK_BUMP] 31109837071345049226686072896807870234660435516481012737361060468780335604552 spread=0.040 limit 0.590->0.600 (ask=0.610)
+plans: 1 | skips: 0
+execute: true
+
+#1 Oleksii Krutykh | TENNIS/mid | ITF Uslar: Tomasz Berkieta vs Olek
+   db_price=0.590 ask=0.610 -> limit=0.600
+   BUY size=17.09 @ 0.600 = $10.26 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 19:00 ===
+latest_run: 2026-07-18T19:00:21
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Vilius Gaubas | TENNIS/mid | Estoril Open, Qualification: Viliu
+   db_price=0.500 ask=0.501 -> limit=0.500
+   BUY size=18.61 @ 0.500 = $9.30 | ev=+0.070
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6a93eaaa3dc1e77e50ca74fc679775462cc5d02eba1c18aa69dc249fe5f1ca1e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 20:00 ===
+latest_run: 2026-07-18T20:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 21:00 ===
+latest_run: 2026-07-18T21:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 22:00 ===
+latest_run: 2026-07-18T22:00:17
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-18 23:00 ===
+latest_run: 2026-07-18T23:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
