@@ -242,6 +242,7 @@ def main():
         print(f"  ⚠️ 自动下单触发异常(不影响主流程): {_e7}")
     # ========== Step 7: 报警检查 (2026-05-27, 挪到下单后) ==========
     try:
+        import sys as _sys; _sys.stdout.flush()
         from alert import run_alerts
         run_alerts(pm_event_count=len(pm_events))
     except Exception as e:

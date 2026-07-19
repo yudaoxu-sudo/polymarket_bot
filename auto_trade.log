@@ -8875,3 +8875,314 @@ latest_run: 2026-07-18T23:00:20
 approved rows: 0
 plans: 0 | skips: 0
 execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 00:00 ===
+latest_run: 2026-07-19T00:00:20
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 08:00 ===
+latest_run: 2026-07-19T08:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 09:00 ===
+latest_run: 2026-07-19T09:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 10:00 ===
+latest_run: 2026-07-19T10:00:25
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 11:00 ===
+latest_run: 2026-07-19T11:00:25
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 12:00 ===
+latest_run: 2026-07-19T12:00:22
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 13:00 ===
+latest_run: 2026-07-19T13:00:21
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Alevtina Ibragimova | TENNIS/deep | Palermo: Tamara Zidansek vs Alevti
+   db_price=0.235 ask=0.380 -> limit=0.230
+   BUY size=28.2 @ 0.230 = $6.49 | ev=+0.118
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x39f9482f485065b05fedd8ddae0b3f3c34fa7fe25a2299eb5b3b0a581e0aa5ff', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Clara Burel | TENNIS/mid | Palermo: Anastasia Abbagnato vs Cl
+   db_price=0.500 ask=0.900 -> limit=0.500
+   BUY size=54.0 @ 0.500 = $27.00 | ev=+0.381
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x35ec06795375d4eb5c0ed1a4282839ed5462dd7c33753ca4df904753b59c75f2', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Elizara Yaneva | TENNIS/deep | Palermo: Federica Urgesi vs Elizar
+   db_price=0.375 ask=0.700 -> limit=0.380
+   BUY size=31.58 @ 0.380 = $12.00 | ev=+0.307
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xde43cc95dc7dee77591c94a284dd0ba61b4c3560d26685258e3574742c2b281f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Erika Andreeva | TENNIS/deep | Palermo: Lina Gjorcheska vs Erika 
+   db_price=0.335 ask=0.580 -> limit=0.340
+   BUY size=35.29 @ 0.340 = $12.00 | ev=+0.241
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x601dd431551f7e13b2fbc585cad0eef7e8da95abbe0c1e0e813fb1ea4c9c00cd', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Deborah Chiesa | TENNIS/mid | Palermo: Yasmine Kabbaj vs Deborah
+   db_price=0.530 ask=0.780 -> limit=0.530
+   BUY size=47.12 @ 0.530 = $24.97 | ev=+0.178
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf38ec501d0f371ce52311a40efb72d59a69d85bdccc00d7964734e48e3103f9d', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 14:00 ===
+latest_run: 2026-07-19T14:00:26
+approved rows: 5
+plans: 5 | skips: 0
+execute: true
+
+#1 Francesca Jones | TENNIS/mid | Palermo: Francesca Jones vs Darya 
+   db_price=0.440 ask=0.790 -> limit=0.440
+   BUY size=61.36 @ 0.440 = $27.00 | ev=+0.253
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x66a28a71e96ca6dae59e69d3eb29cba09edb724513400dbebdb24850ec6180d1', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Alice Rame | TENNIS/deep | Palermo: Alice Rame vs Anastasia T
+   db_price=0.380 ask=0.540 -> limit=0.380
+   BUY size=17.83 @ 0.380 = $6.77 | ev=+0.100
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x285a31ef823c022c820540bec6d5319c5ebdaa35f1173008e3539863bab7ccc5', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Clara Burel | TENNIS/stable | Palermo: Anastasia Abbagnato vs Cl
+   db_price=0.765 ask=0.940 -> limit=0.760
+   BUY size=39.47 @ 0.760 = $30.00 | ev=+0.116
+   (已下过此标的, 跳过不重复)
+
+#4 Elizara Yaneva | TENNIS/mid | Palermo: Federica Urgesi vs Elizar
+   db_price=0.565 ask=0.710 -> limit=0.560
+   BUY size=31.58 @ 0.560 = $17.68 | ev=+0.117
+   (已下过此标的, 跳过不重复)
+
+#5 Ane Mintegi Del Olmo | TENNIS/mid | Palermo: Ekaterine Gorgodze vs Ane
+   db_price=0.405 ask=0.520 -> limit=0.400
+   BUY size=20.8 @ 0.400 = $8.32 | ev=+0.075
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x187e66e3169152bdfb9aa2c1477a36eb210c81467bafcf6d62cf6c5a7cca966c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 15:00 ===
+latest_run: 2026-07-19T15:00:23
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Clara Burel | TENNIS/stable | Palermo: Anastasia Abbagnato vs Cl
+   db_price=0.785 ask=0.930 -> limit=0.780
+   BUY size=38.46 @ 0.780 = $30.00 | ev=+0.102
+   (已下过此标的, 跳过不重复)
+
+#2 Elizara Yaneva | TENNIS/stable | Palermo: Federica Urgesi vs Elizar
+   db_price=0.630 ask=0.710 -> limit=0.630
+   BUY size=19.91 @ 0.630 = $12.54 | ev=+0.052
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 16:00 ===
+latest_run: 2026-07-19T16:00:27
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Elizara Yaneva | TENNIS/stable | Palermo: Federica Urgesi vs Elizar
+   db_price=0.650 ask=0.700 -> limit=0.650
+   BUY size=12.48 @ 0.650 = $8.12 | ev=+0.032
+   (已下过此标的, 跳过不重复)
+
+#2 Lucia Bronzetti | TENNIS/mid | Palermo: Ilary Pistola vs Lucia Br
+   db_price=0.585 ask=0.960 -> limit=0.580
+   BUY size=46.55 @ 0.580 = $27.00 | ev=+0.309
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x50f9e5abd77693b4e8499bdda4e161bdb1782842e6b5618df313ce028e94e255', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 16:10 ===
+latest_run: 2026-07-19T16:10:51
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Elizara Yaneva | TENNIS/stable | Palermo: Federica Urgesi vs Elizar
+   db_price=0.655 ask=0.700 -> limit=0.660
+   BUY size=10.5 @ 0.660 = $6.93 | ev=+0.027
+   (已下过此标的, 跳过不重复)
+
+#2 Erika Andreeva | TENNIS/mid | Palermo: Lina Gjorcheska vs Erika 
+   db_price=0.515 ask=0.580 -> limit=0.520
+   BUY size=16.07 @ 0.520 = $8.36 | ev=+0.061
+   (已下过此标的, 跳过不重复)
+
+#3 Lucia Bronzetti | TENNIS/stable | Palermo: Ilary Pistola vs Lucia Br
+   db_price=0.770 ask=0.960 -> limit=0.770
+   BUY size=38.96 @ 0.770 = $30.00 | ev=+0.124
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 17:00 ===
+latest_run: 2026-07-19T17:00:21
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 17:08 ===
+latest_run: 2026-07-19T17:08:07
+approved rows: 0
+plans: 0 | skips: 0
+execute: true
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 18:00 ===
+latest_run: 2026-07-19T18:00:23
+approved rows: 1
+plans: 1 | skips: 0
+execute: true
+
+#1 Lucia Bronzetti | TENNIS/stable | Palermo: Ilary Pistola vs Lucia Br
+   db_price=0.810 ask=0.960 -> limit=0.810
+   BUY size=35.54 @ 0.810 = $28.79 | ev=+0.061
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 19:00 ===
+latest_run: 2026-07-19T19:00:24
+approved rows: 2
+plans: 2 | skips: 0
+execute: true
+
+#1 Elizara Yaneva | TENNIS/mid | Palermo: Federica Urgesi vs Elizar
+   db_price=0.550 ask=0.690 -> limit=0.550
+   BUY size=35.08 @ 0.550 = $19.30 | ev=+0.132
+   (已下过此标的, 跳过不重复)
+
+#2 Deborah Chiesa | TENNIS/stable | Palermo: Yasmine Kabbaj vs Deborah
+   db_price=0.670 ask=0.760 -> limit=0.670
+   BUY size=15.41 @ 0.670 = $10.32 | ev=+0.038
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 20:00 ===
+latest_run: 2026-07-19T20:00:19
+approved rows: 1
+[TICK_BUMP] 87192323625968573431660298915388280428415317769863655452466631868978737268168 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 1 | skips: 0
+execute: true
+
+#1 Alina Korneeva | TENNIS/mid | Livesport Prague Open: Polina Kude
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=37.04 @ 0.510 = $18.89 | ev=+0.142
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb6aaa6a3d3d68a51c783fe9ca0f5afd81c356d48110db5aaba441da3ce9a3420', 'takingAmount': '37.04', 'makingAmount': '18.8904', 'status': 'matched', 'transactionsHashes': ['0x4d87aa9c131b676739db5acb73669c3da603448f37aa33c8a96baa2599654665'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 21:00 ===
+latest_run: 2026-07-19T21:00:23
+approved rows: 5
+[TICK_BUMP] 87192323625968573431660298915388280428415317769863655452466631868978737268168 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 5 | skips: 0
+execute: true
+
+#1 Tom Gentzsch | TENNIS/deep | Tampere: Dali Blanch vs Tom Gentzs
+   db_price=0.395 ask=0.619 -> limit=0.395
+   BUY size=28.81 @ 0.395 = $11.38 | ev=+0.164
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa9f046bf17681d06e0310485ddf6829091bd18291e7283bc3c0e0eea85e4fa0c', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Alejo Sanchez Quilez | TENNIS/deep | Segovia: Antoine Ghibaudo vs Alejo
+   db_price=0.305 ask=0.500 -> limit=0.305
+   BUY size=34.67 @ 0.305 = $10.58 | ev=+0.175
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x9d22a0c657281e873707890eed42b74122ff58a99d808ad31e9588850e6efd8f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Oliver Crawford | TENNIS/stable | Segovia: Alex Marti Pujolras vs Ol
+   db_price=0.645 ask=0.580 -> limit=0.580
+   BUY size=51.72 @ 0.580 = $30.00 | ev=+0.190
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc7aec2329a9ef73ee607a1a1d30cd66c4d7f45370e04892ba238c81ac807d927', 'takingAmount': '1.82', 'makingAmount': '1.0556', 'status': 'matched', 'transactionsHashes': ['0xf61c29b6413c90e2c5c6a5a7dbab6290e40fa70cb35f387a14b4af9b808dff69'], 'success': True}
+
+#4 Juan Pablo Ficovich | TENNIS/deep | Segovia: Mert Alkaya vs Juan Pablo
+   db_price=0.340 ask=0.460 -> limit=0.340
+   BUY size=26.2 @ 0.340 = $8.91 | ev=+0.140
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd25c315191a0474483bd311ccf50f4cd9d91ee3246f03b43e7529b6aefb943bb', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Alina Korneeva | TENNIS/mid | Livesport Prague Open: Polina Kude
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=41.0 @ 0.510 = $20.91 | ev=+0.157
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 22:00 ===
+latest_run: 2026-07-19T22:00:25
+approved rows: 8
+plans: 8 | skips: 0
+execute: true
+
+#1 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.665 ask=0.800 -> limit=0.665
+   BUY size=22.98 @ 0.665 = $15.28 | ev=+0.057
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa3fc0a0baa9abb0581be8ab7edb31c9bb476f73e641e6539cf58b26544bac5c0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Zsombor Piros | TENNIS/stable | Zug: Zsombor Piros vs Stefano Napo
+   db_price=0.675 ask=0.859 -> limit=0.675
+   BUY size=11.46 @ 0.675 = $7.74 | ev=+0.028
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x54236292c7073272d3e3ccbe0e21f67681de08e7e039a5c98659ea6c7cec664b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Buvaysar Gadamauri | TENNIS/deep | Zug: Buvaysar Gadamauri vs Alvaro 
+   db_price=0.386 ask=0.480 -> limit=0.386
+   BUY size=14.97 @ 0.386 = $5.78 | ev=+0.084
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xc04bb3198b84614943dfc3213e37cee72cc32a601e53a74abfb337759490d415', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Chris Rodesch | TENNIS/mid | Segovia: Chris Rodesch vs Matteo M
+   db_price=0.615 ask=0.699 -> limit=0.615
+   BUY size=20.8 @ 0.615 = $12.79 | ev=+0.075
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe8944dd560491811a98c6db31354421fe5277d46c22cca0374689fdb955a0916', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Oliver Crawford | TENNIS/stable | Segovia: Alex Marti Pujolras vs Ol
+   db_price=0.765 ask=0.860 -> limit=0.760
+   BUY size=16.12 @ 0.760 = $12.25 | ev=+0.032
+   (已下过此标的, 跳过不重复)
+
+#6 Francesca Jones | TENNIS/stable | Palermo: Francesca Jones vs Darya 
+   db_price=0.645 ask=0.730 -> limit=0.640
+   BUY size=18.89 @ 0.640 = $12.09 | ev=+0.048
+   (已下过此标的, 跳过不重复)
+
+#7 Alessandra Mazzola | TENNIS/stable | Palermo: Alessandra Mazzola vs Dal
+   db_price=0.620 ask=0.680 -> limit=0.620
+   BUY size=10.79 @ 0.620 = $6.69 | ev=+0.028
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xa5184342be09040a8976385668ee81fb2d9361a1f3db1c79e422d9ccfda81d20', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#8 Lloyd Harris | TENNIS/mid | Bloomfield Hills: Moez Echargui vs
+   db_price=0.610 ask=0.700 -> limit=0.610
+   BUY size=22.09 @ 0.610 = $13.47 | ev=+0.080
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x6ef4667534c266fe1b1ecd2d866fbf2bf1b8e20ee400b8f64b22ad2bdb7c3d58', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-19 23:00 ===
+latest_run: 2026-07-19T23:00:18
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Diego Dedura-Palomero | TENNIS/stable | Tampere: Nicolas Kicker vs Diego D
+   db_price=0.625 ask=0.710 -> limit=0.620
+   BUY size=10.87 @ 0.620 = $6.74 | ev=+0.028
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x5b67b1a64430dd07c68a34a1035c073677ccb140bee3a8c191a9eb32aa888f2f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Francesca Jones | TENNIS/stable | Palermo: Francesca Jones vs Darya 
+   db_price=0.645 ask=0.730 -> limit=0.640
+   BUY size=18.89 @ 0.640 = $12.09 | ev=+0.048
+   (已下过此标的, 跳过不重复)
+
+#3 Rio Noguchi | TENNIS/mid | Winnipeg: Rio Noguchi vs Braden Sh
+   db_price=0.401 ask=0.690 -> limit=0.400
+   BUY size=21.88 @ 0.400 = $8.75 | ev=+0.079
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x17c5ab339d9d93647371406479cd50b6160a8678b1e6da4494baeb80ade7e2ac', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Keegan Rice | TENNIS/mid | Winnipeg: Nicolas Arseneault vs Ke
+   db_price=0.490 ask=0.720 -> limit=0.490
+   BUY size=30.37 @ 0.490 = $14.88 | ev=+0.115
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd7d1b81703b2d54310ea4d355c2f70ef90323a82fb8c62710466fda1f7c56e20', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Charles Broom | TENNIS/deep | Winnipeg: Murphy Cassone vs Charle
+   db_price=0.275 ask=0.480 -> limit=0.280
+   BUY size=24.0 @ 0.280 = $6.72 | ev=+0.116
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe3b7f8706d141045b0851b7907ebfcb257063a23cf26e112ff0d56f203869bf0', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Oliver Crawford | TENNIS/stable | Segovia: Alex Marti Pujolras vs Ol
+   db_price=0.750 ask=0.850 -> limit=0.750
+   BUY size=22.56 @ 0.750 = $16.92 | ev=+0.047
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
