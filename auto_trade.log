@@ -9186,3 +9186,492 @@ execute: true
    (已下过此标的, 跳过不重复)
 
 ✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 00:00 ===
+latest_run: 2026-07-20T00:00:24
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Francesca Jones | TENNIS/stable | Palermo: Francesca Jones vs Darya 
+   db_price=0.655 ask=0.730 -> limit=0.660
+   BUY size=14.9 @ 0.660 = $9.83 | ev=+0.038
+   (已下过此标的, 跳过不重复)
+
+#2 Braden Shick | TENNIS/mid | Winnipeg: Rio Noguchi vs Braden Sh
+   db_price=0.418 ask=0.543 -> limit=0.418
+   BUY size=16.7 @ 0.418 = $6.98 | ev=+0.061
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2f56227932334a5d8428e73a91cbd0f5d33a625275f39ba3a10314929bb32c9b', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Andre Ilagan | TENNIS/deep | Winnipeg: Yosuke Watanuki vs Andre
+   db_price=0.280 ask=0.450 -> limit=0.280
+   BUY size=18.04 @ 0.280 = $5.05 | ev=+0.087
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x4639be98911f857664de4e4f8368daa47dc4918952b86d5be96792802d0df107', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Oliver Crawford | TENNIS/stable | Segovia: Alex Marti Pujolras vs Ol
+   db_price=0.705 ask=0.790 -> limit=0.700
+   BUY size=42.86 @ 0.700 = $30.00 | ev=+0.130
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 08:00 ===
+latest_run: 2026-07-20T08:00:17
+approved rows: 6
+[TICK_BUMP] 95201775913495737938955039272077568745676371885110398446877148915829829497044 spread=0.040 limit 0.641->0.642 (ask=0.661)
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.010 limit 0.620->0.630 (ask=0.630)
+plans: 6 | skips: 0
+execute: true
+
+#1 Tomas Barrios | TENNIS/deep | Zug: Dylan Dietrich vs Tomas Barri
+   db_price=0.375 ask=0.490 -> limit=0.380
+   BUY size=18.57 @ 0.380 = $7.06 | ev=+0.105
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x2b102fb886e46481285b2cc6dde8e4fb292de6d9ca95fc39ea95a546e4561c7f', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Chris Rodesch | TENNIS/stable | Segovia: Chris Rodesch vs Matteo M
+   db_price=0.641 ask=0.661 -> limit=0.642
+   BUY size=18.98 @ 0.642 = $12.19 | ev=+0.049
+   (已下过此标的, 跳过不重复)
+
+#3 Paula Badosa | TENNIS/stable | Hamburg European Open: Katarzyna K
+   db_price=0.625 ask=0.630 -> limit=0.630
+   BUY size=47.62 @ 0.630 = $30.00 | ev=+0.135
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x907298f49fa2e83086f728ee77b8fb8f2a7516973a023cffb6d997a3f329a51c', 'takingAmount': '22.23', 'makingAmount': '14.0049', 'status': 'matched', 'transactionsHashes': ['0x92731e6ff14de9a8d6d12c9bb0ab1f62a4b1282ea7544392b1ba09ae25deee75'], 'success': True}
+
+#4 Borna Gojo | TENNIS/deep | Bloomfield Hills: Yunchaokete Bu v
+   db_price=0.306 ask=0.398 -> limit=0.306
+   BUY size=19.01 @ 0.306 = $5.82 | ev=+0.096
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3ac1476cd4afb2aa8f33f0ee086a9607d8f1e5d27977dfcdeb48d0cd3c16bd0e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Jacob Fearnley | TENNIS/stable | Bloomfield Hills: Jacob Fearnley v
+   db_price=0.655 ask=0.740 -> limit=0.655
+   BUY size=13.78 @ 0.655 = $9.03 | ev=+0.035
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x3c741f0a5e8390880ca321adc3e966a38a5f172ab4f94f7f6b27fd00c0e94962', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Coleman Wong | TENNIS/mid | Bloomfield Hills: Spencer Johnson 
+   db_price=0.495 ask=0.500 -> limit=0.500
+   BUY size=19.34 @ 0.500 = $9.67 | ev=+0.074
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xb211ea8273dcb909c1f266fdb9ac817f30d24449ae9b01ba5fe51f042929ff79', 'takingAmount': '0.84', 'makingAmount': '0.42', 'status': 'matched', 'transactionsHashes': ['0x3e717ba1f7fe84c3143709ebb2a33f6137e800884d50cae64edc00c5587257f4'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 09:00 ===
+latest_run: 2026-07-20T09:00:24
+approved rows: 4
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.010 limit 0.620->0.630 (ask=0.630)
+plans: 4 | skips: 0
+execute: true
+
+#1 Chris Rodesch | TENNIS/mid | Segovia: Chris Rodesch vs Matteo M
+   db_price=0.592 ask=0.777 -> limit=0.592
+   BUY size=26.78 @ 0.592 = $15.85 | ev=+0.098
+   (已下过此标的, 跳过不重复)
+
+#2 Paula Badosa | TENNIS/stable | Hamburg European Open: Katarzyna K
+   db_price=0.625 ask=0.630 -> limit=0.630
+   BUY size=47.62 @ 0.630 = $30.00 | ev=+0.135
+   (已下过此标的, 跳过不重复)
+
+#3 Daniel Merida Aguilar | TENNIS/mid | Estoril Open: Daniel Merida Aguila
+   db_price=0.595 ask=0.710 -> limit=0.590
+   BUY size=25.7 @ 0.590 = $15.17 | ev=+0.093
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x62d993baed1713a07f4ce76e6cbcb0f396879d8ff7dc6508710654e56b8c0cb9', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#4 Jacob Fearnley | TENNIS/stable | Bloomfield Hills: Jacob Fearnley v
+   db_price=0.660 ask=0.750 -> limit=0.660
+   BUY size=11.87 @ 0.660 = $7.84 | ev=+0.030
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 10:00 ===
+latest_run: 2026-07-20T10:00:23
+approved rows: 5
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.020 limit 0.610->0.620 (ask=0.620)
+plans: 5 | skips: 0
+execute: true
+
+#1 Adam Walton | TENNIS/stable | Bloomfield Hills: Blaise Bicknell 
+   db_price=0.795 ask=0.830 -> limit=0.800
+   BUY size=15.2 @ 0.800 = $12.16 | ev=+0.028
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf5a0d401c80c0b7a9066b29a90577b699a53c4f7e084e71ceccf577b87ee1167', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Chris Rodesch | TENNIS/mid | Segovia: Chris Rodesch vs Matteo M
+   db_price=0.619 ask=0.770 -> limit=0.619
+   BUY size=19.76 @ 0.619 = $12.23 | ev=+0.071
+   (已下过此标的, 跳过不重复)
+
+#3 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.610 ask=0.620 -> limit=0.620
+   BUY size=40.99 @ 0.620 = $25.42 | ev=+0.150
+   (已下过此标的, 跳过不重复)
+
+#4 Anastasia Tikhonova | TENNIS/mid | Palermo: Alice Rame vs Anastasia T
+   db_price=0.405 ask=0.410 -> limit=0.400
+   BUY size=20.8 @ 0.400 = $8.32 | ev=+0.075
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x160d28ef90486472ad8b5c3e2ab667bd7225c382bd218ec721c64b3daf0294d5', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#5 Daniel Merida Aguilar | TENNIS/stable | Estoril Open: Daniel Merida Aguila
+   db_price=0.660 ask=0.730 -> limit=0.660
+   BUY size=11.25 @ 0.660 = $7.43 | ev=+0.028
+   (已下过此标的, 跳过不重复)
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 11:00 ===
+latest_run: 2026-07-20T11:00:23
+approved rows: 3
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.020 limit 0.590->0.600 (ask=0.610)
+plans: 3 | skips: 0
+execute: true
+
+#1 Chris Rodesch | TENNIS/stable | Segovia: Chris Rodesch vs Matteo M
+   db_price=0.633 ask=0.774 -> limit=0.633
+   BUY size=21.93 @ 0.633 = $13.88 | ev=+0.057
+   (已下过此标的, 跳过不重复)
+
+#2 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.590 ask=0.610 -> limit=0.600
+   BUY size=45.0 @ 0.600 = $27.00 | ev=+0.170
+   (已下过此标的, 跳过不重复)
+
+#3 Anastasia Tikhonova | TENNIS/mid | Palermo: Alice Rame vs Anastasia T
+   db_price=0.405 ask=0.410 -> limit=0.400
+   BUY size=20.8 @ 0.400 = $8.32 | ev=+0.075
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 12:00 ===
+latest_run: 2026-07-20T12:00:20
+approved rows: 2
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.010 limit 0.590->0.600 (ask=0.600)
+plans: 2 | skips: 0
+execute: true
+
+#1 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.595 ask=0.600 -> limit=0.600
+   BUY size=44.86 @ 0.600 = $26.92 | ev=+0.165
+   (已下过此标的, 跳过不重复)
+
+#2 Anastasia Tikhonova | TENNIS/mid | Palermo: Alice Rame vs Anastasia T
+   db_price=0.405 ask=0.410 -> limit=0.400
+   BUY size=20.8 @ 0.400 = $8.32 | ev=+0.075
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 13:00 ===
+latest_run: 2026-07-20T13:00:19
+approved rows: 5
+plans: 4 | skips: 1
+execute: true
+
+#1 Nicolas Kicker | TENNIS/deep | Tampere: Nicolas Kicker vs Diego D
+   db_price=0.225 ask=0.360 -> limit=0.220
+   BUY size=22.75 @ 0.220 = $5.00 | ev=+0.092
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xfcfcdedbeba8e82fc6e8c25aa452afdd9418f1829d2a5ec93d91231605b5fcae', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.684 ask=0.822 -> limit=0.684
+   BUY size=19.15 @ 0.684 = $13.10 | ev=+0.046
+   (已下过此标的, 跳过不重复)
+
+#3 Tomas Barrios | TENNIS/deep | Zug: Dylan Dietrich vs Tomas Barri
+   db_price=0.375 ask=0.490 -> limit=0.380
+   BUY size=18.57 @ 0.380 = $7.06 | ev=+0.105
+   (已下过此标的, 跳过不重复)
+
+#4 Antoine Ghibaudo | TENNIS/mid | Segovia: Antoine Ghibaudo vs Alejo
+   db_price=0.405 ask=0.520 -> limit=0.405
+   BUY size=20.54 @ 0.405 = $8.32 | ev=+0.075
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x7c3a34273054a26917d994b1b7ecf0affa73dfc10a4535f59be4226b448480f1', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+
+=== SKIPS ===
+- Eero Vasa: amount $4.37 < min $5.0
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 14:00 ===
+latest_run: 2026-07-20T14:00:20
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.684 ask=0.819 -> limit=0.684
+   BUY size=18.98 @ 0.684 = $12.98 | ev=+0.045
+   (已下过此标的, 跳过不重复)
+
+#2 Tomas Barrios | TENNIS/deep | Zug: Dylan Dietrich vs Tomas Barri
+   db_price=0.375 ask=0.490 -> limit=0.380
+   BUY size=18.57 @ 0.380 = $7.06 | ev=+0.105
+   (已下过此标的, 跳过不重复)
+
+#3 Coleman Wong | TENNIS/deep | Bloomfield Hills: Spencer Johnson 
+   db_price=0.390 ask=0.480 -> limit=0.390
+   BUY size=15.89 @ 0.390 = $6.20 | ev=+0.090
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 15:00 ===
+latest_run: 2026-07-20T15:00:26
+approved rows: 4
+plans: 4 | skips: 0
+execute: true
+
+#1 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.669 ask=0.809 -> limit=0.670
+   BUY size=24.59 @ 0.670 = $16.48 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+
+#2 Tomas Barrios | TENNIS/deep | Zug: Dylan Dietrich vs Tomas Barri
+   db_price=0.375 ask=0.490 -> limit=0.380
+   BUY size=18.57 @ 0.380 = $7.06 | ev=+0.105
+   (已下过此标的, 跳过不重复)
+
+#3 Chris Rodesch | TENNIS/stable | Segovia: Chris Rodesch vs Matteo M
+   db_price=0.626 ask=0.700 -> limit=0.626
+   BUY size=24.45 @ 0.626 = $15.31 | ev=+0.064
+   (已下过此标的, 跳过不重复)
+
+#4 Coleman Wong | TENNIS/mid | Bloomfield Hills: Spencer Johnson 
+   db_price=0.410 ask=0.480 -> limit=0.410
+   BUY size=19.1 @ 0.410 = $7.83 | ev=+0.070
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 16:00 ===
+latest_run: 2026-07-20T16:00:19
+approved rows: 3
+plans: 3 | skips: 0
+execute: true
+
+#1 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.679 ask=0.829 -> limit=0.680
+   BUY size=20.85 @ 0.680 = $14.18 | ev=+0.050
+   (已下过此标的, 跳过不重复)
+
+#2 Tomas Barrios | TENNIS/deep | Zug: Dylan Dietrich vs Tomas Barri
+   db_price=0.375 ask=0.490 -> limit=0.380
+   BUY size=18.57 @ 0.380 = $7.06 | ev=+0.105
+   (已下过此标的, 跳过不重复)
+
+#3 Chris Rodesch | TENNIS/stable | Segovia: Chris Rodesch vs Matteo M
+   db_price=0.638 ask=0.779 -> limit=0.638
+   BUY size=19.94 @ 0.638 = $12.72 | ev=+0.051
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 17:00 ===
+latest_run: 2026-07-20T17:00:20
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Pablo Llamas Ruiz | TENNIS/mid | Bloomfield Hills: Alexis Galarneau
+   db_price=0.475 ask=0.476 -> limit=0.475
+   BUY size=16.69 @ 0.475 = $7.93 | ev=+0.063
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xcce461ee57932204a453d08ac110ce35eda60911b3091fd1ff13dcc3de8dbe30', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Franco Roncadelli | TENNIS/stable | Tampere: Oskari Paldanius vs Franc
+   db_price=0.675 ask=0.750 -> limit=0.680
+   BUY size=11.57 @ 0.680 = $7.87 | ev=+0.028
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x1ae31b5ba3e3d2bdfd5ddf346eed9620e6a87fa3a835c2d64760e548049f177a', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#3 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.669 ask=0.810 -> limit=0.669
+   BUY size=24.79 @ 0.669 = $16.59 | ev=+0.061
+   (已下过此标的, 跳过不重复)
+
+#4 Tomas Barrios | TENNIS/deep | Zug: Dylan Dietrich vs Tomas Barri
+   db_price=0.310 ask=0.500 -> limit=0.310
+   BUY size=33.38 @ 0.310 = $10.35 | ev=+0.170
+   (已下过此标的, 跳过不重复)
+
+#5 Florent Bax | TENNIS/deep | Segovia: Dan Added vs Florent Bax
+   db_price=0.310 ask=0.450 -> limit=0.310
+   BUY size=21.89 @ 0.310 = $6.79 | ev=+0.111
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x30c66d7143cfe20ccbcfab36e0f4808f7703aa8911101b1bced514442470d690', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Fajing Sun | TENNIS/deep | Winnipeg: Fajing Sun vs Mees Rottg
+   db_price=0.320 ask=0.520 -> limit=0.320
+   BUY size=15.94 @ 0.320 = $5.10 | ev=+0.083
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xe39e299f46503ff90eb4bf95b51ec904cb388578ccb63af5a8a0a482b45a4aed', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 18:00 ===
+latest_run: 2026-07-20T18:00:21
+approved rows: 6
+plans: 6 | skips: 0
+execute: true
+
+#1 Kimmer Coppejans | TENNIS/mid | Zug: Cezar Cretu vs Kimmer Coppeja
+   db_price=0.509 ask=0.510 -> limit=0.509
+   BUY size=27.32 @ 0.509 = $13.91 | ev=+0.103
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x730fdf856cde1c78d8711e17664ec981929d42609479b4b03a19b0a8a0405688', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#2 Pablo Llamas Ruiz | TENNIS/mid | Bloomfield Hills: Alexis Galarneau
+   db_price=0.476 ask=0.477 -> limit=0.476
+   BUY size=16.42 @ 0.476 = $7.82 | ev=+0.062
+   (已下过此标的, 跳过不重复)
+
+#3 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.670 ask=0.780 -> limit=0.670
+   BUY size=24.42 @ 0.670 = $16.36 | ev=+0.060
+   (已下过此标的, 跳过不重复)
+
+#4 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.515 ask=0.520 -> limit=0.520
+   BUY size=31.75 @ 0.520 = $16.51 | ev=+0.121
+   (已下过此标的, 跳过不重复)
+
+#5 Shintaro Mochizuki | TENNIS/stable | Winnipeg: Shintaro Mochizuki vs Ph
+   db_price=0.675 ask=0.830 -> limit=0.675
+   BUY size=22.56 @ 0.675 = $15.23 | ev=+0.055
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xd7ff7a53cd01d019dffb3e5d8d3a284819d01c9263d67122e12c9b37e487db90', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+#6 Justin Boulais | TENNIS/deep | Winnipeg: Justin Boulais vs Johann
+   db_price=0.265 ask=0.419 -> limit=0.264
+   BUY size=23.32 @ 0.264 = $6.16 | ev=+0.108
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xbb8a6d7d7048f47596e2f183caea1d5293d056d6d4ee2f22c096855fe05a811e', 'takingAmount': '', 'makingAmount': '', 'status': 'live', 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 19:00 ===
+latest_run: 2026-07-20T19:00:21
+approved rows: 5
+[TICK_BUMP] 85186323267712525545833601135293463226157654708764129498133374114157629426383 spread=0.010 limit 0.500->0.510 (ask=0.510)
+plans: 5 | skips: 0
+execute: true
+
+#1 Kimmer Coppejans | TENNIS/mid | Zug: Cezar Cretu vs Kimmer Coppeja
+   db_price=0.507 ask=0.508 -> limit=0.507
+   BUY size=27.85 @ 0.507 = $14.12 | ev=+0.105
+   (已下过此标的, 跳过不重复)
+
+#2 Pablo Llamas Ruiz | TENNIS/mid | Bloomfield Hills: Alexis Galarneau
+   db_price=0.462 ask=0.464 -> limit=0.462
+   BUY size=20.43 @ 0.462 = $9.44 | ev=+0.077
+   (已下过此标的, 跳过不重复)
+
+#3 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.680 ask=0.760 -> limit=0.680
+   BUY size=20.68 @ 0.680 = $14.06 | ev=+0.050
+   (已下过此标的, 跳过不重复)
+
+#4 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.545 ask=0.540 -> limit=0.540
+   BUY size=24.53 @ 0.540 = $13.25 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+
+#5 Tereza Valentova | TENNIS/mid | Livesport Prague Open: Eva Lys vs 
+   db_price=0.505 ask=0.510 -> limit=0.510
+   BUY size=44.44 @ 0.510 = $22.67 | ev=+0.170
+   >>> 已提交: {'errorMsg': '', 'orderID': '0xf910e1e6307879fd3ffcd9f2c3c4e3ce894963c04d92994a4cc5c58b5eebb4aa', 'takingAmount': '44.44', 'makingAmount': '22.6644', 'status': 'matched', 'transactionsHashes': ['0x013e0e895a73eaba09acbd4007b7de32cdf83ad86d334f7688e5b259afc07a7f'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 20:00 ===
+latest_run: 2026-07-20T20:00:17
+approved rows: 4
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.010 limit 0.540->0.550 (ask=0.550)
+plans: 4 | skips: 0
+execute: true
+
+#1 Kimmer Coppejans | TENNIS/mid | Zug: Cezar Cretu vs Kimmer Coppeja
+   db_price=0.503 ask=0.504 -> limit=0.503
+   BUY size=28.9 @ 0.503 = $14.54 | ev=+0.109
+   (已下过此标的, 跳过不重复)
+
+#2 Pablo Llamas Ruiz | TENNIS/mid | Bloomfield Hills: Alexis Galarneau
+   db_price=0.459 ask=0.463 -> limit=0.458
+   BUY size=21.29 @ 0.458 = $9.75 | ev=+0.080
+   (已下过此标的, 跳过不重复)
+
+#3 Otto Virtanen | TENNIS/stable | Tampere: Pedro Boscardin Dias vs O
+   db_price=0.695 ask=0.779 -> limit=0.694
+   BUY size=15.07 @ 0.694 = $10.46 | ev=+0.035
+   (已下过此标的, 跳过不重复)
+
+#4 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.545 ask=0.550 -> limit=0.550
+   BUY size=24.09 @ 0.550 = $13.25 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 21:00 ===
+latest_run: 2026-07-20T21:00:18
+approved rows: 4
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.010 limit 0.540->0.550 (ask=0.550)
+[TICK_BUMP] 27551207207310823773197720293186588415863163878356125185399278998991287533682 spread=0.020 limit 0.320->0.330 (ask=0.330)
+plans: 4 | skips: 0
+execute: true
+
+#1 Kimmer Coppejans | TENNIS/mid | Zug: Cezar Cretu vs Kimmer Coppeja
+   db_price=0.503 ask=0.504 -> limit=0.503
+   BUY size=28.9 @ 0.503 = $14.54 | ev=+0.109
+   (已下过此标的, 跳过不重复)
+
+#2 Pablo Llamas Ruiz | TENNIS/mid | Bloomfield Hills: Alexis Galarneau
+   db_price=0.456 ask=0.458 -> limit=0.456
+   BUY size=22.07 @ 0.456 = $10.06 | ev=+0.083
+   (已下过此标的, 跳过不重复)
+
+#3 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.545 ask=0.550 -> limit=0.550
+   BUY size=24.09 @ 0.550 = $13.25 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+
+#4 Victoria Jimenez Kasintseva | TENNIS/deep | Hamburg European Open: Tamara Korp
+   db_price=0.320 ask=0.330 -> limit=0.330
+   BUY size=16.85 @ 0.330 = $5.56 | ev=+0.090
+   >>> 已提交: {'errorMsg': '', 'orderID': '0x0dfb0008f084fe949a981a0fad32936cf861b40085a0015902ccb7a9ce577494', 'takingAmount': '16.85', 'makingAmount': '5.5605', 'status': 'matched', 'transactionsHashes': ['0x824106638f6df3a1d0ee22af0c7f3bd3eb23c7a13d6dd8e58363a06635340760'], 'success': True}
+
+✓ 已推送下单通知
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 22:00 ===
+latest_run: 2026-07-20T22:00:18
+approved rows: 5
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.010 limit 0.540->0.550 (ask=0.550)
+[TICK_BUMP] 27551207207310823773197720293186588415863163878356125185399278998991287533682 spread=0.020 limit 0.320->0.330 (ask=0.330)
+plans: 5 | skips: 0
+execute: true
+
+#1 Pablo Llamas Ruiz | TENNIS/mid | Bloomfield Hills: Alexis Galarneau
+   db_price=0.450 ask=0.452 -> limit=0.450
+   BUY size=23.71 @ 0.450 = $10.67 | ev=+0.089
+   (已下过此标的, 跳过不重复)
+
+#2 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.545 ask=0.550 -> limit=0.550
+   BUY size=24.09 @ 0.550 = $13.25 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+
+#3 Victoria Jimenez Kasintseva | TENNIS/deep | Hamburg European Open: Tamara Korp
+   db_price=0.320 ask=0.330 -> limit=0.330
+   BUY size=16.85 @ 0.330 = $5.56 | ev=+0.090
+   (已下过此标的, 跳过不重复)
+
+#4 Daniel Merida Aguilar | TENNIS/stable | Estoril Open: Daniel Merida Aguila
+   db_price=0.655 ask=0.660 -> limit=0.660
+   BUY size=10.57 @ 0.660 = $6.98 | ev=+0.027
+   (已下过此标的, 跳过不重复)
+
+#5 Shintaro Mochizuki | TENNIS/stable | Winnipeg: Shintaro Mochizuki vs Ph
+   db_price=0.650 ask=0.770 -> limit=0.650
+   BUY size=31.5 @ 0.650 = $20.47 | ev=+0.079
+   (已下过此标的, 跳过不重复)
+=== AUTO TRADE [EXECUTE 真实下单] 2026-07-20 23:00 ===
+latest_run: 2026-07-20T23:00:20
+approved rows: 6
+[TICK_BUMP] 18116915018304209127222775214646157966864161657369213186630217642429842713225 spread=0.010 limit 0.540->0.550 (ask=0.550)
+plans: 6 | skips: 0
+execute: true
+
+#1 Pablo Llamas Ruiz | TENNIS/mid | Bloomfield Hills: Alexis Galarneau
+   db_price=0.450 ask=0.450 -> limit=0.450
+   BUY size=23.71 @ 0.450 = $10.67 | ev=+0.089
+   (已下过此标的, 跳过不重复)
+
+#2 Chris Rodesch | TENNIS/mid | Segovia: Chris Rodesch vs Matteo M
+   db_price=0.501 ask=0.502 -> limit=0.501
+   BUY size=49.71 @ 0.501 = $24.90 | ev=+0.188
+   (已下过此标的, 跳过不重复)
+
+#3 Paula Badosa | TENNIS/mid | Hamburg European Open: Katarzyna K
+   db_price=0.545 ask=0.550 -> limit=0.550
+   BUY size=24.09 @ 0.550 = $13.25 | ev=+0.091
+   (已下过此标的, 跳过不重复)
+
+#4 Victoria Jimenez Kasintseva | TENNIS/deep | Hamburg European Open: Tamara Korp
+   db_price=0.325 ask=0.320 -> limit=0.320
+   BUY size=16.54 @ 0.320 = $5.29 | ev=+0.085
+   (已下过此标的, 跳过不重复)
+
+#5 Daniel Merida Aguilar | TENNIS/stable | Estoril Open: Daniel Merida Aguila
+   db_price=0.655 ask=0.660 -> limit=0.660
+   BUY size=10.57 @ 0.660 = $6.98 | ev=+0.027
+   (已下过此标的, 跳过不重复)
+
+#6 Shintaro Mochizuki | TENNIS/stable | Winnipeg: Shintaro Mochizuki vs Ph
+   db_price=0.660 ask=0.770 -> limit=0.660
+   BUY size=28.07 @ 0.660 = $18.53 | ev=+0.070
+   (已下过此标的, 跳过不重复)
