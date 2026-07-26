@@ -14,6 +14,7 @@ CREDS = "/root/polymarket_bot/.clob_creds"
 HOST = "https://clob.polymarket.com"
 MIN_ORDER_USD = 5.0
 TICK_BUMP_ENABLED = True  # 窄spread(0.01<=s<0.05)让1tick实验, 一键关
+MAX_SPREAD_REAL = 0.20  # spread门: 实时spread>=此值不下真实单(影子照记), 设 99 即关闭
 
 
 def load_creds():
@@ -63,6 +64,9 @@ def build_plans(client, rows):
             spread = ask - bid
         except Exception as e:
             skips.append((row, f"no book: {type(e).__name__}")); continue
+        if spread >= MAX_SPREAD_REAL:
+            skips.append((row, "WIDE_SPREAD spread=%.3f>=%.2f tier=%s" % (spread, MAX_SPREAD_REAL, row["tier"])))
+            continue
         # A方案: maker限价 = min(推送价, ask), tick对齐
         limit = min(db_price, ask)
         if tick > 0:

@@ -1,1 +1,6 @@
 .clob_creds
+config.py
+telegram_push.py
+shadow_book.db
+*.log
+*.bak*
