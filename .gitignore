@@ -6,3 +6,6 @@ shadow_book.db
 *.bak*
 __pycache__/
 *.pyc
+derive_creds.py
+save_creds.py
+clob_check.py
