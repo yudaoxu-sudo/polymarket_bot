@@ -4,3 +4,5 @@ telegram_push.py
 shadow_book.db
 *.log
 *.bak*
+__pycache__/
+*.pyc
