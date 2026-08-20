@@ -1,0 +1,108 @@
+#!/bin/bash
+# shadow_book.db 备份。两层:
+#   L1 本地滚动压缩快照(防误删/损坏/迁移事故)
+#   L2 推到 GitHub 的孤儿分支 db-backup(防整机丢失)
+#
+# 为什么不直接 cp 库文件:库在被 cron 任务持续写入,cp 可能抓到撕裂的中间态。
+# 用 sqlite3 .backup(在线备份 API,加锁一致快照)先落一份,再从快照导出。
+#
+# 为什么用 .dump 而不是 gzip 整库:
+#   .dump|gzip = 29.5MB,gzip 整库 = 38.1MB;且 .dump 是纯 SQL 文本,
+#   不依赖 SQLite 版本/页格式,几年后照样能恢复。
+#
+# 为什么推孤儿分支而不是提交进 main:
+#   历史上就是因为把 149MB 的库提交进 main,过了 GitHub 单文件 100MB 上限,
+#   备份才被静默放弃,还留下 1GB 的 .git 死重量。
+#   孤儿分支每次强推重建,远端只保留最新一份,不累积历史。
+set -euo pipefail
+
+DB=/root/polymarket_data/shadow_book.db
+DIR=/root/polymarket_backups
+REPO=/root/polymarket_bot
+KEEP_DAILY=7
+BRANCH=db-backup
+TS=$(date +%Y%m%d_%H%M%S)
+DAY=$(date +%Y%m%d)
+
+mkdir -p "$DIR"
+SNAP="$DIR/.snap_$$.db"
+OUT="$DIR/shadow_book_${DAY}.sql.gz"
+trap 'rm -f "$SNAP" "$SNAP-wal" "$SNAP-shm"' EXIT
+
+echo "[1/5] 在线一致快照..."
+sqlite3 "$DB" ".backup '$SNAP'"
+
+echo "[2/5] 完整性校验..."
+IC=$(sqlite3 "$SNAP" "PRAGMA integrity_check;" | head -1)
+if [ "$IC" != "ok" ]; then
+  echo "  ❌ 快照完整性校验失败: $IC —— 中止,不生成备份"
+  exit 1
+fi
+echo "  ok"
+
+echo "[3/5] 导出并压缩..."
+sqlite3 "$SNAP" .dump | gzip -9 > "$OUT.tmp"
+mv "$OUT.tmp" "$OUT"
+SZ=$(du -h "$OUT" | cut -f1)
+
+echo "[4/5] 回读验证(真的能恢复吗)..."
+VDB="$DIR/.verify_$$.db"
+gzip -dc "$OUT" | sqlite3 "$VDB"
+SRC_C=$(sqlite3 "$DB"  "SELECT COUNT(*) FROM candidates;")
+DST_C=$(sqlite3 "$VDB" "SELECT COUNT(*) FROM candidates;")
+SRC_O=$(sqlite3 "$DB"  "SELECT COUNT(*) FROM auto_orders;")
+DST_O=$(sqlite3 "$VDB" "SELECT COUNT(*) FROM auto_orders;")
+SRC_F=$(sqlite3 "$DB"  "SELECT COUNT(*) FROM real_fills;")
+DST_F=$(sqlite3 "$VDB" "SELECT COUNT(*) FROM real_fills;")
+rm -f "$VDB"
+echo "  candidates  源 $SRC_C / 备份 $DST_C"
+echo "  auto_orders 源 $SRC_O / 备份 $DST_O"
+echo "  real_fills  源 $SRC_F / 备份 $DST_F"
+if [ "$DST_C" -lt "$SRC_C" ] || [ "$DST_O" -ne "$SRC_O" ] || [ "$DST_F" -ne "$SRC_F" ]; then
+  echo "  ❌ 回读行数对不上 —— 备份不可信,已保留文件供人工检查"
+  exit 1
+fi
+echo "  ✅ 可恢复,行数一致 ($SZ)"
+
+echo "[5/5] 本地滚动 + 推送远端..."
+ls -1t "$DIR"/shadow_book_*.sql.gz 2>/dev/null | tail -n +$((KEEP_DAILY+1)) | xargs -r rm -f
+echo "  本地保留 $(ls -1 "$DIR"/shadow_book_*.sql.gz 2>/dev/null | wc -l) 份,共 $(du -sh "$DIR" | cut -f1)"
+
+if [ "${1:-}" = "--local-only" ]; then
+  echo "  (--local-only,跳过远端推送)"
+  exit 0
+fi
+
+WT=$(mktemp -d)
+trap 'rm -f "$SNAP" "$SNAP-wal" "$SNAP-shm"; rm -rf "$WT"' EXIT
+cd "$REPO"
+git worktree add --detach "$WT" >/dev/null 2>&1
+cd "$WT"
+git checkout --orphan "$BRANCH" >/dev/null 2>&1
+git rm -rf . >/dev/null 2>&1 || true
+cp "$OUT" "$WT/shadow_book.sql.gz"
+cat > "$WT/README.md" <<EOF
+# shadow_book 数据库备份
+
+这是孤儿分支,**每次强推重建,只保留最新一份**,不累积历史。
+不要把它合并进 main。
+
+- 备份时间: $(date -Is)
+- 文件: shadow_book.sql.gz ($SZ)
+- 行数: candidates $SRC_C / auto_orders $SRC_O / real_fills $SRC_F
+
+## 恢复
+
+\`\`\`bash
+git fetch origin $BRANCH
+git show origin/$BRANCH:shadow_book.sql.gz > /tmp/b.sql.gz
+gzip -dc /tmp/b.sql.gz | sqlite3 /path/to/restored.db
+sqlite3 /path/to/restored.db "PRAGMA integrity_check;"
+\`\`\`
+EOF
+git add -A >/dev/null
+git -c user.name=backup -c user.email=backup@local commit -q -m "db backup $TS ($SZ)"
+git push -f origin "$BRANCH" 2>&1 | tail -2
+cd "$REPO"
+git worktree remove --force "$WT" >/dev/null 2>&1 || true
+echo "  ✅ 已推送到 origin/$BRANCH"

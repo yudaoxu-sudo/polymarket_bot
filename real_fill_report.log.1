@@ -1,0 +1,408 @@
+📊 Real Fill 报告 (主视角: DEDUP 按token去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP) ═══
+Fill Rate    : 16%
+Real Fill ROI: +37%  (37单 17胜20负)
+(RAW对照: Fill 17% ROI +42% 64单 — 含重复,不作准)
+
+═══ 按流动性分档 (DEDUP, 口径3) ═══
+  厚池>=10k     Fill  31%  ROI +44%(n=19噪声)
+  中池3-10k     Fill   0%  ROI 样本不足
+  薄池<3k       Fill   5%  ROI +79%(n=2噪声)
+  (另17个早期无流动性token未入分档)
+
+注: 薄/中池样本少属正常(兑现率低),靠时间累积
+📊 Real Fill 报告 (主视角: DEDUP 按token去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP) ═══
+Fill Rate    : 13%
+Real Fill ROI: +37%  (37单 17胜20负)
+(RAW对照: Fill 11% ROI +42% 64单 — 含重复,不作准)
+
+═══ 按流动性分档 (DEDUP, 口径3) ═══
+  厚池>=10k     Fill  24%  ROI +44%(n=19噪声)
+  中池3-10k     Fill   0%  ROI 样本不足
+  薄池<3k       Fill   4%  ROI +79%(n=2噪声)
+  (另17个早期无流动性token未入分档)
+
+注: 薄/中池样本少属正常(兑现率低),靠时间累积
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 9%
+Real Fill ROI: +32%  (41单 19胜21负 1退)
+(RAW对照: Fill 8% ROI +42% 64单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill   7%  ROI     +6%  (33单 12胜20负 1退)
+  NBA        Fill  39%  ROI   +100%  (8单 7胜1负  <30仅参考)
+  SOCCER     Fill   0%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill  10%  ROI    +73%  (9单 3胜6负  <30仅参考)
+  mid        Fill  11%  ROI    +48%  (21单 12胜9负  <30仅参考)
+  stable     Fill   7%  ROI     -9%  (11单 4胜6负 1退  <30仅参考)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=33  ✅可复核
+  NBA      n=8   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=9   ⚠️不足-冻结
+  mid      n=21  ⚠️不足-冻结
+  stable   n=11  ⚠️不足-冻结
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +20%     +6%    7%  33  -14%
+  NBA        +48%   +100%   39%  8   +52%
+  deep       +45%    +73%   10%  9   +28%
+  mid        +16%    +48%   11%  21  +32%
+  stable     +18%     -9%    7%  11  -27%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$1295.6 成交$ 230.0 Fill  18% ROI  +47% (n=17)
+  spread 0.05-0.10   推荐$  32.3 成交$   0.0 Fill   0% ROI     - (n=0)
+  spread 0.10-0.20   推荐$ 200.9 成交$  18.8 Fill   9% ROI  -34% (n=2)
+  spread 0.20-0.40   推荐$ 972.8 成交$  57.0 Fill   6% ROI  +54% (n=3)
+  spread >0.40       推荐$1711.9 成交$   0.0 Fill   0% ROI     - (n=0)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 9%
+Real Fill ROI: +32%  (41单 19胜21负 1退)
+(RAW对照: Fill 8% ROI +42% 64单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill   7%  ROI     +6%  (33单 12胜20负 1退)
+  NBA        Fill  39%  ROI   +100%  (8单 7胜1负  <30仅参考)
+  SOCCER     Fill   0%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill   9%  ROI    +73%  (9单 3胜6负  <30仅参考)
+  mid        Fill  11%  ROI    +48%  (21单 12胜9负  <30仅参考)
+  stable     Fill   7%  ROI     -9%  (11单 4胜6负 1退  <30仅参考)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=33  ✅可复核
+  NBA      n=8   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=9   ⚠️不足-冻结
+  mid      n=21  ⚠️不足-冻结
+  stable   n=11  ⚠️不足-冻结
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +23%     +6%    7%  33  -17%
+  NBA        +48%   +100%   39%  8   +52%
+  deep       +43%    +73%    9%  9   +30%
+  mid        +20%    +48%   11%  21  +27%
+  stable     +22%     -9%    7%  11  -31%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$1445.8 成交$ 230.0 Fill  16% ROI  +47% (n=17)
+  spread 0.05-0.10   推荐$  89.9 成交$   0.0 Fill   0% ROI     - (n=0)
+  spread 0.10-0.20   推荐$ 239.4 成交$  18.8 Fill   8% ROI  -34% (n=2)
+  spread 0.20-0.40   推荐$1035.7 成交$  57.0 Fill   5% ROI  +54% (n=3)
+  spread >0.40       推荐$1859.4 成交$   0.0 Fill   0% ROI     - (n=0)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 8%
+Real Fill ROI: +32%  (41单 19胜21负 1退)
+(RAW对照: Fill 7% ROI +42% 64单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill   6%  ROI     +6%  (33单 12胜20负 1退)
+  NBA        Fill  39%  ROI   +100%  (8单 7胜1负  <30仅参考)
+  SOCCER     Fill   0%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill   8%  ROI    +73%  (9单 3胜6负  <30仅参考)
+  mid        Fill   9%  ROI    +48%  (21单 12胜9负  <30仅参考)
+  stable     Fill   6%  ROI     -9%  (11单 4胜6负 1退  <30仅参考)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=33  ✅可复核
+  NBA      n=8   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=9   ⚠️不足-冻结
+  mid      n=21  ⚠️不足-冻结
+  stable   n=11  ⚠️不足-冻结
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +19%     +6%    6%  33  -12%
+  NBA        +48%   +100%   39%  8   +52%
+  deep       +44%    +73%    8%  9   +28%
+  mid        +14%    +48%    9%  21  +33%
+  stable     +17%     -9%    6%  11  -25%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$1490.1 成交$ 230.0 Fill  15% ROI  +47% (n=17)
+  spread 0.05-0.10   推荐$  89.9 成交$   0.0 Fill   0% ROI     - (n=0)
+  spread 0.10-0.20   推荐$ 291.4 成交$  18.8 Fill   6% ROI  -34% (n=2)
+  spread 0.20-0.40   推荐$1199.7 成交$  57.0 Fill   5% ROI  +54% (n=3)
+  spread >0.40       推荐$2366.0 成交$   0.0 Fill   0% ROI     - (n=0)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 7%
+Real Fill ROI: +32%  (41单 19胜21负 1退)
+(RAW对照: Fill 6% ROI +42% 64单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill   5%  ROI     +6%  (33单 12胜20负 1退)
+  NBA        Fill  39%  ROI   +100%  (8单 7胜1负  <30仅参考)
+  SOCCER     Fill   0%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill   7%  ROI    +73%  (9单 3胜6负  <30仅参考)
+  mid        Fill   9%  ROI    +48%  (21单 12胜9负  <30仅参考)
+  stable     Fill   5%  ROI     -9%  (11单 4胜6负 1退  <30仅参考)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=33  ✅可复核
+  NBA      n=8   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=9   ⚠️不足-冻结
+  mid      n=21  ⚠️不足-冻结
+  stable   n=11  ⚠️不足-冻结
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +19%     +6%    5%  33  -12%
+  NBA        +48%   +100%   39%  8   +52%
+  deep       +42%    +73%    7%  9   +31%
+  mid        +16%    +48%    9%  21  +32%
+  stable     +16%     -9%    5%  11  -25%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$1623.4 成交$ 230.0 Fill  14% ROI  +47% (n=17)
+  spread 0.05-0.10   推荐$ 120.3 成交$   0.0 Fill   0% ROI     - (n=0)
+  spread 0.10-0.20   推荐$ 324.3 成交$  18.8 Fill   6% ROI  -34% (n=2)
+  spread 0.20-0.40   推荐$1341.4 成交$  57.0 Fill   4% ROI  +54% (n=3)
+  spread >0.40       推荐$2708.1 成交$   0.0 Fill   0% ROI     - (n=0)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 6%
+Real Fill ROI: +32%  (41单 19胜21负 1退)
+(RAW对照: Fill 5% ROI +42% 64单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill   5%  ROI     +6%  (33单 12胜20负 1退)
+  NBA        Fill  39%  ROI   +100%  (8单 7胜1负  <30仅参考)
+  SOCCER     Fill   0%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill   6%  ROI    +73%  (9单 3胜6负  <30仅参考)
+  mid        Fill   8%  ROI    +48%  (21单 12胜9负  <30仅参考)
+  stable     Fill   5%  ROI     -9%  (11单 4胜6负 1退  <30仅参考)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=33  ✅可复核
+  NBA      n=8   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=9   ⚠️不足-冻结
+  mid      n=21  ⚠️不足-冻结
+  stable   n=11  ⚠️不足-冻结
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +21%     +6%    5%  33  -15%
+  NBA        +48%   +100%   39%  8   +52%
+  deep       +51%    +73%    6%  9   +22%
+  mid        +18%    +48%    8%  21  +30%
+  stable     +17%     -9%    5%  11  -26%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$1928.4 成交$ 230.0 Fill  12% ROI  +47% (n=17)
+  spread 0.05-0.10   推荐$ 167.6 成交$   0.0 Fill   0% ROI     - (n=0)
+  spread 0.10-0.20   推荐$ 419.4 成交$  18.8 Fill   4% ROI  -34% (n=2)
+  spread 0.20-0.40   推荐$1583.9 成交$  57.0 Fill   4% ROI  +54% (n=3)
+  spread >0.40       推荐$3222.4 成交$   0.0 Fill   0% ROI     - (n=0)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 23%
+Real Fill ROI: -1%  (196单 86胜76负 34退)
+(RAW对照: Fill 36% ROI +6% 583单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill  23%  ROI     -5%  (192单 82胜76负 34退)
+  NBA        Fill  15%  ROI   +133%  (4单 4胜0负  <30仅参考)
+  SOCCER     Fill  16%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill  14%  ROI    +20%  (32单 10胜19负 3退)
+  mid        Fill  25%  ROI    -14%  (80单 20胜36负 24退)
+  stable     Fill  23%  ROI     +8%  (84单 56胜21负 7退)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=192 ✅可复核
+  NBA      n=4   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=32  ✅可复核
+  mid      n=80  ✅可复核
+  stable   n=84  ✅可复核
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +19%     -5%   23%  192 -24%
+  NBA        +48%   +133%   15%  4   +85%
+  deep       +49%    +20%   14%  32  -29%
+  mid        +17%    -14%   25%  80  -30%
+  stable     +15%     +8%   23%  84  -7%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$2198.4 成交$1319.9 Fill  60% ROI   +7% (n=111)
+  spread 0.05-0.10   推荐$ 193.0 成交$ 135.4 Fill  70% ROI  -15% (n=8)
+  spread 0.10-0.20   推荐$ 472.5 成交$ 124.5 Fill  26% ROI  +15% (n=14)
+  spread 0.20-0.40   推荐$1751.1 成交$ 294.5 Fill  17% ROI  -11% (n=29)
+  spread >0.40       推荐$3595.1 成交$ 227.0 Fill   6% ROI  -10% (n=24)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 24%
+Real Fill ROI: +1%  (214单 96胜81负 37退)
+(RAW对照: Fill 38% ROI +12% 672单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill  24%  ROI     -2%  (210单 92胜81负 37退)
+  NBA        Fill  15%  ROI   +133%  (4单 4胜0负  <30仅参考)
+  SOCCER     Fill  16%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill  15%  ROI    +25%  (34单 11胜20负 3退)
+  mid        Fill  27%  ROI     -8%  (89单 24胜38负 27退)
+  stable     Fill  23%  ROI     +7%  (91单 61胜23负 7退)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=210 ✅可复核
+  NBA      n=4   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=34  ✅可复核
+  mid      n=89  ✅可复核
+  stable   n=91  ✅可复核
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +21%     -2%   24%  210 -23%
+  NBA        +48%   +133%   15%  4   +85%
+  deep       +56%    +25%   15%  34  -31%
+  mid        +22%     -8%   27%  89  -31%
+  stable     +12%     +7%   23%  91  -5%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$2398.3 成交$1489.8 Fill  62% ROI   +7% (n=124)
+  spread 0.05-0.10   推荐$ 215.8 成交$ 145.0 Fill  67% ROI  -20% (n=9)
+  spread 0.10-0.20   推荐$ 579.0 成交$ 176.4 Fill  30% ROI  +26% (n=16)
+  spread 0.20-0.40   推荐$1922.7 成交$ 296.4 Fill  15% ROI  -11% (n=29)
+  spread >0.40       推荐$3757.2 成交$ 259.0 Fill   7% ROI   +2% (n=26)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 24%
+Real Fill ROI: +1%  (231单 104胜88负 39退)
+(RAW对照: Fill 40% ROI +13% 773单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill  24%  ROI     -2%  (227单 100胜88负 39退)
+  NBA        Fill  15%  ROI   +133%  (4单 4胜0负  <30仅参考)
+  SOCCER     Fill  16%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill  14%  ROI    +21%  (35单 11胜21负 3退)
+  mid        Fill  27%  ROI     -6%  (99单 29胜42负 28退)
+  stable     Fill  24%  ROI     +7%  (97单 64胜25负 8退)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=227 ✅可复核
+  NBA      n=4   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=35  ✅可复核
+  mid      n=99  ✅可复核
+  stable   n=97  ✅可复核
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +19%     -2%   24%  227 -21%
+  NBA        +48%   +133%   15%  4   +85%
+  deep       +48%    +21%   14%  35  -27%
+  mid        +21%     -6%   27%  99  -27%
+  stable     +11%     +7%   24%  97  -5%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$2527.0 成交$1573.9 Fill  62% ROI   +6% (n=135)
+  spread 0.05-0.10   推荐$ 238.8 成交$ 168.1 Fill  70% ROI  -14% (n=10)
+  spread 0.10-0.20   推荐$ 589.5 成交$ 176.4 Fill  30% ROI  +31% (n=18)
+  spread 0.20-0.40   推荐$2119.6 成交$ 315.0 Fill  15% ROI   -9% (n=32)
+  spread >0.40       推荐$3823.5 成交$ 259.0 Fill   7% ROI   +2% (n=26)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。
+📊 Real Fill 报告 (主视角: DEDUP 按 token_id 去重)
+口径: 成交真实 | 赢输=系统结算(非链上审计PnL)
+
+═══ 整体三指标 (DEDUP token_id) ═══
+Fill Rate    : 25%
+Real Fill ROI: +1%  (243单 109胜92负 42退)
+(RAW对照: Fill 42% ROI +9% 850单 — 含重复,不作准)
+
+═══ 按 sport 拆 (DEDUP) ═══
+  TENNIS     Fill  25%  ROI     -2%  (239单 105胜92负 42退)
+  NBA        Fill  15%  ROI   +132%  (4单 4胜0负  <30仅参考)
+  SOCCER     Fill  16%  ROI   (未结算)  (0单 0胜0负  <30仅参考)
+
+═══ 按 tier 拆 (DEDUP) ═══
+  deep       Fill  15%  ROI    +13%  (37单 11胜23负 3退)
+  mid        Fill  28%  ROI     -6%  (103单 30胜42负 31退)
+  stable     Fill  24%  ROI     +7%  (103单 68胜27负 8退)
+
+═══ 真实成交样本门槛 (>=30 才可进策略复核) ═══
+  TENNIS   n=239 ✅可复核
+  NBA      n=4   ⚠️不足-冻结
+  SOCCER   n=0   ⚠️不足-冻结
+  deep     n=37  ✅可复核
+  mid      n=103 ✅可复核
+  stable   n=103 ✅可复核
+
+═══ 影子 vs 真实兑现率 (同算法单位ROI对比) ═══
+  分组      Shadow   Real    Fill   n   差值
+  TENNIS     +18%     -2%   25%  239 -20%
+  NBA        +48%   +132%   15%  4   +84%
+  deep       +50%    +13%   15%  37  -37%
+  mid        +21%     -6%   28%  103 -27%
+  stable      +8%     +7%   24%  103 -2%
+
+═══ 按 spread 拆 (DEDUP, 仅观察不过滤) ═══
+  spread <0.05       推荐$2678.7 成交$1705.3 Fill  64% ROI   +5% (n=145)
+  spread 0.05-0.10   推荐$ 253.1 成交$ 168.5 Fill  67% ROI  -11% (n=11)
+  spread 0.10-0.20   推荐$ 589.5 成交$ 176.4 Fill  30% ROI  +31% (n=18)
+  spread 0.20-0.40   推荐$2190.8 成交$ 315.3 Fill  14% ROI   -9% (n=33)
+  spread >0.40       推荐$3853.6 成交$ 259.1 Fill   7% ROI   +2% (n=26)
+
+注: refund 独立计数不算负。<30分组仅观察。spread块不做过滤。影子vs真实用同一单位ROI算法对比。

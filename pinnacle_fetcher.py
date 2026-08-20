@@ -4,6 +4,7 @@ Pinnacle 赔率抓取（通过 The Odds API）
 """
 import requests
 from config import ODDS_API_KEY
+import datetime as _dtmod
 
 
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
@@ -80,6 +81,20 @@ def fetch_pinnacle_odds(sport):
         }, ...
     ]
     """
+    # ── 2026-08-20 额度门控 ──────────────────────────────────────────────
+    # the-odds-api 免费版 500 次/月。原先 main.py 每跑必调,逼得 cron 只能跑
+    # 17 次/天(CST 01:00-07:00 是抓取盲区,7 小时不看盘)。
+    # 但实测近 30 天 p_source=pinnacle 只贡献 6/512 条 APPROVED(1.2%),
+    # 为这 1.2% 牺牲 7 小时覆盖不划算。
+    # ⚠️ credit 按 sport_key × region 计费,不是每请求算 1 次。当前活跃 key =
+    # 2 个网球(Cincinnati ATP+WTA)+ 1 个 NBA = 每跑 3 credits(日志实测 197→194→191)。
+    # 每 2 小时会是 12 跑/天 × 3 = 1080/月,爆额度;每 6 小时 = 4 跑/天 × 3 = 360/月,
+    # 同时 cron 可以铺满 24 小时,盲区消失。
+    # 恢复原样:把 EVERY_N_HOURS 改回 1,并把 cron 改回 17 行。
+    EVERY_N_HOURS = 6
+    if _dtmod.datetime.now().hour % EVERY_N_HOURS != 0:
+        return [], None
+    # ─────────────────────────────────────────────────────────────────────
     sport_keys = _get_sport_keys(sport)
     if not sport_keys:
         return [], None

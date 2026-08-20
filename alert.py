@@ -55,6 +55,67 @@ def _check_data_source_dead(log_path=LOG_PATH, lookback_hours=1):
                       "等 5-10 分钟自动恢复,持续报错则检查 IP")
     return alerts
 
+def _check_odds_coverage(log_path=LOG_PATH, min_pct=30):
+    """F. 赔率覆盖率过低就报警 —— 查结果,不查原因。
+
+    为什么要有这条:2026-08-20 一天里瞎了三跑,
+      08:00/09:00  API-Tennis key 欠费  -> 覆盖 2%
+      13:00        Connection refused    -> 覆盖 0%
+    报警 A 只 grep "Please make the payment" 和 "403",
+    所以只抓到了第一种,网络故障那次静默通过 —— 90 个候选全成睁眼瞎,
+    而 Telegram 照常推、"执行 0 个"照常显示,跟行情平淡长得一模一样。
+    枚举已知失败话术永远追不上新的失败方式,所以这条改为测量结果:
+    不管什么原因,只要这一跑的赔率覆盖率掉下去了,就喊。
+    """
+    alerts = []
+    try:
+        with open(log_path, "r") as f:
+            lines = f.readlines()
+    except Exception:
+        return alerts
+    if not lines:
+        return alerts
+
+    # 只看最后一跑:从最后一个"开始执行"往后
+    start = 0
+    for i in range(len(lines) - 1, -1, -1):
+        if "开始执行" in lines[i]:
+            start = i
+            break
+    tail = lines[start:]
+
+    m = None
+    for ln in tail:
+        mm = re.search(r"候选\s*(\d+)\s*个.*?赔率覆盖\s*(\d+)\s*个.*?(\d+)%", ln)
+        if mm:
+            m = mm
+    if not m:
+        return alerts
+    total, covered, pct = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if total == 0 or pct >= min_pct:
+        return alerts
+
+    # 能判断原因就带上,判断不了也照样报
+    why = "原因未知"
+    blob = "".join(tail)
+    if "Please make the payment" in blob:
+        why = "API-Tennis key 已欠费失效 -> 换 key: sudo bash /root/polymarket_bot/rotate_api_key.sh <新key>"
+    elif "Connection refused" in blob or "Max retries exceeded" in blob:
+        why = "网络层失败(Connection refused / 重试耗尽),多为对端抖动,通常下一跑自愈"
+    elif "Timeout" in blob or "timed out" in blob:
+        why = "请求超时"
+    elif re.search(r"API-Tennis:\s*0\s*场", blob):
+        why = "API-Tennis 返回 0 场(非欠费、非网络,需人工看 run.log)"
+
+    alerts.append("🔴 *报警 F: 这一跑赔率覆盖率异常低*\n"
+                  "候选 %d 个,只有 %d 个有赔率(%d%% < %d%%)\n"
+                  "%s\n"
+                  "⚠️ 覆盖率低时引擎判不了,会把候选全推进人工审查,"
+                  "表现和\"今天行情平淡\"一模一样,别误判。"
+                  % (total, covered, pct, min_pct, why))
+    return alerts
+
+
 def _check_polymarket_empty(pm_event_count):
     """B. 本次 cron Polymarket 拉到 0 场"""
     if pm_event_count == 0:
@@ -142,6 +203,10 @@ def run_alerts(pm_event_count):
         alerts += _check_odds_api()
     except Exception as e:
         print("  [alert E error]", e)
+    try:
+        alerts += _check_odds_coverage()
+    except Exception as e:
+        print("  [alert F 异常]", e)
     if not alerts:
         return
     msg = "🚨 *系统警报* 🚨\n" + ("\n\n".join(alerts))

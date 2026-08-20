@@ -39,7 +39,7 @@ def load_latest_approved():
     cur.execute("SELECT MAX(run_timestamp) FROM candidates")
     latest = cur.fetchone()[0]
     cur.execute("""SELECT id,run_timestamp,sport,event_title,asset,token_id,price,
-                   bet_amount,p_calibrated,ev,edge,tier,slug FROM candidates
+                   bet_amount,p_calibrated,ev,edge,tier,slug,start_time FROM candidates
                    WHERE run_timestamp=? AND status=\"APPROVED\" AND sport!=\"SOCCER\"
                    AND token_id IS NOT NULL AND token_id!=\"\" ORDER BY id""", (latest,))
     rows = cur.fetchall(); con.close()
@@ -82,19 +82,78 @@ def build_plans(client, rows):
         if limit <= 0:
             skips.append((row, "invalid limit")); continue
         size = round(amount / limit, 2)
+        exp, exp_why = compute_expiration(row)
         plans.append({"row": row, "token": token, "limit": limit, "size": size,
-                      "ask": ask, "tick": tick, "amount": amount})
+                      "ask": ask, "tick": tick, "amount": amount,
+                      "expiration": exp, "exp_why": exp_why})
     return plans, skips
+
+
+# ── GTD(到期自动失效单)参数 ─────────────────────────────────────────────
+# 目的:挂单时就设定"开赛即失效",不依赖每 10 分钟轮询的 cancel_started,
+#      也不依赖那个认证有问题的 DELETE 撤单接口。
+# 官方口径(docs.polymarket.com/trading/orders/create,已独立核对原文):
+#   "GTD orders expire one minute before their stated expiration as a security threshold."
+#   "To set an effective lifetime of N seconds, use now + 60 + N."
+#   "the expiration must be at least 3 minutes in the future"
+#   expiration 单位是 Unix 秒(不是毫秒)。
+#
+# ★ 所以 +60 不是"开赛后 60 秒失效",而是恰好抵消服务端的 -60 安全阈值:
+#     我们设 expiration = 开赛 + 60  ->  服务端在 (开赛+60)-60 = 开赛那一刻失效。
+#   要让单子活到 T 时刻,就设 expiration = T + 60。
+#
+# ⚠️ 已知偏差,选参数时必须知道:
+#   2026-08-19 实测 176 场,Polymarket 的 start_time 与真实开赛偏差
+#   中位 +25 分钟、95 分位 +240 分钟,即 Poly 报的时间普遍"早于"真实开赛。
+#   所以 expiration=start+60 会在真实开赛前约 24 分钟就把单子作废,
+#   牺牲掉一小段赛前窗口(赛前成交是赚钱的那一批)。
+#   这是刻意选的保守方向:早撤只损失一点上行,晚撤会吃到赛中被砸穿那批(-5.6%)。
+#   精确判据仍由 cancel_started v5 承担(它用 gamma 的实时 live 标志),
+#   GTD 在这里是兜底——轮询挂了/认证坏了/机器宕了它照样生效。
+GTD_ENABLED = True
+GTD_BUFFER_SEC = 60       # 抵消服务端 -60 安全阈值 -> 实际在"开赛时刻"失效
+GTD_MIN_LEAD_SEC = 180    # 官方硬性要求:expiration 距当前不足 180 秒会被 400 拒
+                          # ({"error": "invalid expiration"}),故不足则退回 GTC
+
+
+def compute_expiration(row):
+    """返回 (unix秒, 说明)。返回 (0, 原因) 表示这单退回 GTC 无到期。"""
+    if not GTD_ENABLED:
+        return 0, "GTD 已关闭"
+    st = None
+    try:
+        st = row["start_time"]
+    except Exception:
+        return 0, "行内无 start_time 字段"
+    if not st:
+        return 0, "start_time 为空"
+    try:
+        d = datetime.datetime.fromisoformat(str(st).strip().replace("Z", "+00:00"))
+    except Exception:
+        return 0, "start_time 解析失败(%s)" % str(st)[:24]
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=datetime.timezone.utc)
+    exp = int(d.timestamp()) + GTD_BUFFER_SEC
+    now = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+    lead = exp - now
+    if lead < GTD_MIN_LEAD_SEC:
+        # 距开赛太近(或已过),服务端会拒;退回 GTC 保持原行为不变
+        return 0, "距到期仅 %ds < %ds,退回 GTC" % (lead, GTD_MIN_LEAD_SEC)
+    return exp, "GTD 到期 %s UTC(距今 %.1fh)" % (
+        datetime.datetime.fromtimestamp(exp, datetime.timezone.utc).strftime("%m-%d %H:%M"),
+        lead / 3600.0)
 
 
 def place_order(client, plan):
     from py_clob_client_v2 import OrderArgs, OrderType, PartialCreateOrderOptions, Side
+    exp = int(plan.get("expiration") or 0)
     args = OrderArgs(token_id=plan["token"], price=plan["limit"],
-                     size=plan["size"], side=Side.BUY)
+                     size=plan["size"], side=Side.BUY,
+                     expiration=exp)
     return client.create_and_post_order(
         order_args=args,
         options=PartialCreateOrderOptions(tick_size=str(plan["tick"])),
-        order_type=OrderType.GTC)
+        order_type=OrderType.GTD if exp else OrderType.GTC)
 
 
 def already_ordered(token):
@@ -149,6 +208,7 @@ def main():
         print("\n#%d %s | %s/%s | %s" % (i, asset, sport, tier, ev_title))
         print("   db_price=%.3f ask=%.3f -> limit=%.3f" % (dbp, p["ask"], p["limit"]))
         print("   BUY size=%s @ %.3f = $%.2f | ev=%+.3f" % (p["size"], p["limit"], p["amount"], ev))
+        print("   %s %s" % ("[GTD]" if p.get("expiration") else "[GTC]", p.get("exp_why", "")))
         # 去重: 下过永不重下
         if already_ordered(p["token"]):
             print("   (\u5df2\u4e0b\u8fc7\u6b64\u6807\u7684, \u8df3\u8fc7\u4e0d\u91cd\u590d)")
