@@ -59,16 +59,21 @@ def main():
     con = sqlite3.connect(DB); con.row_factory = sqlite3.Row; cur = con.cursor()
     ensure_column(cur); con.commit()
 
+    # 2026-08-21 修:原来只查 notified_fill=0。而下面一见到成交就置 notified_fill=1,
+    # 于是部分成交的单从此再不复查 —— 后来成交满了,库里那个数还停在第一次看到的量。
+    # 实测 185 笔可比交易中 25 笔被低估,合计少记 $174.97,单向偏差。
+    # 改为:未通知过的、或"已通知但尚未成交满"的,都继续查;通知只在成交量增加时发。
     rows = cur.execute(
-        "SELECT * FROM auto_orders WHERE notified_fill=0 AND giveup_at IS NULL "
-        "AND order_id IS NOT NULL AND order_id!=''").fetchall()
+        "SELECT * FROM auto_orders WHERE giveup_at IS NULL "
+        "AND order_id IS NOT NULL AND order_id!='' "
+        "AND (notified_fill=0 OR COALESCE(filled,0) < size*0.99)").fetchall()
     if not rows:
         con.close(); print("无待检查订单"); return
 
     now = dt.datetime.now(dt.timezone.utc)
     cutoff = now - dt.timedelta(days=GIVEUP_DAYS)
     client = build_client()
-    newly, failed, gaveup = [], 0, 0
+    newly, failed, gaveup, backfilled = [], 0, 0, []
 
     for r in rows:
         oid = r["order_id"]
@@ -94,21 +99,28 @@ def main():
                 gaveup += 1
             continue
 
-        if matched > 0:
+        prev = float(r["filled"] or 0)
+        if matched > 0 and matched > prev + 1e-9:
             # ★ 按 order_id 更新(原来用 token_id,同 token 多单会连坐)
             cur.execute("UPDATE auto_orders SET filled=?,notified_fill=1,status=? WHERE order_id=?",
                         (matched, "FILLED" if matched >= r["size"] * 0.99 else "PARTIAL", oid))
             pct = matched / r["size"] * 100 if r["size"] else 0
-            newly.append("%s 成交 %.1f/%.1f 份(%.0f%%) @ %.3f" % (
-                r["asset"], matched, r["size"], pct, r["limit_price"]))
+            # 只在"新增成交"时通知;补记历史遗漏(prev>0)时不再打扰
+            if prev <= 0:
+                newly.append("%s 成交 %.1f/%.1f 份(%.0f%%) @ %.3f" % (
+                    r["asset"], matched, r["size"], pct, r["limit_price"]))
+            else:
+                backfilled.append("%s %.1f -> %.1f 份" % (r["asset"], prev, matched))
 
     con.commit()
     left = cur.execute("SELECT COUNT(*) FROM auto_orders WHERE notified_fill=0 "
                        "AND giveup_at IS NULL AND order_id IS NOT NULL AND order_id!=''").fetchone()[0]
     con.close()
 
-    print("检查 %d 笔 | 新成交 %d | 查询失败 %d | 本轮放弃死单 %d | 池中剩余 %d"
-          % (len(rows), len(newly), failed, gaveup, left))
+    print("检查 %d 笔 | 新成交 %d | 补记成交 %d | 查询失败 %d | 放弃死单 %d | 池中剩余 %d"
+          % (len(rows), len(newly), len(backfilled), failed, gaveup, left))
+    for b in backfilled[:8]:
+        print("   [补记] %s" % b)
 
     if newly:
         from telegram_push import send

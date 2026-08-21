@@ -143,12 +143,27 @@ def _extract_markets(ev):
             try:
                 p = float(price)
                 if 0.02 < p < 0.98:
+                    # ── 2026-08-21 修正:盘口价必须按 outcome 翻面 ──────────────
+                    # gamma 的 bestBid/bestAsk 挂在 market 对象上,只对应第 0 个
+                    # outcome。原代码把同一组值写给了两个 outcome,导致其中一个
+                    # 的盘口价完全是对手方的。实测 20562 场比赛两个 outcome 的
+                    # best_ask 完全相同,0 场不同 —— 也就是一半的候选盘口价是错的。
+                    # 例:Dominko price 0.605 bid 0.60 ask 0.61 (对)
+                    #    La Vela price 0.395 bid 0.60 ask 0.61 (错,应为 0.39/0.40)
+                    # outcome 1 的盘口 = 1 减去 outcome 0 的另一侧。
+                    # 注:此字段仅用于分析与推送展示;engine 不读它,auto_trade 下单
+                    #    用的是实时 CLOB 的 client.get_price(token),不受影响。
+                    if i == 0:
+                        o_bid, o_ask = best_bid, best_ask
+                    else:
+                        o_bid = (1.0 - best_ask) if best_ask is not None else None
+                        o_ask = (1.0 - best_bid) if best_bid is not None else None
                     pair.append({
                         "asset": name.strip(),
                         "price": p,
                         "token_id": token_ids[i] if i < len(token_ids) else "",
-                        "best_bid": best_bid,
-                        "best_ask": best_ask,
+                        "best_bid": o_bid,
+                        "best_ask": o_ask,
                         "spread": mkt_spread,
                         "liquidity": mkt_liquidity,
                     })

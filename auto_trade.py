@@ -14,6 +14,24 @@ CREDS = "/root/polymarket_bot/.clob_creds"
 HOST = "https://clob.polymarket.com"
 MIN_ORDER_USD = 5.0
 TICK_BUMP_ENABLED = True  # 窄spread(0.01<=s<0.05)让1tick实验, 一键关
+# ── 中价区闸门 (2026-08-21) ──────────────────────────────────────────────
+# 剔除成交价落在 [0.35, 0.55) 的单。依据(全部基于 auto_orders ⋈ 下单时那行候选,
+# 228 笔真实成交、已结算):
+#   细分每 0.10 一档,亏损区是连续的,不是切出来的:
+#     0.25-0.35 ROI +14.3% | 0.35-0.45 ROI -25.9% | 0.45-0.55 ROI -3.9% | 0.55-0.65 ROI +30.8%
+#   回测剔除后: 盈亏 +$128.97 -> +$215.10 (+67%), ROI +5.5% -> +17.9%, 胜率 59% -> 69%
+#   阈值稳健: 上限取 0.45/0.50/0.52/0.55/0.58/0.60 全部改善,是高原不是针尖
+#   时间外检验: 前半段 +3.9%->+22.7%, 后半段 +7.0%->+13.0%, 两段都成立
+#   显著性: 该档 n=101, ROI -7.5%, 对照随机同规模抽样 p=0.014
+# 机制:0.50 附近是市场最不确定处,也是信息不对称代价最高处 —— 对手方最可能
+#      知道你不知道的事。两端定价更机械。与"挂单方逆向选择"是同一现象的两面。
+# 注意:这条规则是看着历史数据找出来的,存在选择偏差;时间外检验缓解但未消除。
+#      它会砍掉约 44% 的下单量。若市场结构变化需重新验证。
+# 关闭:把 MIDBAND_GATE_ENABLED 改为 False。
+MIDBAND_GATE_ENABLED = True
+MIDBAND_LO = 0.35
+MIDBAND_HI = 0.55
+
 MAX_SPREAD_REAL = 0.20  # spread门: 实时spread>=此值不下真实单(影子照记), 设 99 即关闭
 
 
@@ -46,6 +64,38 @@ def load_latest_approved():
     return latest, rows
 
 
+def record_shadow(row, reason, **book):
+    """把"本可下单、但被闸门拦下"的机会连同决策时刻的真实盘口一起记下来。
+
+    为什么要这个(2026-08-21):
+    中价区闸门砍掉约 44% 的下单量,于是那一档再也不产生新数据,
+    "它到底行不行"这个问题会被永久冻结 —— 而要用真金白银去买这个答案,
+    按精度推算需要 381 笔(±5 点)到 1059 笔(±3 点),代价太大。
+    但其实不必真下单:结算结果本来就有(candidates.outcome),
+    缺的只是决策那一刻的盘口。把它记下来,几个月后就能得到一批
+    前瞻的、未被成交筛选污染的样本,零成本回答那个问题。
+
+    注意:影子样本回答的是"当时市场怎么定价、最后谁赢了",
+    不能回答"我们真挂单能否在该价位成交" —— 那是成交质量问题,
+    只有真实下单才知道。所以它替代不了实盘,但足以先筛掉明显不该碰的档位。
+    """
+    try:
+        con = sqlite3.connect(DB)
+        con.execute("""CREATE TABLE IF NOT EXISTS shadow_orders(
+            candidate_id INTEGER PRIMARY KEY, token_id TEXT, event_title TEXT, asset TEXT,
+            decided_at TEXT, skip_reason TEXT,
+            db_price REAL, intended_limit REAL, intended_size REAL, intended_amount REAL,
+            book_ask REAL, book_bid REAL, book_spread REAL, tick REAL, tier TEXT)""")
+        con.execute("INSERT OR REPLACE INTO shadow_orders VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            row["id"], str(row["token_id"]), row["event_title"], row["asset"],
+            datetime.datetime.now().isoformat(), reason,
+            row["price"], book.get("limit"), book.get("size"), row["bet_amount"],
+            book.get("ask"), book.get("bid"), book.get("spread"), book.get("tick"), row["tier"]))
+        con.commit(); con.close()
+    except Exception as e:
+        print("   [影子记录失败 %s: %s]" % (type(e).__name__, str(e)[:60]))
+
+
 def build_plans(client, rows):
     plans, skips, seen = [], [], set()
     for row in rows:
@@ -65,7 +115,9 @@ def build_plans(client, rows):
         except Exception as e:
             skips.append((row, f"no book: {type(e).__name__}")); continue
         if spread >= MAX_SPREAD_REAL:
-            skips.append((row, "WIDE_SPREAD spread=%.3f>=%.2f tier=%s" % (spread, MAX_SPREAD_REAL, row["tier"])))
+            r_ = "WIDE_SPREAD spread=%.3f>=%.2f tier=%s" % (spread, MAX_SPREAD_REAL, row["tier"])
+            skips.append((row, r_))
+            record_shadow(row, r_, ask=ask, bid=bid, spread=spread, tick=tick)
             continue
         # A方案: maker限价 = min(推送价, ask), tick对齐
         limit = min(db_price, ask)
@@ -81,10 +133,18 @@ def build_plans(client, rows):
                 limit = bumped
         if limit <= 0:
             skips.append((row, "invalid limit")); continue
+        # 中价区闸门:用最终成交价判断(不是 db_price),因为亏的是实际成交那个价位
+        if MIDBAND_GATE_ENABLED and MIDBAND_LO <= limit < MIDBAND_HI:
+            r_ = "MIDBAND limit=%.3f in [%.2f,%.2f) tier=%s" % (limit, MIDBAND_LO, MIDBAND_HI, row["tier"])
+            skips.append((row, r_))
+            # ★ 这一档被拦后不再产生实盘数据,靠影子样本保住学习能力
+            record_shadow(row, r_, limit=limit, size=round(amount/limit, 2),
+                          ask=ask, bid=bid, spread=spread, tick=tick)
+            continue
         size = round(amount / limit, 2)
         exp, exp_why = compute_expiration(row)
         plans.append({"row": row, "token": token, "limit": limit, "size": size,
-                      "ask": ask, "tick": tick, "amount": amount,
+                      "ask": ask, "bid": bid, "spread": spread, "tick": tick, "amount": amount,
                       "expiration": exp, "exp_why": exp_why})
     return plans, skips
 
@@ -163,15 +223,34 @@ def already_ordered(token):
     return r is not None
 
 
+def _ensure_book_cols(con):
+    """2026-08-21 新增:落库下单那一刻的真实盘口。
+
+    为什么需要:candidates 里的 best_bid/best_ask 取自 gamma 的 market 对象,
+    只对应第 0 个 outcome —— 实测 20562 场比赛两个 outcome 共用同一组值,
+    也就是一半的历史盘口数据是对手方的,没法用来回测"主动吃价"这类问题。
+    fetcher 侧已修(按 outcome 翻面),但历史数据救不回来。
+    这里把 auto_trade 下单时从 CLOB 实时取到的、逐 token 准确的盘口存下来,
+    几周后就能用干净数据回测吃价策略。纯新增列,不影响任何既有读取。
+    """
+    cols = [r[1] for r in con.execute("PRAGMA table_info(auto_orders)").fetchall()]
+    for c, t in (("book_ask", "REAL"), ("book_bid", "REAL"), ("book_spread", "REAL")):
+        if c not in cols:
+            con.execute("ALTER TABLE auto_orders ADD COLUMN %s %s" % (c, t))
+
+
 def record_order(plan, order_id, status):
     r = plan["row"]
     con = sqlite3.connect(DB)
+    _ensure_book_cols(con)
     con.execute("INSERT OR IGNORE INTO auto_orders "
-        "(token_id,candidate_id,event_title,asset,limit_price,size,amount,order_id,placed_at,status) "
-        "VALUES(?,?,?,?,?,?,?,?,?,?)",
+        "(token_id,candidate_id,event_title,asset,limit_price,size,amount,order_id,placed_at,status,"
+        " book_ask,book_bid,book_spread) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (plan["token"], r["id"], r["event_title"], r["asset"],
          plan["limit"], plan["size"], plan["amount"], str(order_id),
-         datetime.datetime.now().isoformat(), status))
+         datetime.datetime.now().isoformat(), status,
+         plan.get("ask"), plan.get("bid"), plan.get("spread")))
     con.commit(); con.close()
 
 

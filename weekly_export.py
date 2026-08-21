@@ -59,6 +59,52 @@ def _verdict_tier_ready(n):
     return "✅ 可调" if n >= 30 else f"❌ 需 {30-n} 单"
 
 
+def _real_money(since_iso=None):
+    """真金白银口径:auto_orders(真提交过的单) 联结 下单时那一行候选的 outcome。
+
+    为什么不用 real_fills:那张表按每小时的候选逐行写入,同一笔成交会被重复记录
+    (实测 1171 行只对应 420 个标的);而且它的成交数据来自钱包级 API,
+    会把人工手动下的单也算进来。auto_orders 每个标的只有一单,是干净的。
+
+    口径:本金 = 成交份数 x 成交价;赢 = 份数 x (1-价);输 = -份数 x 价;
+         退款不计盈亏但计入本金占用。
+    四种独立算法交叉验证过(MAX/MIN/最新/按candidate_id),ROI 落在 +4.1%~+5.5%。
+    """
+    w = "AND a.placed_at >= ?" if since_iso else ""
+    args = (since_iso,) if since_iso else ()
+    _c = _get_conn()
+    row = _c.execute("""
+        SELECT COUNT(*) n,
+               SUM(a.filled*a.limit_price) stake,
+               SUM(CASE c.outcome WHEN 'WIN'  THEN a.filled*(1-a.limit_price)
+                                  WHEN 'LOSS' THEN -a.filled*a.limit_price
+                                  ELSE 0 END) pnl,
+               SUM(CASE WHEN c.outcome='WIN'    THEN 1 ELSE 0 END) w,
+               SUM(CASE WHEN c.outcome='LOSS'   THEN 1 ELSE 0 END) l,
+               SUM(CASE WHEN c.outcome='REFUND' THEN 1 ELSE 0 END) r
+        FROM auto_orders a JOIN candidates c ON c.id = a.candidate_id
+        WHERE a.filled > 0 AND c.outcome IN ('WIN','LOSS','REFUND') """ + w, args).fetchone()
+    _c.close()
+    if not row or not row[0]:
+        return None
+    n, stake, pnl, w_, l_, r_ = row
+    stake = stake or 0.0; pnl = pnl or 0.0
+    return dict(n=n, stake=stake, pnl=pnl, wins=w_, losses=l_, refund=r_,
+                roi=(pnl/stake*100 if stake else 0.0),
+                win_rate=(w_*100.0/(w_+l_) if (w_+l_) else 0.0))
+
+
+def _fill_funnel():
+    """漏斗:批准 -> 下单 -> 成交。成交率是这套系统最关键的损耗点。"""
+    _c = _get_conn()
+    q = lambda s: _c.execute(s).fetchone()[0]
+    appr = q("SELECT COUNT(DISTINCT token_id) FROM candidates WHERE status='APPROVED' AND token_id IS NOT NULL")
+    placed = q("SELECT COUNT(*) FROM auto_orders")
+    filled = q("SELECT COUNT(*) FROM auto_orders WHERE filled>0")
+    _c.close()
+    return appr, placed, filled
+
+
 def build_weekly():
     now_cn = datetime.now(CN_TZ)
     week_ago = now_cn - timedelta(days=7)
@@ -163,7 +209,7 @@ def build_weekly():
     lines.append("")
     
     # 1. APPROVED 综合
-    lines.append("═══ ① APPROVED（真金白银）═══")
+    lines.append("═══ ① APPROVED（影子口径·理论）═══")
     sw = _stats(bw["approved"])
     sc = _stats(bc["approved"])
     if sw:
@@ -173,6 +219,32 @@ def build_weekly():
         lines.append("本周: 无结算数据")
     if sc:
         lines.append(f"累计: {sc['n']}单 | ROI {sc['roi']:+.1f}% | 胜率 {sc['win_rate']:.0f}%")
+    lines.append("⚠️ 以上是影子口径:假设每单都按推荐价全额成交")
+    lines.append("")
+
+    # ①b 真金白银(2026-08-21 新增) —— 上面那个从来不是真钱
+    rm_w = _real_money(week_ago.strftime("%Y-%m-%dT%H:%M:%S"))
+    rm_c = _real_money()
+    lines.append("═══ ①b 真金白银（实际到账）═══")
+    if rm_w:
+        lines.append(f"本周: {rm_w['n']}单 | 胜{rm_w['wins']} 负{rm_w['losses']}"
+                     + (f" 退款{rm_w['refund']}" if rm_w['refund'] else ""))
+        lines.append(f"      本金 ${rm_w['stake']:.2f} | 盈亏 ${rm_w['pnl']:+.2f} | ROI {rm_w['roi']:+.1f}%")
+    else:
+        lines.append("本周: 无已结算的真实成交")
+    if rm_c:
+        lines.append(f"累计: {rm_c['n']}单 | 本金 ${rm_c['stake']:.2f} | 盈亏 ${rm_c['pnl']:+.2f}"
+                     f" | ROI {rm_c['roi']:+.1f}% | 胜率 {rm_c['win_rate']:.0f}%")
+        if sc and sc.get("roi") is not None:
+            lines.append(f"↕️ 影子 {sc['roi']:+.1f}% vs 真实 {rm_c['roi']:+.1f}%"
+                         f" = 差 {sc['roi']-rm_c['roi']:.1f} 个点")
+    try:
+        appr, placed, filled = _fill_funnel()
+        lines.append(f"漏斗: 批准 {appr} → 下单 {placed} → 成交 {filled}"
+                     f" (成交率 {filled*100.0/placed:.0f}%)")
+        lines.append("差距主因是成交率:最肥的机会往往挂着没人接")
+    except Exception:
+        pass
     lines.append("")
     
     # 2. 三关拦截质量
