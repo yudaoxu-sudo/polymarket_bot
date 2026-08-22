@@ -46,19 +46,23 @@ mv "$OUT.tmp" "$OUT"
 SZ=$(du -h "$OUT" | cut -f1)
 
 echo "[4/5] 回读验证(真的能恢复吗)..."
+# 必须和【快照】比,不能和实时库比 —— 快照是某一刻拍的,而 cron 每小时还在往
+# 实时库写数据。2026-08-22 夜里就是因为拿还原库对实时库,差了 50 条被误判为失败,
+# 导致备份中止、异地推送没执行。快照才是这份备份真正的源。
 VDB="$DIR/.verify_$$.db"
 gzip -dc "$OUT" | sqlite3 "$VDB"
-SRC_C=$(sqlite3 "$DB"  "SELECT COUNT(*) FROM candidates;")
-DST_C=$(sqlite3 "$VDB" "SELECT COUNT(*) FROM candidates;")
-SRC_O=$(sqlite3 "$DB"  "SELECT COUNT(*) FROM auto_orders;")
-DST_O=$(sqlite3 "$VDB" "SELECT COUNT(*) FROM auto_orders;")
-SRC_F=$(sqlite3 "$DB"  "SELECT COUNT(*) FROM real_fills;")
-DST_F=$(sqlite3 "$VDB" "SELECT COUNT(*) FROM real_fills;")
+SRC_C=$(sqlite3 "$SNAP" "SELECT COUNT(*) FROM candidates;")
+DST_C=$(sqlite3 "$VDB"  "SELECT COUNT(*) FROM candidates;")
+SRC_O=$(sqlite3 "$SNAP" "SELECT COUNT(*) FROM auto_orders;")
+DST_O=$(sqlite3 "$VDB"  "SELECT COUNT(*) FROM auto_orders;")
+SRC_F=$(sqlite3 "$SNAP" "SELECT COUNT(*) FROM real_fills;")
+DST_F=$(sqlite3 "$VDB"  "SELECT COUNT(*) FROM real_fills;")
+LIVE_C=$(sqlite3 "$DB" "SELECT COUNT(*) FROM candidates;")
 rm -f "$VDB"
-echo "  candidates  源 $SRC_C / 备份 $DST_C"
-echo "  auto_orders 源 $SRC_O / 备份 $DST_O"
-echo "  real_fills  源 $SRC_F / 备份 $DST_F"
-if [ "$DST_C" -lt "$SRC_C" ] || [ "$DST_O" -ne "$SRC_O" ] || [ "$DST_F" -ne "$SRC_F" ]; then
+echo "  candidates  快照 $SRC_C / 还原 $DST_C   (实时库此刻 $LIVE_C,持续写入属正常)"
+echo "  auto_orders 快照 $SRC_O / 还原 $DST_O"
+echo "  real_fills  快照 $SRC_F / 还原 $DST_F"
+if [ "$DST_C" -ne "$SRC_C" ] || [ "$DST_O" -ne "$SRC_O" ] || [ "$DST_F" -ne "$SRC_F" ]; then
   echo "  ❌ 回读行数对不上 —— 备份不可信,已保留文件供人工检查"
   exit 1
 fi
