@@ -73,26 +73,34 @@ if [ "${1:-}" = "--local-only" ]; then
   exit 0
 fi
 
+# 清理历史残留的 worktree(旧版本失败时会留下)
+git -C "$REPO" worktree prune 2>/dev/null || true
+for d in $(git -C "$REPO" worktree list --porcelain 2>/dev/null | awk '/^worktree \/tmp\//{print $2}'); do
+  git -C "$REPO" worktree remove --force "$d" 2>/dev/null || true
+done
+
 WT=$(mktemp -d)
-trap 'rm -f "$SNAP" "$SNAP-wal" "$SNAP-shm"; rm -rf "$WT"' EXIT
+TMPBR="bkpush-$$"
+trap 'rm -f "$SNAP" "$SNAP-wal" "$SNAP-shm"; cd "$REPO" 2>/dev/null; git worktree remove --force "$WT" 2>/dev/null; git branch -D "$TMPBR" 2>/dev/null; rm -rf "$WT"' EXIT
+
 cd "$REPO"
 git worktree add --detach "$WT" >/dev/null 2>&1
 cd "$WT"
-git checkout --orphan "$BRANCH" >/dev/null 2>&1
+# 用一次性临时分支名,避免 "branch already exists" —— 旧版本正是死在这一步,
+# 导致第一次之后的所有异地推送静默失败(本地备份却正常,极难察觉)。
+git checkout --orphan "$TMPBR" >/dev/null 2>&1
 git rm -rf . >/dev/null 2>&1 || true
 cp "$OUT" "$WT/shadow_book.sql.gz"
 cat > "$WT/README.md" <<EOF
 # shadow_book 数据库备份
 
-这是孤儿分支,**每次强推重建,只保留最新一份**,不累积历史。
-不要把它合并进 main。
+孤儿分支,**每次强推重建,只保留最新一份**,不累积历史。不要合并进 main。
 
 - 备份时间: $(date -Is)
 - 文件: shadow_book.sql.gz ($SZ)
 - 行数: candidates $SRC_C / auto_orders $SRC_O / real_fills $SRC_F
 
 ## 恢复
-
 \`\`\`bash
 git fetch origin $BRANCH
 git show origin/$BRANCH:shadow_book.sql.gz > /tmp/b.sql.gz
@@ -102,7 +110,19 @@ sqlite3 /path/to/restored.db "PRAGMA integrity_check;"
 EOF
 git add -A >/dev/null
 git -c user.name=backup -c user.email=backup@local commit -q -m "db backup $TS ($SZ)"
-git push -f origin "$BRANCH" 2>&1 | tail -2
-cd "$REPO"
-git worktree remove --force "$WT" >/dev/null 2>&1 || true
-echo "  ✅ 已推送到 origin/$BRANCH"
+echo "  推送到 origin/$BRANCH ..."
+if git push -f origin "HEAD:refs/heads/$BRANCH" 2>&1 | tail -2 | sed 's/^/    /'; then
+  cd "$REPO"
+  git fetch -q origin "$BRANCH" 2>/dev/null
+  REMOTE_TS=$(git log -1 --format=%ct "origin/$BRANCH" 2>/dev/null || echo 0)
+  NOW=$(date +%s)
+  if [ $((NOW - REMOTE_TS)) -lt 600 ]; then
+    echo "  ✅ 异地备份已更新(远端提交时间距今 $((NOW - REMOTE_TS)) 秒)"
+  else
+    echo "  ❌ 推送后远端未更新,异地备份可能失败 —— 请人工检查"
+    exit 1
+  fi
+else
+  echo "  ❌ 推送失败"
+  exit 1
+fi

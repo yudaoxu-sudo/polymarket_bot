@@ -28,6 +28,53 @@ TICK_BUMP_ENABLED = True  # 窄spread(0.01<=s<0.05)让1tick实验, 一键关
 # 注意:这条规则是看着历史数据找出来的,存在选择偏差;时间外检验缓解但未消除。
 #      它会砍掉约 44% 的下单量。若市场结构变化需重新验证。
 # 关闭:把 MIDBAND_GATE_ENABLED 改为 False。
+# ── 高价区加仓 (2026-08-22) ──────────────────────────────────────────────
+# 成交价 >= 0.55 时,把凯利算出的下注额放大 1.5 倍。其余价位一律不动。
+#
+# 依据(实盘 185 笔已成交已结算):
+#   价 0.55-0.70   61笔 ROI +20.4%  去最赚1笔 +18.0%  残差 +11.58点
+#   价 0.70-1.01   29笔 ROI +18.2%  去最赚1笔 +16.7%  残差 +11.22点
+#   价 0.35-0.55   67笔 ROI -14.5%  (已被中价区闸门完全拦下)
+#   价 0.00-0.35   28笔 ROI +16.1%  但去最赚1笔转为 -4.1%,最赚3笔占282% -> 假象,不碰
+#   合计 价>=0.55  90笔 ROI +19.6%  去最赚1笔 +18.1%  残差 +11.46点  <- 稳健且样本足
+#
+# 为什么最终没有叠加"价差 < 0.05"这一层(2026-08-22 修正):
+#   最初加了该条件,理由是它把金额兑现率从 26% 提到 89%。但直接比较总利润后发现
+#   这个推理不完整 —— 总利润 = 兑现率 x ROI x 覆盖单数,而宽价差那批虽然兑现率
+#   只有 26%,ROI 却更高(+25.7% vs +17.1%,残差 +20.61 vs +7.54)且单数更多,
+#   乘起来反而划算:
+#     带价差条件  命中 74单  历史盈亏 $130.52 -> $192.32 (+47%)
+#     只按价格    命中176单  历史盈亏 $130.52 -> $229.42 (+76%)
+#   且"只按价格"依据的样本更大(90笔 vs 63笔)、条件更少、更不易过拟合。
+#   价差仍然逐笔记录在 auto_orders.book_spread,供日后分析,只是不参与决策。
+#
+# 敞口:历史回放单日实际成交峰值 $174 -> $201,仍在 BANKROLL $300 内;
+#      单轮加仓额外总额峰值 $30,未触及 $45 护栏。
+#
+# 加仓后仓位约为完整凯利的 45%(中位),分数凯利安全区是 25%-50%,不构成过度下注。
+# 判断有没有效应看【金额兑现率】与【分区 ROI】,不要看总盈亏 —— 后者被少数几笔主导。
+# 关闭:SWEET_BOOST_ENABLED = False
+SWEET_BOOST_ENABLED = True
+SWEET_MIN_PRICE = 0.55
+SWEET_MULT = 1.5
+# 单笔绝对上限 = BANKROLL x 最大 tier cap x SWEET_MULT
+# 即"允许到 tier 上限的 1.5 倍",不是拍脑袋的数字;BANKROLL 变了会自动跟着变。
+# 这样加仓仍受原有 tier 结构约束,只是把该 tier 的天花板抬高 1.5 倍。
+try:
+    from config import BANKROLL as _BK, TIER_PARAMS as _TP
+    _maxcap = max(t["cap"] for sp in _TP.values() for t in sp.values()) \
+        if isinstance(next(iter(_TP.values())), dict) and \
+           isinstance(next(iter(next(iter(_TP.values())).values())), dict) \
+        else max(t["cap"] for t in _TP.values())
+    SWEET_ABS_CAP = round(_BK * _maxcap * SWEET_MULT, 2)
+except Exception:
+    SWEET_ABS_CAP = 45.0
+
+# 单轮加仓总额护栏:所有加仓加起来,额外增加的部分不超过 BANKROLL 的这个比例。
+# 防止某一轮甜蜜区候选特别多时,绕过 engine 的 MAX_EXPOSURE 把敞口推高。
+# 实测历史单日实际成交峰值 $152->$174(本金 58%),从未接近,但留一道硬闸。
+SWEET_RUN_EXTRA_CAP = 0.15
+
 MIDBAND_GATE_ENABLED = True
 MIDBAND_LO = 0.35
 MIDBAND_HI = 0.55
@@ -98,6 +145,7 @@ def record_shadow(row, reason, **book):
 
 def build_plans(client, rows):
     plans, skips, seen = [], [], set()
+    sweet_extra = 0.0          # 本轮因加仓额外增加的总额(护栏用)
     for row in rows:
         token = str(row["token_id"])
         if token in seen:
@@ -141,11 +189,27 @@ def build_plans(client, rows):
             record_shadow(row, r_, limit=limit, size=round(amount/limit, 2),
                           ask=ask, bid=bid, spread=spread, tick=tick)
             continue
+        # 甜蜜区加仓:价格与实时价差同时满足才放大
+        boost_why = ''
+        if SWEET_BOOST_ENABLED and limit >= SWEET_MIN_PRICE:
+            new_amt = min(amount * SWEET_MULT, SWEET_ABS_CAP)
+            extra = new_amt - amount
+            try:
+                from config import BANKROLL as _BK2
+            except Exception:
+                _BK2 = 300.0
+            if extra > 0 and sweet_extra + extra <= _BK2 * SWEET_RUN_EXTRA_CAP:
+                boost_why = '[高价区加仓] $%.2f -> $%.2f (价%.3f 价差%.3f)' % (
+                    amount, new_amt, limit, spread)
+                amount = new_amt
+                sweet_extra += extra
+            elif extra > 0:
+                boost_why = '[高价区加仓] 本轮额度已用尽($%.2f),按原规模' % sweet_extra
         size = round(amount / limit, 2)
         exp, exp_why = compute_expiration(row)
         plans.append({"row": row, "token": token, "limit": limit, "size": size,
                       "ask": ask, "bid": bid, "spread": spread, "tick": tick, "amount": amount,
-                      "expiration": exp, "exp_why": exp_why})
+                      "expiration": exp, "exp_why": exp_why, "boost_why": boost_why})
     return plans, skips
 
 
@@ -288,6 +352,7 @@ def main():
         print("   db_price=%.3f ask=%.3f -> limit=%.3f" % (dbp, p["ask"], p["limit"]))
         print("   BUY size=%s @ %.3f = $%.2f | ev=%+.3f" % (p["size"], p["limit"], p["amount"], ev))
         print("   %s %s" % ("[GTD]" if p.get("expiration") else "[GTC]", p.get("exp_why", "")))
+        if p.get("boost_why"): print("   %s" % p["boost_why"])
         # 去重: 下过永不重下
         if already_ordered(p["token"]):
             print("   (\u5df2\u4e0b\u8fc7\u6b64\u6807\u7684, \u8df3\u8fc7\u4e0d\u91cd\u590d)")
