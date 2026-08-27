@@ -132,3 +132,49 @@ cp /root/polymarket_bot/auto_trade.py.bak_20260821_midband /root/polymarket_bot/
 
 所以影子样本**替代不了实盘**，但足以先筛掉明显不该碰的档位——
 这正是它在本方案中的定位。
+
+---
+
+## 干预记录 #2 — 2026-08-27 23:30 CST  赔率白名单扩容
+
+**起因**：报警 F 首次触发（候选 76,覆盖 20,26%）。
+
+**排查结论**：不是抓取故障、不是额度、不是 API 抖动（同参数连打两次返回完全一致）。
+根因是我们自己的 `BOOKMAKER_PRIORITY` 白名单太窄：当日 API 返回 220 场有赔率的比赛，
+名单内仅命中 116 场，**104 场（Superbet 86 / Betfair 7 等）因博彩商不在名单被整场丢弃**。
+`api_tennis_fetcher._pick_bookmaker_prices()` 要求主客双方都有同一家名单内博彩商的报价，
+否则返回 (None,None,None)，该场 p_source='missing'，`engine.py:21` 直接跳过。
+
+**改动**：`config.py` 的 `BOOKMAKER_PRIORITY` 末尾追加 "Superbet", "Betfair"。
+放在**最末位** => 现有有赔率的比赛完全不受影响（仍按原优先级选盘），
+仅把「本来直接丢弃」的比赛救回来。属纯增量。
+
+**上线前校验**（24 场两家都报价的重叠样本，去 vig 后概率对比 Pinnacle）：
+| 指标 | Superbet | Betfair |
+|---|---|---|
+| 平均偏移 | +0.0036 | -0.0132 |
+| 中位绝对偏差 | 0.0059 | 0.0117 |
+| 偏差 >0.05 占比 | 4% | 12% |
+| 偏差 >0.10 占比 | 0% | 0% |
+| 抽水率 | 7.1% | 6.9% |（Pinnacle 4.8%）
+
+**效果**：赔率池 117 -> 215 场（+84%）。
+
+**已知局限（务必记住）**：
+1. 重叠的 24 场偏热门赛事；Superbet **独家**报价的 86 场多为冷门，其质量**未经验证**。
+2. 单日快照，非跨期样本。
+3. 抽水率高 2.3 个百分点 = 盘更软，去 vig 只能消除一阶偏差。
+
+**复盘办法**：`p_source` 已入库。按来源分层比较结算残差：
+```sql
+SELECT p_source, COUNT(*), AVG(outcome='WIN')-AVG(price)
+FROM candidates WHERE run_timestamp>='2026-08-27T23' AND outcome IN('WIN','LOSS')
+GROUP BY p_source;
+```
+若 Superbet 组残差显著为负 -> 从名单删除。
+
+**对干预 #1（甜蜜区加仓，08-22 上线）的影响**：本次改动扩大了候选池，
+会稀释加仓效果的观测。复盘加仓时**必须排除新增来源**：
+`WHERE p_source NOT IN ('Superbet','Betfair')`。
+
+**回滚**：删掉 config.py 里那两行即可，无需重启（每跑重新 import）。
