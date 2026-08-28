@@ -55,6 +55,41 @@ def _check_data_source_dead(log_path=LOG_PATH, lookback_hours=1):
                       "等 5-10 分钟自动恢复,持续报错则检查 IP")
     return alerts
 
+# ── 2026-08-28 追加:区分「真故障」和「远期盘还没开盘」──────────────────
+# 起因:08-28 23:00 报警,候选 214 覆盖 16%。拆开看:12h 内开赛的盘覆盖 89%,
+#      36h 以外的 174 个(美网正赛,08-30 才打)覆盖 0% —— 博彩商还没开盘,
+#      加上 api_tennis_fetcher 本来就只抓 today/tomorrow 两天,后天的根本取不到。
+# 对照:06-23 和 07-10 两次表面相似的报警,近期盘覆盖是 0% 和 2%,且整天不恢复
+#      —— 那才是真故障(07-10 那次 API-Tennis 挂了三天,当时没报警没人发现)。
+# 所以判据改成:全量覆盖低时,再看近期盘。近期盘健康 => 远期未开盘,不报。
+# 只会抑制误报,不会掩盖真故障:真故障时近期盘同样取不到赔率。
+NEAR_HOURS  = 12   # 只看这么多小时内开赛的盘
+NEAR_MIN_N  = 10   # 近期盘少于这么多个,样本不足,照旧报警
+NEAR_OK_PCT = 60   # 近期盘覆盖率达到这个数,判定数据源健康
+
+
+def _near_term_coverage(hours=NEAR_HOURS):
+    """最后一跑里,hours 小时内开赛的候选的赔率覆盖。
+
+    返回 (n, covered, pct);任何异常或无样本时 pct 为 None,调用方据此放弃抑制。
+    注意 start_time 存的是带时区的 UTC(2026-08-30T15:00:00+00:00),
+    run_timestamp 是服务器本地 CST,两者不能直接比 —— 用 datetime() 归一到 UTC。
+    """
+    try:
+        cur = _get_conn().cursor()
+        row = cur.execute(
+            "SELECT COUNT(*), SUM(p_raw IS NOT NULL) FROM candidates "
+            "WHERE run_timestamp=(SELECT MAX(run_timestamp) FROM candidates) "
+            "AND start_time IS NOT NULL "
+            "AND datetime(start_time) < datetime('now', ?)",
+            ("+%d hours" % hours,)).fetchone()
+        n = int(row[0] or 0)
+        k = int(row[1] or 0)
+        return n, k, (int(round(k * 100.0 / n)) if n else None)
+    except Exception:
+        return 0, 0, None
+
+
 def _check_odds_coverage(log_path=LOG_PATH, min_pct=30):
     """F. 赔率覆盖率过低就报警 —— 查结果,不查原因。
 
@@ -95,6 +130,14 @@ def _check_odds_coverage(log_path=LOG_PATH, min_pct=30):
     if total == 0 or pct >= min_pct:
         return alerts
 
+    # 全量覆盖低,但近期盘健康 -> 是远期盘未开盘,不是故障
+    near_n, near_k, near_pct = _near_term_coverage()
+    if near_n >= NEAR_MIN_N and near_pct is not None and near_pct >= NEAR_OK_PCT:
+        print("[报警F] 全量覆盖 %d%%(%d/%d)偏低,但 %dh 内开赛的盘覆盖 %d%%(%d/%d)正常"
+              " -> 判定为远期盘尚未开盘,不报警"
+              % (pct, covered, total, NEAR_HOURS, near_pct, near_k, near_n))
+        return alerts
+
     # 能判断原因就带上,判断不了也照样报
     why = "原因未知"
     blob = "".join(tail)
@@ -107,12 +150,21 @@ def _check_odds_coverage(log_path=LOG_PATH, min_pct=30):
     elif re.search(r"API-Tennis:\s*0\s*场", blob):
         why = "API-Tennis 返回 0 场(非欠费、非网络,需人工看 run.log)"
 
+    if near_pct is None:
+        near_txt = "%dh 内开赛的盘: 一个都没有,无法判断是不是真故障" % (NEAR_HOURS,)
+    elif near_n < NEAR_MIN_N:
+        near_txt = "%dh 内开赛的盘: 只有 %d 个(%d 个有赔率),不足 %d 个,样本太小无法判断" % (
+            NEAR_HOURS, near_n, near_k, NEAR_MIN_N)
+    else:
+        near_txt = "%dh 内开赛的盘: %d/%d (%d%%) <- 这个也低才是真故障" % (
+            NEAR_HOURS, near_k, near_n, near_pct)
     alerts.append("🔴 *报警 F: 这一跑赔率覆盖率异常低*\n"
                   "候选 %d 个,只有 %d 个有赔率(%d%% < %d%%)\n"
                   "%s\n"
+                  "%s\n"
                   "⚠️ 覆盖率低时引擎判不了,会把候选全推进人工审查,"
                   "表现和\"今天行情平淡\"一模一样,别误判。"
-                  % (total, covered, pct, min_pct, why))
+                  % (total, covered, pct, min_pct, near_txt, why))
     return alerts
 
 
