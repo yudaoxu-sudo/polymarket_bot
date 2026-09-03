@@ -4,6 +4,27 @@ Pinnacle 赔率抓取（通过 The Odds API）
 """
 import requests
 from config import ODDS_API_KEY
+
+# 2026-09-03 备用 key 池:当前 key 额度耗尽(401/429)自动切换到下一把。
+# 由徐宇凡提供,均已实测有效。用完可继续追加。
+ODDS_KEY_POOL = [
+    ODDS_API_KEY,
+    "6b4c679ec912fbb2a32fdf0f690bad26",
+    "c000cc3e5017cc3dd685888ae8e932da",
+    "00d958a552c047157146e01ff97886e8",
+]
+_key_idx = 0
+
+
+def _current_key():
+    return ODDS_KEY_POOL[_key_idx % len(ODDS_KEY_POOL)]
+
+
+def _rotate_key():
+    global _key_idx
+    _key_idx += 1
+    print("   [Odds API] 额度耗尽,切换到第 %d 把 key" % (_key_idx + 1))
+    return _current_key()
 import datetime as _dtmod
 
 
@@ -91,37 +112,67 @@ def fetch_pinnacle_odds(sport):
     # 每 2 小时会是 12 跑/天 × 3 = 1080/月,爆额度;每 6 小时 = 4 跑/天 × 3 = 360/月,
     # 同时 cron 可以铺满 24 小时,盲区消失。
     # 恢复原样:把 EVERY_N_HOURS 改回 1,并把 cron 改回 17 行。
-    EVERY_N_HOURS = 6
-    if _dtmod.datetime.now().hour % EVERY_N_HOURS != 0:
+    # 2026-09-03 v2:改成「按需抓」——Poly 扫到新盘且没赔率时才调,
+    # 跟上盘节奏同步,不再拍脑袋定固定间隔。两道保险:
+    #   1) 距上次真实调用 < MIN_GAP_MIN 分钟 -> 跳过(防暴烧)
+    #   2) 本轮新 token 数 < NEW_TOKEN_TRIGGER -> 跳过(没新盘就不用刷)
+    # 额度耗尽自动轮换到下一把 key。
+    MIN_GAP_MIN = 30
+    NEW_TOKEN_TRIGGER = 10
+    _stamp = "/root/polymarket_bot/.pinnacle_last_call"
+    import time as _t
+    try:
+        with open(_stamp) as _f:
+            _last = float(_f.read().strip())
+    except Exception:
+        _last = 0.0
+    if _t.time() - _last < MIN_GAP_MIN * 60:
         return [], None
+    # 本轮有多少个 Polymarket token 是库里没见过的新盘
+    try:
+        import sqlite3 as _sq, os as _os
+        _newtok = int(_os.environ.get("PM_NEW_TOKENS", "-1"))
+    except Exception:
+        _newtok = -1
+    if _newtok >= 0 and _newtok < NEW_TOKEN_TRIGGER:
+        return [], None
+    try:
+        with open(_stamp, "w") as _f:
+            _f.write(str(_t.time()))
+    except Exception:
+        pass
     # ─────────────────────────────────────────────────────────────────────
     sport_keys = _get_sport_keys(sport)
     if not sport_keys:
         return [], None
 
     all_games = []
+    r = None
     for key in sport_keys:
         url = f"{ODDS_API_BASE}/{key}/odds"
-        params = {
-            "apiKey": ODDS_API_KEY,
-            "regions": "eu",            # Pinnacle 在 eu 区域
-            "markets": "h2h",           # 胜负盘
-            "oddsFormat": "decimal",
-            "bookmakers": "pinnacle",   # 只要 Pinnacle
-        }
-        try:
-            r = requests.get(url, params=params, timeout=30)
-            if r.status_code == 401:
-                raise RuntimeError(f"Odds API Key 无效或已过期")
-            if r.status_code == 429:
-                raise RuntimeError(f"Odds API 配额用尽")
-            r.raise_for_status()
-            games = r.json()
-        except RuntimeError:
-            raise
-        except Exception as e:
-            # 某个 sport_key 请求失败不影响其他
-            print(f"[警告] {key} 抓取失败: {e}")
+        games = None
+        # 2026-09-03: 401/429 不再直接 raise,改为轮换到下一把 key 重试,
+        # 池里全部用尽才放弃(返回已抓到的部分,不中断主流程)。
+        for _attempt in range(len(ODDS_KEY_POOL)):
+            params = {
+                "apiKey": _current_key(),
+                "regions": "eu",            # Pinnacle 在 eu 区域
+                "markets": "h2h",           # 胜负盘
+                "oddsFormat": "decimal",
+                "bookmakers": "pinnacle",   # 只要 Pinnacle
+            }
+            try:
+                r = requests.get(url, params=params, timeout=30)
+                if r.status_code in (401, 429):
+                    _rotate_key()
+                    continue
+                r.raise_for_status()
+                games = r.json()
+                break
+            except Exception as e:
+                print(f"[警告] {key} 抓取失败: {e}")
+                break
+        if games is None:
             continue
 
         for g in games:

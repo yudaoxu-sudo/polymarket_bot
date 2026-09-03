@@ -16,6 +16,17 @@ from engine import analyze
 from db_logger import log_run, init_db
 from telegram_push import send, send_error, format_report
 
+# 2026-09-03 cron 改成每5分钟后,Step5 的候选推送+心跳会变成 288 条/天。
+# 按用户要求:只在「真的挂了单」时推送(由 auto_trade 子进程自己发)。
+# 这里把 Step5 的四处 send 走 _cand_send,受开关控制。恢复推送:改回 True。
+PUSH_CANDIDATES = False
+
+
+def _cand_send(*a, **k):
+    if PUSH_CANDIDATES:
+        return send(*a, **k)
+    return None
+
 
 def main():
     start_time = datetime.now()
@@ -61,6 +72,28 @@ def main():
         health["api_tennis"] = {"status": "FAIL", "detail": str(e)[:200], "days_left": get_expiry_days_left()}
         print(f"  ⚠️ API-Tennis 失败: {e}")
         # 不 return，继续走 NBA + 人工审查
+
+    # 2026-09-03: 统计本轮有多少个 Polymarket token 是库里没见过的新盘,
+    # 传给 pinnacle_fetcher 决定要不要调 Odds API(按需抓,跟上盘节奏同步)。
+    try:
+        import os as _os, sqlite3 as _sq3
+        _toks = set()
+        for _e in pm_events:
+            for _m in (_e.get("markets") or []):
+                _t = str(_m.get("token_id") or "")
+                if _t:
+                    _toks.add(_t)
+        _c = _sq3.connect("/root/polymarket_data/shadow_book.db")
+        _known = set(x[0] for x in _c.execute(
+            "SELECT DISTINCT token_id FROM candidates WHERE token_id IS NOT NULL"))
+        _c.close()
+        _newn = len(_toks - _known)
+        _os.environ["PM_NEW_TOKENS"] = str(_newn)
+        print("  (本轮新盘 %d 个)" % _newn)
+    except Exception as _ne:
+        import os as _os
+        _os.environ["PM_NEW_TOKENS"] = "-1"
+        print("  (新盘统计失败,Odds API 按最小间隔抓: %s)" % _ne)
 
     # ========== Step 2B: 抓 Pinnacle via Odds API（NBA + 网球兜底）==========
     print("Step 2B: 抓 Pinnacle/Odds API（NBA + 网球兜底）...")
@@ -175,7 +208,7 @@ def main():
             report = format_report(_result_new, BANKROLL, odds_quota, health=health)
             if _supp:
                 report += f"\n\n(\u53e6\u6709 {len(_supp)} \u4e2a\u4eca\u65e5\u5df2\u63a8\u9001, \u4e0d\u91cd\u590d)"
-            send(report)
+            _cand_send(report)
             _now = _dt.datetime.now().isoformat()
             for _a in _new:
                 _tk = str(_a.get("token_id") or "")
@@ -213,15 +246,15 @@ def main():
                 if _days_left is not None:
                     _heartbeat.append(f"API-Tennis：剩 {_days_left} 天")
 
-                send("\n".join(_heartbeat))
+                _cand_send("\n".join(_heartbeat))
             except Exception as _hb_e:
                 print(f"  ⚠️ 心跳摘要生成失败，回退简单提示: {_hb_e}")
-                send(f"ℹ️ 本轮无新标的（{len(_supp)} 个今日已推送过）")
+                _cand_send(f"ℹ️ 本轮无新标的（{len(_supp)} 个今日已推送过）")
         _db.close()
     except Exception as _e:
         print(f"  \u26a0\ufe0f \u63a8\u9001\u53bb\u91cd\u5f02\u5e38\uff0c\u56de\u9000\u6574\u4efd\u63a8\u9001: {_e}")
         report = format_report(result, BANKROLL, odds_quota, health=health)
-        send(report)
+        _cand_send(report)
 
     elapsed = (datetime.now() - start_time).total_seconds()
     print(f"[完成] 耗时 {elapsed:.1f}s")

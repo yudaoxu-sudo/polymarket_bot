@@ -33,6 +33,13 @@ def _fetch_raw(method, date_start, date_stop):
     r.raise_for_status()
     data = r.json()
     if data.get("success") != 1:
+        # 2026-09-03 补上真正的额度/订阅失效检测。
+        # config.py 里注明「以 cod=1006 实时检测为准」,但代码里从来没实现过。
+        _res = str(data.get("result") or "")
+        _cod = str(data.get("cod") or data.get("code") or "")
+        if "1006" in _cod or "1006" in _res or any(
+                k in _res.lower() for k in ("limit", "quota", "subscription", "expired", "payment")):
+            raise RuntimeError("API-Tennis 额度/订阅失效(cod=%s): %s" % (_cod, _res[:120]))
         raise RuntimeError(f"API-Tennis {method} 失败: {data}")
     return data.get("result")
 

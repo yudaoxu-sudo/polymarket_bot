@@ -54,7 +54,12 @@ TICK_BUMP_ENABLED = True  # 窄spread(0.01<=s<0.05)让1tick实验, 一键关
 # 加仓后仓位约为完整凯利的 45%(中位),分数凯利安全区是 25%-50%,不构成过度下注。
 # 判断有没有效应看【金额兑现率】与【分区 ROI】,不要看总盈亏 —— 后者被少数几笔主导。
 # 关闭:SWEET_BOOST_ENABLED = False
-SWEET_BOOST_ENABLED = True
+SWEET_BOOST_ENABLED = False   # 2026-09-03 实盘加密扫盘前关闭。三条理由:
+                              #  1 上线依据脆弱:当初 CI 下界仅 +0.22
+                              #  2 样本外反转:上线前 +16.8% -> 上线后 -14.6%,实亏 $20.24
+                              #  3 SWEET_RUN_EXTRA_CAP 是每跑重置的 15%,
+                              #    跑批从 24次/天 变 288次/天 = 加仓预算放大 12 倍
+                              # 重开只需改回 True。
 SWEET_MIN_PRICE = 0.55
 SWEET_MULT = 1.5
 # 单笔绝对上限 = BANKROLL x 最大 tier cap x SWEET_MULT
@@ -75,7 +80,10 @@ except Exception:
 # 实测历史单日实际成交峰值 $152->$174(本金 58%),从未接近,但留一道硬闸。
 SWEET_RUN_EXTRA_CAP = 0.15
 
-MIDBAND_GATE_ENABLED = True
+MIDBAND_GATE_ENABLED = False  # 2026-09-03 关闭,回到 08-22 前配置。
+                              # 反事实(1000次抽样×3种成交率假设):不拦中价区,
+                              # 08-21后盈亏中位 -$84.64,实际 -$100.11,不改少亏 $15.47。
+                              # 三种假设方向一致。注意:不改依然是亏的,只是少亏。
 MIDBAND_LO = 0.35
 MIDBAND_HI = 0.55
 
