@@ -259,6 +259,38 @@ def run_alerts(pm_event_count):
         alerts += _check_odds_coverage()
     except Exception as e:
         print("  [alert F 异常]", e)
+    # ── 2026-09-05 报警节流 ───────────────────────────────────────────────
+    # cron 从每小时改成每5分钟后,同一个报警一小时会发 12 条。
+    # 原设计"不抑制重复"在每小时跑批时合理,现在是垃圾信息。
+    # 规则:同一类报警(按标题首行区分) THROTTLE_MIN 分钟内只发一次。
+    #      状态从"有"变"无"再变"有"不受影响 —— 因为记录的是发送时间,不是状态。
+    # 关掉节流:把 THROTTLE_MIN 设为 0。
+    THROTTLE_MIN = 60
+    _STATE = "/root/polymarket_bot/.alert_last_sent.json"
+    if THROTTLE_MIN > 0 and alerts:
+        import json as _j, time as _t, os as _os, re as _re
+        try:
+            _last = _j.load(open(_STATE)) if _os.path.exists(_STATE) else {}
+        except Exception:
+            _last = {}
+        _now = _t.time()
+        _keep, _skipped = [], []
+        for _a in alerts:
+            _key = _re.sub(r"[^\u4e00-\u9fffA-Za-z ]", "", _a.split("\n")[0])[:40]
+            if _now - float(_last.get(_key, 0)) >= THROTTLE_MIN * 60:
+                _keep.append(_a); _last[_key] = _now
+            else:
+                _skipped.append(_key)
+        if _skipped:
+            print("  [alert] 节流跳过 %d 条(%d分钟内已发过): %s"
+                  % (len(_skipped), THROTTLE_MIN, ", ".join(_skipped[:3])))
+        try:
+            _j.dump(_last, open(_STATE, "w"))
+        except Exception:
+            pass
+        alerts = _keep
+    # ─────────────────────────────────────────────────────────────────────
+
     if not alerts:
         return
     msg = "🚨 *系统警报* 🚨\n" + ("\n\n".join(alerts))
