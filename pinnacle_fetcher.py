@@ -117,8 +117,8 @@ def fetch_pinnacle_odds(sport):
     #   1) 距上次真实调用 < MIN_GAP_MIN 分钟 -> 跳过(防暴烧)
     #   2) 本轮新 token 数 < NEW_TOKEN_TRIGGER -> 跳过(没新盘就不用刷)
     # 额度耗尽自动轮换到下一把 key。
-    MIN_GAP_MIN = 30
-    NEW_TOKEN_TRIGGER = 10
+    MIN_GAP_MIN = 120
+    NEW_TOKEN_TRIGGER = 1
     _stamp = "/root/polymarket_bot/.pinnacle_last_call"
     import time as _t
     try:
