@@ -27,6 +27,9 @@ DB = "/root/polymarket_data/shadow_book.db"
 CREDS = BASE + "/.clob_creds"
 LOG = BASE + "/stop_loss_events.jsonl"
 STATE = BASE + "/.stop_loss_fired.json"   # 已触发过的 token,避免重复挂单
+LASTBID = BASE + "/.stop_loss_lastbid.json"  # 上次记录的 bid,只在变化时才写日志
+# 2026-09-09: 原来每分钟给同一标的记一条,一天 1.6MB,99%是重复的 bid=0.000。
+# 改成只在 bid 变化时记 —— 轨迹信息一点不丢,体积降两个数量级。
 
 THRESHOLDS = [(0.65, 1.01, 0.12),
               (0.50, 0.65, 0.15),
@@ -131,7 +134,13 @@ def main():
             try:
                 from py_clob_client_v2.clob_types import OrderArgs, OrderType, PartialCreateOrderOptions
                 from py_clob_client_v2.order_builder.constants import SELL
-                px = max(round(th, 2), 0.01)          # 挂在阈值价,等人接
+                # 2026-09-09 实测结论:限价挂单没用。8个触发标的里7个触发后价格
+                # 一路向下再没回来,买盘 46%~100% 的时间为 0。唯一能卖的窗口是触发
+                # 那一瞬间。所以改成市价:挂在最差买档之下,确保立即吃穿现有买盘。
+                if not bids:
+                    raise RuntimeError("无买盘,市价单无法成交")
+                worst = bids[-1][0]
+                px = max(round(worst - 0.01, 2), 0.01)
                 tick = "0.01"
                 resp = client.create_and_post_order(
                     order_args=OrderArgs(token_id=tk, price=px, size=round(size, 2), side=SELL),
@@ -148,9 +157,24 @@ def main():
         hits.append(rec)
 
     if hits:
+        try:
+            lastb = json.load(open(LASTBID))
+        except Exception:
+            lastb = {}
+        wrote = 0
         with open(LOG, "a") as f:
             for rec in hits:
-                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                k = rec["token"]
+                if lastb.get(k) != rec["top_bid"]:      # 只在 bid 变化时记
+                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    lastb[k] = rec["top_bid"]
+                    wrote += 1
+        try:
+            json.dump(lastb, open(LASTBID, "w"))
+        except Exception:
+            pass
+        if wrote:
+            print("  (写入 %d 条新记录, %d 条 bid 未变已跳过)" % (wrote, len(hits) - wrote))
     if live:
         try:
             json.dump(sorted(fired), open(STATE, "w"))
