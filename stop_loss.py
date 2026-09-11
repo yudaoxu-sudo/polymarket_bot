@@ -82,7 +82,21 @@ def main():
                            params={"user": cr.get("funder")}, timeout=20).json()
     except Exception as e:
         print("[stop_loss] 取持仓失败: %s" % str(e)[:120]); return
-    alive = [p for p in pos if float(p.get("size") or 0) > 0.01]
+    # 2026-09-11 修:data-api 偶尔返回字符串(错误信息)而非列表,
+    # 原来直接 p.get() 会抛 AttributeError 导致整轮跳过。
+    # 止损窗口只有几分钟,漏一轮就可能错过唯一能卖的时刻,所以必须防住。
+    if not isinstance(pos, list):
+        print("[stop_loss] 持仓接口返回异常(%s): %s" % (type(pos).__name__, str(pos)[:160]))
+        return
+    alive = []
+    for p in pos:
+        if not isinstance(p, dict):
+            continue
+        try:
+            if float(p.get("size") or 0) > 0.01:
+                alive.append(p)
+        except (TypeError, ValueError):
+            continue
     con = sqlite3.connect(DB); con.row_factory = sqlite3.Row
 
     client = None
