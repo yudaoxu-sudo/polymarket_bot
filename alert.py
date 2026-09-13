@@ -248,7 +248,11 @@ def run_alerts(pm_event_count):
     except Exception as e:
         print(f"  [alert C 异常] {e}")
     try:
-        alerts += _check_api_tennis_quota()
+        # 2026-09-14 按徐宇凡要求关闭报警D:它倒数的是 config 里猜的到期日,
+        # 不是真实额度,会在 key 还能用时误报。真失效由报警A 实时检测
+        # ("Please make the payment" / cod=1006),09-05 那次已验证能准确报出。
+        # 恢复:去掉下一行的 "pass  # "。
+        pass  # alerts += _check_api_tennis_quota()
     except Exception as e:
         print(f"  [alert D 异常] {e}")
     try:
