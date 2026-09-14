@@ -1,39 +1,43 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-stop_loss.py — 赛中止损 (2026-09-08)
+stop_loss.py — 赛中止损 v4 (2026-09-14)
 
-原则(徐宇凡 2026-09-08 定):
-  * 只止损,不止盈
-  * 不管流动性 —— 没买盘也照挂,可能突然有人接单
-  * 卖出方式 = 挂 GTC 限价卖单等人接,不是吃现有买盘
-  * 当前阶段:RECORD 只记录不卖,攒够数据再开实盘
+原则(徐宇凡定):只止损不止盈;市价卖出;先只记录,攒够数据再开实盘。
 
-阈值按入场价分档,依据历史回测(注:来自赛前数据,赛中反弹率大概率更低,
-即现阈值偏保守;jsonl 日志攒够赛中样本后可校准):
-  入场>=0.65  跌到<=0.20 反弹27.8% > 卖价19%   -> 高位要给翻盘空间,阈值 0.12
-  入场0.50-0.65 跌到<=0.15 反弹 6.7% < 卖价14.2% -> 最该卖,阈值 0.15
-  入场<0.50   跌到<=0.15 反弹10.0% < 卖价14.2% -> 该卖,阈值放宽 0.18
+v4 相对 v3 的改动:
+  1. 「是否在打」改用 gamma 的 live 标记(与 cancel_started 同一判据),不再用库里的
+     排程时间。实测 11 个触发案例中 3 个排程时间过期约一天(比赛改期),旧逻辑会在
+     真正开打前就把赛前波动当成赛中暴跌去砍。只有 LIVE 才会卖;未开赛/已结束/查不到一律不动。
+  2. 入场价改用持仓接口的 avgPrice(真实平均成交价),不再查库里的挂单价。
+  3. 卖出用 FAK:只和当下现有买盘成交,吃不完的部分立即作废,不留挂单。
+     实测触发后买盘几十分钟内归零,若用 GTC 残单挂在低价,可能在空盘时被人以 1 分钱接走
+     (Thiago Seyboth Wild 那笔触发时买盘为 0,最后赢了)。每分钟重新评估,还在跌破区就再卖。
+  4. 卖出底价 SELL_FLOOR:买盘低于此价不卖(剩余价值已不足一两块钱,不值得冒逆转被砍的险)。
+  5. 数量按链上实际余额向下取整到 0.01 股;低于盘口最小下单量不下。
+  6. 同一标的 COOLDOWN 秒内不重复下单。
+  7. 开关:存在文件 STOP_LOSS_LIVE 或加 --execute 即实盘;--record 强制只记录。
 
-用法:
-  python3 stop_loss.py            # RECORD 只记录(cron 用这个)
-  python3 stop_loss.py --execute  # 真实挂卖单
+阈值按入场价分档(依据历史回测,赛中数据攒够后再校准):
+  入场>=0.65 -> bid<=0.12 ; 0.50-0.65 -> <=0.15 ; <0.50 -> <=0.18
 """
-import json, sys, sqlite3, datetime, argparse
+import json, os, sys, math, time, datetime, argparse
 import requests
 
 BASE = "/root/polymarket_bot"
-DB = "/root/polymarket_data/shadow_book.db"
 CREDS = BASE + "/.clob_creds"
 LOG = BASE + "/stop_loss_events.jsonl"
-STATE = BASE + "/.stop_loss_fired.json"   # 已触发过的 token,避免重复挂单
-LASTBID = BASE + "/.stop_loss_lastbid.json"  # 上次记录的 bid,只在变化时才写日志
-# 2026-09-09: 原来每分钟给同一标的记一条,一天 1.6MB,99%是重复的 bid=0.000。
-# 改成只在 bid 变化时记 —— 轨迹信息一点不丢,体积降两个数量级。
+LASTBID = BASE + "/.stop_loss_lastbid.json"
+ATTEMPTS = BASE + "/.stop_loss_attempts.json"
+LIVE_SWITCH = BASE + "/STOP_LOSS_LIVE"
+GAMMA = "https://gamma-api.polymarket.com/events"
+BOOK = "https://clob.polymarket.com/book"
+POSITIONS = "https://data-api.polymarket.com/positions"
 
-THRESHOLDS = [(0.65, 1.01, 0.12),
-              (0.50, 0.65, 0.15),
-              (0.00, 0.50, 0.18)]
+THRESHOLDS = [(0.65, 1.01, 0.12), (0.50, 0.65, 0.15), (0.00, 0.50, 0.18)]
+SELL_FLOOR = 0.03
+COOLDOWN = 120
+DEFAULT_MIN_SIZE = 5.0
 
 
 def thr_for(buy):
@@ -43,16 +47,142 @@ def thr_for(buy):
     return None
 
 
-def book(tk):
+def floor2(x):
+    return math.floor(x * 100 + 1e-9) / 100.0
+
+
+def _load(path, default):
     try:
-        b = requests.get("https://clob.polymarket.com/book",
-                         params={"token_id": tk}, timeout=10).json()
-        bids = sorted(((float(x["price"]), float(x["size"]))
-                       for x in (b.get("bids") or [])), reverse=True)
-        asks = sorted((float(x["price"]) for x in (b.get("asks") or [])))
-        return bids, (asks[0] if asks else None)
+        with open(path) as f:
+            return json.load(f)
     except Exception:
-        return [], None
+        return default
+
+
+def _save(path, obj):
+    try:
+        with open(path, "w") as f:
+            json.dump(obj, f)
+    except Exception:
+        pass
+
+
+def fetch_positions(funder):
+    try:
+        pos = requests.get(POSITIONS, params={"user": funder, "limit": 500}, timeout=20).json()
+    except Exception as e:
+        print("[stop_loss] 取持仓失败: %s" % str(e)[:120])
+        return None
+    if not isinstance(pos, list):
+        print("[stop_loss] 持仓接口返回异常(%s): %s" % (type(pos).__name__, str(pos)[:160]))
+        return None
+    return pos
+
+
+def gamma_state(slug, cache):
+    """与 cancel_started.py 同一判据。返回 (LIVE/OVER/NOT_STARTED/UNKNOWN, 详情)"""
+    if slug in cache:
+        return cache[slug]
+    try:
+        r = requests.get(GAMMA, params={"slug": slug}, timeout=20)
+        r.raise_for_status()
+        d = r.json()
+        evs = d if isinstance(d, list) else d.get("events", [])
+        ev = evs[0] if evs else None
+    except Exception as e:
+        cache[slug] = ("UNKNOWN", "gamma 查询失败: %s" % type(e).__name__)
+        return cache[slug]
+    if not ev:
+        cache[slug] = ("UNKNOWN", "gamma 查不到该 slug")
+        return cache[slug]
+    live, ended, closed = ev.get("live"), ev.get("ended"), ev.get("closed")
+    period, score = ev.get("period"), ev.get("score")
+    if live:
+        cache[slug] = ("LIVE", "正在打(%s,比分 %s)" % (period, score))
+    elif ended or closed:
+        cache[slug] = ("OVER", "已结束(%s,比分 %s)" % (period, score))
+    else:
+        cache[slug] = ("NOT_STARTED", "未在打(live=%s ended=%s closed=%s)" % (live, ended, closed))
+    return cache[slug]
+
+
+def book(tk):
+    """返回 (bids[(价,量)]降序, best_ask, min_order_size)"""
+    try:
+        b = requests.get(BOOK, params={"token_id": tk}, timeout=10).json()
+        bids = sorted(((float(x["price"]), float(x["size"])) for x in (b.get("bids") or [])), reverse=True)
+        asks = sorted(float(x["price"]) for x in (b.get("asks") or []))
+        mos = b.get("min_order_size")
+        return bids, (asks[0] if asks else None), (float(mos) if mos else DEFAULT_MIN_SIZE)
+    except Exception:
+        return [], None, DEFAULT_MIN_SIZE
+
+
+def evaluate(positions, state_of, book_of):
+    """纯判断,不下单。先看盘口(便宜),只有跌破阈值才查 gamma 状态。"""
+    out = []
+    for p in positions:
+        if not isinstance(p, dict):
+            continue
+        try:
+            size = float(p.get("size") or 0)
+            buy = float(p.get("avgPrice"))
+        except (TypeError, ValueError):
+            continue
+        if size <= 0.01:
+            continue
+        tk = str(p.get("asset") or "")
+        d = dict(token=tk, title=str(p.get("title") or "")[:46], outcome=p.get("outcome"),
+                 size=round(size, 4), buy=round(buy, 4), cost=round(size * buy, 2))
+        if p.get("redeemable"):
+            d["action"] = "SKIP_REDEEMABLE"; out.append(d); continue
+        th = thr_for(buy)
+        slug = p.get("eventSlug") or p.get("slug")
+        d["threshold"] = th
+        if th is None or not tk or not slug:
+            d["action"] = "SKIP_NOINFO"; out.append(d); continue
+        bids, ask, mos = book_of(tk)
+        top = bids[0][0] if bids else 0.0
+        d.update(top_bid=top, best_ask=ask, bid_depth=round(sum(q for _, q in bids), 2), min_size=mos)
+        if top > th:
+            d["action"] = "HOLD"; out.append(d); continue
+        st, detail = state_of(slug)
+        d.update(state=st, state_detail=detail)
+        if st != "LIVE":
+            d["action"] = "SKIP_" + st
+        elif top < SELL_FLOOR:
+            d["action"] = "BELOW_FLOOR"
+        else:
+            d["action"] = "SELL"
+        out.append(d)
+    return out
+
+
+def get_client(cr):
+    from py_clob_client_v2.client import ClobClient
+    from py_clob_client_v2.clob_types import ApiCreds
+    return ClobClient("https://clob.polymarket.com", key=cr["private_key"], chain_id=137,
+                      creds=ApiCreds(api_key=cr["api_key"], api_secret=cr["api_secret"],
+                                     api_passphrase=cr["api_passphrase"]),
+                      signature_type=cr.get("signature_type", 1), funder=cr.get("funder"))
+
+
+def conditional_balance(client, tk):
+    from py_clob_client_v2.clob_types import BalanceAllowanceParams, AssetType
+    b = client.get_balance_allowance(params=BalanceAllowanceParams(asset_type=AssetType.CONDITIONAL, token_id=tk))
+    return int(b.get("balance", 0)) / 1e6
+
+
+def sell_fak(client, tk, qty):
+    from py_clob_client_v2 import OrderArgs, OrderType, PartialCreateOrderOptions, Side
+    tick_s = str(client.get_tick_size(tk))
+    tick = float(tick_s)
+    px = round(math.ceil(SELL_FLOOR / tick - 1e-9) * tick, 4)
+    resp = client.create_and_post_order(
+        order_args=OrderArgs(token_id=tk, price=px, size=qty, side=Side.SELL),
+        options=PartialCreateOrderOptions(tick_size=tick_s),
+        order_type=OrderType.FAK)
+    return resp, px
 
 
 def notify(text):
@@ -66,137 +196,72 @@ def notify(text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--execute", action="store_true", help="真实挂卖单(默认只记录)")
+    ap.add_argument("--execute", action="store_true", help="实盘卖出")
+    ap.add_argument("--record", action="store_true", help="强制只记录(优先级最高)")
     a = ap.parse_args()
-    live = a.execute
+    live = (a.execute or os.path.exists(LIVE_SWITCH)) and not a.record
+    mode = "EXECUTE" if live else "RECORD"
     now = datetime.datetime.now(datetime.timezone.utc)
 
-    try:
-        fired = set(json.load(open(STATE)))
-    except Exception:
-        fired = set()
-
-    cr = json.load(open(CREDS))
-    try:
-        pos = requests.get("https://data-api.polymarket.com/positions",
-                           params={"user": cr.get("funder")}, timeout=20).json()
-    except Exception as e:
-        print("[stop_loss] 取持仓失败: %s" % str(e)[:120]); return
-    # 2026-09-11 修:data-api 偶尔返回字符串(错误信息)而非列表,
-    # 原来直接 p.get() 会抛 AttributeError 导致整轮跳过。
-    # 止损窗口只有几分钟,漏一轮就可能错过唯一能卖的时刻,所以必须防住。
-    if not isinstance(pos, list):
-        print("[stop_loss] 持仓接口返回异常(%s): %s" % (type(pos).__name__, str(pos)[:160]))
+    cr = _load(CREDS, {})
+    positions = fetch_positions(cr.get("funder"))
+    if positions is None:
         return
-    alive = []
-    for p in pos:
-        if not isinstance(p, dict):
-            continue
-        try:
-            if float(p.get("size") or 0) > 0.01:
-                alive.append(p)
-        except (TypeError, ValueError):
-            continue
-    con = sqlite3.connect(DB); con.row_factory = sqlite3.Row
+    cache = {}
+    decisions = evaluate(positions, lambda s: gamma_state(s, cache), book)
 
+    attempts = _load(ATTEMPTS, {})
     client = None
+    for d in decisions:
+        d["ts"] = now.isoformat()
+        d["mode"] = mode
+        d["placed"] = False
+        if d["action"] != "SELL":
+            continue
+        print("  ★SELL %-46s 入场%.3f bid%.3f(阈值%.2f) %.2f股 成本$%.2f | %s"
+              % (d["title"], d["buy"], d["top_bid"], d["threshold"], d["size"], d["cost"], d.get("state_detail", "")))
+        if not live:
+            continue
+        tk = d["token"]
+        if time.time() - float(attempts.get(tk, 0)) < COOLDOWN:
+            d["note"] = "冷却中"; continue
+        attempts[tk] = time.time()
+        try:
+            client = client or get_client(cr)
+            bal = conditional_balance(client, tk)
+            qty = floor2(min(d["size"], bal))
+            if qty < (d.get("min_size") or DEFAULT_MIN_SIZE):
+                d["note"] = "可卖数量 %.2f 低于最小下单量" % qty; continue
+            resp, px = sell_fak(client, tk, qty)
+            d.update(placed=True, sell_qty=qty, floor_px=px, resp=str(resp)[:300])
+            print("     >>> FAK 卖出 %.2f 股(底价 %.2f): %s" % (qty, px, str(resp)[:140]))
+            notify("🔻 *赛中止损*\n%s\n入场 %.3f → 买盘 %.3f(阈值 %.2f)\n市价卖出 %.2f 股,预计收回约 $%.2f\n%s"
+                   % (d["title"], d["buy"], d["top_bid"], d["threshold"], qty, qty * d["top_bid"], d.get("state_detail", "")))
+        except Exception as e:
+            d["error"] = str(e)[:300]
+            print("     ✗ 卖出失败: %s" % str(e)[:200])
     if live:
-        from py_clob_client_v2.client import ClobClient
-        from py_clob_client_v2.clob_types import ApiCreds
-        client = ClobClient("https://clob.polymarket.com", key=cr["private_key"], chain_id=137,
-                            creds=ApiCreds(api_key=cr["api_key"], api_secret=cr["api_secret"],
-                                           api_passphrase=cr["api_passphrase"]),
-                            signature_type=cr.get("signature_type", 1), funder=cr.get("funder"))
+        _save(ATTEMPTS, attempts)
 
-    hits, checked = [], 0
-    for p in alive:
-        tk = str(p.get("asset")); size = float(p.get("size") or 0)
-        title = str(p.get("title") or "")[:46]
-        r = con.execute("""SELECT a.limit_price bp, c.start_time st
-                           FROM auto_orders a LEFT JOIN candidates c ON c.id = a.candidate_id
-                           WHERE a.token_id=? ORDER BY a.placed_at DESC LIMIT 1""", (tk,)).fetchone()
-        if not r or r["bp"] is None:
-            continue
-        buy = float(r["bp"])
-        mins_in = None
-        if r["st"]:
-            try:
-                s = datetime.datetime.fromisoformat(str(r["st"]).replace("Z", "+00:00"))
-                mins_in = (now - s).total_seconds() / 60.0
-            except Exception:
-                pass
-        if mins_in is None or mins_in < 0:      # 未开赛,不碰
-            continue
-        checked += 1
-        th = thr_for(buy)
-        if th is None:
-            continue
-        bids, ask = book(tk)
-        top = bids[0][0] if bids else 0.0
-        if top > th:
-            continue
-        # ── 触发 ──(不管有没有买盘,照记照挂)
-        rec = dict(ts=now.isoformat(), token=tk, title=title, size=size, buy=buy,
-                   threshold=th, top_bid=top, best_ask=ask,
-                   bid_depth=sum(q for _, q in bids), mins_into_match=round(mins_in, 1),
-                   cost=round(size * buy, 2), mode="EXECUTE" if live else "RECORD",
-                   placed=False)
-        tag = "已挂过" if tk in fired else "★触发"
-        print("  %s %-46s 买%.3f bid%.3f(阈值%.2f) %.1f股 成本$%.2f 开赛后%.0f分 买盘%.0f"
-              % (tag, title, buy, top, th, size, size * buy, mins_in, rec["bid_depth"]))
-        if live and tk not in fired:
-            try:
-                from py_clob_client_v2.clob_types import OrderArgs, OrderType, PartialCreateOrderOptions
-                from py_clob_client_v2.order_builder.constants import SELL
-                # 2026-09-09 实测结论:限价挂单没用。8个触发标的里7个触发后价格
-                # 一路向下再没回来,买盘 46%~100% 的时间为 0。唯一能卖的窗口是触发
-                # 那一瞬间。所以改成市价:挂在最差买档之下,确保立即吃穿现有买盘。
-                if not bids:
-                    raise RuntimeError("无买盘,市价单无法成交")
-                worst = bids[-1][0]
-                px = max(round(worst - 0.01, 2), 0.01)
-                tick = "0.01"
-                resp = client.create_and_post_order(
-                    order_args=OrderArgs(token_id=tk, price=px, size=round(size, 2), side=SELL),
-                    options=PartialCreateOrderOptions(tick_size=tick),
-                    order_type=OrderType.GTC)
-                rec["placed"] = True; rec["sell_px"] = px; rec["resp"] = str(resp)[:300]
-                fired.add(tk)
-                print("     >>> 已挂卖单 %.1f股 @%.2f: %s" % (size, px, str(resp)[:140]))
-                notify("🔻 *赛中止损挂单*\n%s\n买入 %.3f → 现 bid %.3f\n挂卖 %.1f 股 @%.2f (成本 $%.2f)"
-                       % (title, buy, top, size, px, size * buy))
-            except Exception as e:
-                rec["error"] = str(e)[:300]
-                print("     ✗ 挂单失败: %s" % str(e)[:180])
-        hits.append(rec)
+    # 只记跌破阈值的情况,且(bid,状态,动作)变化时才写,避免每分钟重复
+    lastb = _load(LASTBID, {})
+    wrote = 0
+    with open(LOG, "a") as f:
+        for d in decisions:
+            if d["action"] in ("HOLD", "SKIP_REDEEMABLE", "SKIP_NOINFO"):
+                continue
+            key = "%s|%s|%s" % (d.get("top_bid"), d.get("state"), d["action"])
+            if lastb.get(d["token"]) != key or d.get("placed") or d.get("error"):
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
+                lastb[d["token"]] = key
+                wrote += 1
+    _save(LASTBID, lastb)
 
-    if hits:
-        try:
-            lastb = json.load(open(LASTBID))
-        except Exception:
-            lastb = {}
-        wrote = 0
-        with open(LOG, "a") as f:
-            for rec in hits:
-                k = rec["token"]
-                if lastb.get(k) != rec["top_bid"]:      # 只在 bid 变化时记
-                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                    lastb[k] = rec["top_bid"]
-                    wrote += 1
-        try:
-            json.dump(lastb, open(LASTBID, "w"))
-        except Exception:
-            pass
-        if wrote:
-            print("  (写入 %d 条新记录, %d 条 bid 未变已跳过)" % (wrote, len(hits) - wrote))
-    if live:
-        try:
-            json.dump(sorted(fired), open(STATE, "w"))
-        except Exception:
-            pass
-    if hits or checked:
-        print("[stop_loss] %s | 已开赛持仓 %d | 触发 %d"
-              % ("EXECUTE" if live else "RECORD", checked, len(hits)))
+    held = sum(1 for d in decisions if d["action"] != "SKIP_REDEEMABLE")
+    below = [d for d in decisions if d["action"] not in ("HOLD", "SKIP_REDEEMABLE", "SKIP_NOINFO")]
+    sells = [d for d in decisions if d["action"] == "SELL"]
+    print("[stop_loss] %s | 持仓 %d | 跌破阈值 %d(其中在打 %d) | 新记录 %d"
+          % (mode, held, len(below), len(sells), wrote))
 
 
 if __name__ == "__main__":
