@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-stop_loss.py — 赛中止损 v4 (2026-09-14)
+stop_loss.py — 赛中止损 v4.1 (2026-09-15)
 
 原则(徐宇凡定):只止损不止盈;市价卖出;先只记录,攒够数据再开实盘。
 
 v4 相对 v3 的改动:
-  1. 「是否在打」改用 gamma 的 live 标记(与 cancel_started 同一判据),不再用库里的
-     排程时间。实测 11 个触发案例中 3 个排程时间过期约一天(比赛改期),旧逻辑会在
-     真正开打前就把赛前波动当成赛中暴跌去砍。只有 LIVE 才会卖;未开赛/已结束/查不到一律不动。
+  1. 「是否在打」改用 gamma 数据,不再用库里的排程时间(比赛改期后库里时间会过期)。
+     v4.1(09-15):gamma 的 live 标记只覆盖部分赛事,ITF 和部分挑战赛(Rennes/Tiburon)从不标,
+     v4 上线后 3 个赛中暴跌漏掉 2 个。改为:live=真,或 gamma 开赛时间后 6 小时内且未结束 -> 在打。
+     超过 6 小时仍未结束 -> UNKNOWN 不动(疑似延期/取消,可能按 50-50 结算,不能砍)。
+     只有在打才会卖;未开赛/已结束/查不到一律不动。
   2. 入场价改用持仓接口的 avgPrice(真实平均成交价),不再查库里的挂单价。
   3. 卖出用 FAK:只和当下现有买盘成交,吃不完的部分立即作废,不留挂单。
-     实测触发后买盘几十分钟内归零,若用 GTC 残单挂在低价,可能在空盘时被人以 1 分钱接走
-     (Thiago Seyboth Wild 那笔触发时买盘为 0,最后赢了)。每分钟重新评估,还在跌破区就再卖。
+     实测触发后买盘几十分钟内归零,若用 GTC 残单挂在低价,可能在空盘时被人以 1 分钱接走。
+     每分钟重新评估,还在跌破区就再卖。
   4. 卖出底价 SELL_FLOOR:买盘低于此价不卖(剩余价值已不足一两块钱,不值得冒逆转被砍的险)。
   5. 数量按链上实际余额向下取整到 0.01 股;低于盘口最小下单量不下。
   6. 同一标的 COOLDOWN 秒内不重复下单。
@@ -37,6 +39,7 @@ POSITIONS = "https://data-api.polymarket.com/positions"
 THRESHOLDS = [(0.65, 1.01, 0.12), (0.50, 0.65, 0.15), (0.00, 0.50, 0.18)]
 SELL_FLOOR = 0.03
 COOLDOWN = 120
+LIVE_WINDOW_H = 6
 DEFAULT_MIN_SIZE = 5.0
 
 
@@ -79,8 +82,41 @@ def fetch_positions(funder):
     return pos
 
 
-def gamma_state(slug, cache):
-    """与 cancel_started.py 同一判据。返回 (LIVE/OVER/NOT_STARTED/UNKNOWN, 详情)"""
+def _pt(s):
+    if not s:
+        return None
+    try:
+        s = str(s).replace("Z", "+00:00").replace(" ", "T")
+        if s.endswith("+00"):
+            s += ":00"
+        t = datetime.datetime.fromisoformat(s)
+        return t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+
+
+def classify(ev, now):
+    """纯函数。gamma 的 live 只覆盖部分赛事(ITF、部分挑战赛从不标),
+    没标 live 时用 gamma 自己的开赛时间兜底:开赛后 LIVE_WINDOW_H 小时内且未结束,视为在打。"""
+    live, ended, closed = ev.get("live"), ev.get("ended"), ev.get("closed")
+    period, score = ev.get("period"), ev.get("score")
+    if live:
+        return ("LIVE", "正在打(%s,比分 %s)" % (period, score))
+    if ended or closed:
+        return ("OVER", "已结束(%s,比分 %s)" % (period, score))
+    gs = _pt((ev.get("markets") or [{}])[0].get("gameStartTime") or ev.get("startTime"))
+    if gs is None:
+        return ("NOT_STARTED", "未在打,且无开赛时间")
+    mins = (now - gs).total_seconds() / 60
+    if mins < 0:
+        return ("NOT_STARTED", "未开打(距开赛 %.0f 分)" % -mins)
+    if mins <= LIVE_WINDOW_H * 60:
+        return ("LIVE", "已开赛 %.0f 分(gamma 未标 live,按开赛时间判断)" % mins)
+    return ("UNKNOWN", "开赛时间已过 %.1f 小时仍未结束,疑似延期/取消" % (mins / 60))
+
+
+def gamma_state(slug, cache, now=None):
+    """返回 (LIVE/OVER/NOT_STARTED/UNKNOWN, 详情),判据见 classify"""
     if slug in cache:
         return cache[slug]
     try:
@@ -95,14 +131,7 @@ def gamma_state(slug, cache):
     if not ev:
         cache[slug] = ("UNKNOWN", "gamma 查不到该 slug")
         return cache[slug]
-    live, ended, closed = ev.get("live"), ev.get("ended"), ev.get("closed")
-    period, score = ev.get("period"), ev.get("score")
-    if live:
-        cache[slug] = ("LIVE", "正在打(%s,比分 %s)" % (period, score))
-    elif ended or closed:
-        cache[slug] = ("OVER", "已结束(%s,比分 %s)" % (period, score))
-    else:
-        cache[slug] = ("NOT_STARTED", "未在打(live=%s ended=%s closed=%s)" % (live, ended, closed))
+    cache[slug] = classify(ev, now or datetime.datetime.now(datetime.timezone.utc))
     return cache[slug]
 
 
