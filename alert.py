@@ -111,24 +111,42 @@ def _check_odds_coverage(log_path=LOG_PATH, min_pct=30):
     if not lines:
         return alerts
 
-    # 只看最后一跑:从最后一个"开始执行"往后
-    start = 0
+    # 2026-09-20:对端 502 抽一下,单跑覆盖就归零,一天为此响了 4 次。
+    # 改成连续两跑都低才报 —— 真故障会持续,抖动下一跑自愈。抓取端也已加重试。
+    starts = []
     for i in range(len(lines) - 1, -1, -1):
         if "开始执行" in lines[i]:
-            start = i
-            break
-    tail = lines[start:]
-
-    m = None
-    for ln in tail:
-        mm = re.search(r"候选\s*(\d+)\s*个.*?赔率覆盖\s*(\d+)\s*个.*?(\d+)%", ln)
-        if mm:
-            m = mm
-    if not m:
+            starts.append(i)
+            if len(starts) == 2:
+                break
+    if not starts:
         return alerts
-    total, covered, pct = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    tail = lines[starts[0]:]
+
+    def _cov(block):
+        mm = None
+        for ln in block:
+            g = re.search(r"候选\s*(\d+)\s*个.*?赔率覆盖\s*(\d+)\s*个.*?(\d+)%", ln)
+            if g:
+                mm = g
+        if not mm:
+            return None
+        return int(mm.group(1)), int(mm.group(2)), int(mm.group(3))
+
+    cur = _cov(tail)
+    if cur is None:
+        return alerts
+    total, covered, pct = cur
     if total == 0 or pct >= min_pct:
         return alerts
+
+    if len(starts) > 1:
+        prev = _cov(lines[starts[1]:starts[0]])
+        if prev is not None and prev[2] >= min_pct:
+            print("[报警F] 这一跑覆盖 %d%%(%d/%d)偏低,但上一跑 %d%% 正常"
+                  " -> 判定为数据源抖动,连续两跑都低才报警"
+                  % (pct, covered, total, prev[2]))
+            return alerts
 
     # 全量覆盖低,但近期盘健康 -> 是远期盘未开盘,不是故障
     near_n, near_k, near_pct = _near_term_coverage()

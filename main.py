@@ -60,14 +60,15 @@ def main():
     try:
         tennis_odds, at_quota = fetch_tennis_odds("TENNIS")
         days_left = at_quota.get("days_left")
-        print(f"  API-Tennis: {len(tennis_odds)} 场网球（到期剩 {days_left} 天）")
+        _exp = f"到期剩 {days_left} 天" if days_left is not None else "到期日未知"
+        print(f"  API-Tennis: {len(tennis_odds)} 场网球（{_exp}）")
         
         if days_left is not None and days_left < 0:
             health["api_tennis"] = {"status": "EXPIRED", "detail": f"已过期 {-days_left} 天", "days_left": days_left}
         elif days_left is not None and days_left <= 3:
             health["api_tennis"] = {"status": "WARN", "detail": f"{len(tennis_odds)} 场 | ⚠️ 到期仅剩 {days_left} 天", "days_left": days_left}
         else:
-            health["api_tennis"] = {"status": "OK", "detail": f"{len(tennis_odds)} 场 | 到期剩 {days_left} 天", "days_left": days_left}
+            health["api_tennis"] = {"status": "OK", "detail": f"{len(tennis_odds)} 场 | {_exp}", "days_left": days_left}
     except Exception as e:
         health["api_tennis"] = {"status": "FAIL", "detail": str(e)[:200], "days_left": get_expiry_days_left()}
         print(f"  ⚠️ API-Tennis 失败: {e}")

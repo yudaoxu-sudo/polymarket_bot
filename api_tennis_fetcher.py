@@ -4,11 +4,23 @@ API-Tennis 赔率抓取（主力赔率源）
 单次调用返回当日全部比赛 + 9家 bookmaker 赔率
 按 BOOKMAKER_PRIORITY 优先级取价 -> 去 vig -> 真实概率
 """
+import re
+import time
 import requests
 from datetime import datetime, timezone, timedelta
 from config import API_TENNIS_KEY, API_TENNIS_EXPIRES, BOOKMAKER_PRIORITY
 
 API_BASE = "https://api.api-tennis.com/tennis/"
+
+# 2026-09-20:对端 502 抽一下就让整轮瞎跑(当天 3 轮覆盖 0%、32 轮低于 30%,还响了 4 次报警 F)
+RETRY_STATUS = (429, 500, 502, 503, 504)
+MAX_TRIES = 3
+BACKOFF_SEC = (2, 5)
+
+
+def _mask(s):
+    """往日志和异常里走的文本一律先把 key 抹掉(502 报错会把整条 URL 打出来)"""
+    return re.sub(r"(APIkey=)[A-Za-z0-9]+", r"\1***", str(s))
 
 # 用于调用方查询
 def get_expiry_days_left():
@@ -29,19 +41,39 @@ def _fetch_raw(method, date_start, date_stop):
         "date_start": date_start,
         "date_stop": date_stop,
     }
-    r = requests.get(API_BASE, params=params, timeout=30)
-    r.raise_for_status()
-    data = r.json()
-    if data.get("success") != 1:
-        # 2026-09-03 补上真正的额度/订阅失效检测。
-        # config.py 里注明「以 cod=1006 实时检测为准」,但代码里从来没实现过。
-        _res = str(data.get("result") or "")
-        _cod = str(data.get("cod") or data.get("code") or "")
-        if "1006" in _cod or "1006" in _res or any(
-                k in _res.lower() for k in ("limit", "quota", "subscription", "expired", "payment")):
-            raise RuntimeError("API-Tennis 额度/订阅失效(cod=%s): %s" % (_cod, _res[:120]))
-        raise RuntimeError(f"API-Tennis {method} 失败: {data}")
-    return data.get("result")
+    last_err = None
+    for attempt in range(1, MAX_TRIES + 1):
+        try:
+            r = requests.get(API_BASE, params=params, timeout=30)
+            if r.status_code in RETRY_STATUS:
+                raise requests.HTTPError("HTTP %d %s" % (r.status_code, r.reason))
+            if 400 <= r.status_code < 500:
+                # 401/403 这类是确定性拒绝,重试没用;带上 HTTP 403 字样让报警 A 能认出来
+                raise RuntimeError("API-Tennis %s 被拒绝(HTTP %d),不重试: %s"
+                                   % (method, r.status_code, _mask(r.text)[:120]))
+            r.raise_for_status()
+            data = r.json()
+            if data.get("success") != 1:
+                # 2026-09-03 补上真正的额度/订阅失效检测。
+                # config.py 里注明「以 cod=1006 实时检测为准」,但代码里从来没实现过。
+                _res = str(data.get("result") or "")
+                _cod = str(data.get("cod") or data.get("code") or "")
+                if "1006" in _cod or "1006" in _res or any(
+                        k in _res.lower() for k in ("limit", "quota", "subscription", "expired", "payment")):
+                    # 确定性错误:重试没用,直接抛给报警 A
+                    raise RuntimeError("API-Tennis 额度/订阅失效(cod=%s): %s" % (_cod, _res[:120]))
+                raise RuntimeError("API-Tennis %s 失败: %s" % (method, _mask(data)[:200]))
+            return data.get("result")
+        except (requests.RequestException, ValueError) as e:
+            # 网络层抖动/5xx/JSON 解析失败 -> 可重试
+            last_err = e
+            if attempt < MAX_TRIES:
+                wait = BACKOFF_SEC[attempt - 1]
+                print("  [API-Tennis] %s 第 %d 次失败(%s),%d 秒后重试"
+                      % (method, attempt, _mask(e)[:90], wait))
+                time.sleep(wait)
+    raise RuntimeError("API-Tennis %s 连续 %d 次失败: %s"
+                       % (method, MAX_TRIES, _mask(last_err)[:160]))
 
 
 def _pick_bookmaker_prices(home_odds, away_odds):
