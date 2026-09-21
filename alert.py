@@ -17,8 +17,15 @@ from db_logger import _get_conn
 
 LOG_PATH = "/root/polymarket_bot/run.log"
 
-def _check_data_source_dead(log_path=LOG_PATH, lookback_hours=1):
-    """A. 扫 run.log 最近 N 小时内的内容,出现支付提示/403 就报警"""
+def _check_data_source_dead(log_path=LOG_PATH, lookback_hours=None):
+    """A. 扫 run.log 最后一跑,出现支付提示/403 就报警。
+
+    2026-09-21:原本回看 1 小时。12:30 换完 key、系统已恢复(覆盖率 89%、正常下单),
+    13:15 还在推"Key 失效" —— 因为 12:25/12:30 那几条换 key 前的旧报错仍在窗口里。
+    改为只看最后一跑:cod=1006 是确定性错误,key 真死每跑都会失败,
+    照样 5 分钟内抓到(今天 06:00 key 一死,同一跑就报了);一修好,下一跑立刻停。
+    lookback_hours 保留只为兼容旧调用,已不再使用。
+    """
     import re
     alerts = []
     try:
@@ -26,21 +33,12 @@ def _check_data_source_dead(log_path=LOG_PATH, lookback_hours=1):
             all_lines = f.readlines()
     except Exception as e:
         return alerts
-    cutoff = datetime.now() - timedelta(hours=lookback_hours)
-    ts_pattern = re.compile(r"\[(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2})")
-    recent_lines = []
-    keep = False
-    for ln in all_lines:
-        m = ts_pattern.search(ln)
-        if m:
-            try:
-                ts_str = m.group(1).replace("T", " ")
-                ln_time = datetime.strptime(ts_str, "%Y-%m-%d %H:%M:%S")
-                keep = ln_time >= cutoff
-            except Exception:
-                pass
-        if keep:
-            recent_lines.append(ln)
+    start = 0
+    for i in range(len(all_lines) - 1, -1, -1):
+        if "开始执行" in all_lines[i]:
+            start = i
+            break
+    recent_lines = all_lines[start:]
     payment_keyword = "Please make the payment"
     forbidden_keyword = "403"
     has_payment = any(payment_keyword in ln for ln in recent_lines)
