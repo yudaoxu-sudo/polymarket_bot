@@ -14,7 +14,10 @@ API_BASE = "https://api.api-tennis.com/tennis/"
 
 # 2026-09-20:对端 502 抽一下就让整轮瞎跑(当天 3 轮覆盖 0%、32 轮低于 30%,还响了 4 次报警 F)
 RETRY_STATUS = (429, 500, 502, 503, 504)
-MAX_TRIES = 3
+# 09-22 晚:对端变慢,赛程接口 58 秒才返回,原来 30 秒超时 x 3 次 = 必败且一轮拖 6-7 分钟。
+# 改为读超时 90 秒、最多 2 次;main.py 另有 flock,慢了只会跳过下一轮,不会两轮并行。
+MAX_TRIES = 2
+TIMEOUT = (30, 90)   # (连接含 TLS 握手, 读取) 秒;09-22 晚握手就要 10 秒以上,连接别低于旧值 30
 BACKOFF_SEC = (2, 5)
 
 
@@ -44,7 +47,7 @@ def _fetch_raw(method, date_start, date_stop):
     last_err = None
     for attempt in range(1, MAX_TRIES + 1):
         try:
-            r = requests.get(API_BASE, params=params, timeout=30)
+            r = requests.get(API_BASE, params=params, timeout=TIMEOUT)
             if r.status_code in RETRY_STATUS:
                 raise requests.HTTPError("HTTP %d %s" % (r.status_code, r.reason))
             if 400 <= r.status_code < 500:

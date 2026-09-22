@@ -117,51 +117,43 @@ def build_weekly():
     cur = conn.cursor()
 
     # 本周数据：APPROVED 用 EVER_APPROVED
-    week_raw = cur.execute("""
-        SELECT status, gate, sport, tier, price, outcome, asset, event_title, run_timestamp, id,
-               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_approved
-        FROM candidates
-        WHERE settle_time IS NOT NULL
-          AND settle_time >= ?
-          AND settle_time < ?
+    # 2026-09-22:原来把本周全部行(连同比赛名、token)fetchall 进来再在 Python 里按场去重,
+    # 是周报吃爆内存的主因。改为库内按 (event_title, asset) 分组直接挑出那一行,规则不变:
+    #   曾经 APPROVED -> 取 APPROVED 里 id 最小的(首次推送);否则取 id 最大的(最新状态)。
+    #   输出按 (event_title, asset) 排序 = 原窗口函数的分区顺序,保证后面浮点累加顺序也不变。
+    week_rows = cur.execute("""
+        WITH g AS (
+            SELECT event_title AS et, asset AS a,
+                   CASE WHEN MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) = 1
+                        THEN MIN(CASE WHEN status='APPROVED' THEN id END)
+                        ELSE MAX(id) END AS cid
+            FROM candidates
+            WHERE settle_time IS NOT NULL
+              AND settle_time >= ?
+              AND settle_time < ?
+            GROUP BY event_title, asset
+        )
+        SELECT c.status, c.gate, c.sport, c.tier, c.price, c.outcome, c.asset, c.event_title
+        FROM g JOIN candidates c ON c.id = g.cid
+        ORDER BY g.et, g.a
     """, (start_iso, now_iso)).fetchall()
-    
-    _wgroups = _dd_w(list)
-    for r in week_raw:
-        _wgroups[(r[7], r[6])].append(r)
-    
-    week_rows = []
-    for key, recs in _wgroups.items():
-        ever_app = recs[0][10]
-        if ever_app:
-            app_recs = [r for r in recs if r[0] == "APPROVED"]
-            chosen = min(app_recs, key=lambda x: x[9])
-        else:
-            chosen = max(recs, key=lambda x: x[9])
-        week_rows.append(chosen[:8])
 
     # 累计数据：APPROVED 用 EVER_APPROVED（曾经被推就算下注）
-    # 其他 status（REJECTED / PENDING_MANUAL）按最新 id 取
-    all_rows_raw = cur.execute("""
-        SELECT status, gate, sport, tier, price, outcome, run_timestamp, id, event_title, asset,
-               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_approved
-        FROM candidates
-        WHERE settle_time IS NOT NULL
+    # 其他 status（REJECTED / PENDING_MANUAL）按最新 id 取 —— 同上,库内挑行(原来整表 85 万行进内存)
+    all_rows = cur.execute("""
+        WITH g AS (
+            SELECT event_title AS et, asset AS a,
+                   CASE WHEN MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) = 1
+                        THEN MIN(CASE WHEN status='APPROVED' THEN id END)
+                        ELSE MAX(id) END AS cid
+            FROM candidates
+            WHERE settle_time IS NOT NULL
+            GROUP BY event_title, asset
+        )
+        SELECT c.status, c.gate, c.sport, c.tier, c.price, c.outcome
+        FROM g JOIN candidates c ON c.id = g.cid
+        ORDER BY g.et, g.a
     """).fetchall()
-    
-    _groups = _dd_w(list)
-    for r in all_rows_raw:
-        _groups[(r[8], r[9])].append(r)
-    
-    all_rows = []
-    for key, recs in _groups.items():
-        ever_app = recs[0][10]
-        if ever_app:
-            app_recs = [r for r in recs if r[0] == "APPROVED"]
-            chosen = min(app_recs, key=lambda x: x[7])
-        else:
-            chosen = max(recs, key=lambda x: x[7])
-        all_rows.append(chosen[:6])  # 只保留前 6 列，匹配旧格式
 
     total = cur.execute("SELECT COUNT(*) FROM candidates").fetchone()[0]
     pending = cur.execute("SELECT COUNT(*) FROM candidates WHERE outcome = 'PENDING'").fetchone()[0]
@@ -287,66 +279,58 @@ def build_weekly():
     _cur3 = _conn3.cursor()
     
     # 本周对比 - EVER_APPROVED 去重,跟 ① APPROVED 区块逻辑一致
-    week_raw_exp = _cur3.execute("""
-        SELECT price, outcome, status, exp_status, tier, sport,
-               event_title, asset, id,
-               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_app_prod,
-               MAX(CASE WHEN exp_status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_app_exp
-        FROM candidates
-        WHERE settle_time >= ? AND settle_time < ?
-          AND outcome IN ('WIN', 'LOSS')
-          AND p_source != 'missing'
+    # 2026-09-22:库内挑行,规则与原 Python 版一致 ——
+    #   选哪一行按 prod 视角(曾 APPROVED 取最早 APPROVED,否则取最新);
+    #   status / exp_status 改写为 EVER_APPROVED 视角(曾经过就算过)。
+    _rows = _cur3.execute("""
+        WITH g AS (
+            SELECT event_title AS et, asset AS a,
+                   MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) AS eap,
+                   MAX(CASE WHEN exp_status='APPROVED' THEN 1 ELSE 0 END) AS eae,
+                   CASE WHEN MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) = 1
+                        THEN MIN(CASE WHEN status='APPROVED' THEN id END)
+                        ELSE MAX(id) END AS cid
+            FROM candidates
+            WHERE settle_time >= ? AND settle_time < ?
+              AND outcome IN ('WIN', 'LOSS')
+              AND p_source != 'missing'
+            GROUP BY event_title, asset
+        )
+        SELECT c.price, c.outcome,
+               CASE WHEN g.eap = 1 THEN 'APPROVED' ELSE c.status END,
+               CASE WHEN g.eae = 1 THEN 'APPROVED' ELSE c.exp_status END,
+               c.tier, c.sport
+        FROM g JOIN candidates c ON c.id = g.cid
+        ORDER BY g.et, g.a
     """, (start_iso, now_iso)).fetchall()
-    
-    # 同场比赛去重: 跟 ① APPROVED 完全一致的 EVER_APPROVED 逻辑
-    # 如果曾经 APPROVED 过 -> 选 status='APPROVED' 中 id 最小的那条(首次推送)
-    # 否则 -> 选 id 最大的那条(最新状态)
-    from collections import defaultdict as _dd_eva
-    _wgroups = _dd_eva(list)
-    for r in week_raw_exp:
-        _wgroups[(r[6], r[7])].append(r)
-    week_exp_rows = []
-    for key, records in _wgroups.items():
-        ever_app_prod = records[0][9]
-        ever_app_exp  = records[0][10]
-        # 选哪一条记录:prod 视角 - 如果曾 APPROVED 选最早 APPROVED
-        if ever_app_prod:
-            app_records = [x for x in records if x[2] == 'APPROVED']
-            chosen = min(app_records, key=lambda x: x[8])
-        else:
-            chosen = max(records, key=lambda x: x[8])
-        # 重写 status/exp_status 为 EVER_APPROVED 视角
-        status_eva = 'APPROVED' if ever_app_prod else chosen[2]
-        exp_status_eva = 'APPROVED' if ever_app_exp else chosen[3]
-        week_exp_rows.append((chosen[0], chosen[1], status_eva, exp_status_eva, chosen[4], chosen[5]))
+    week_exp_rows = _rows
     
     # 累计对比 - 同样 EVER_APPROVED 去重
-    cum_raw_exp = _cur3.execute("""
-        SELECT price, outcome, status, exp_status, tier, sport,
-               event_title, asset, id,
-               MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_app_prod,
-               MAX(CASE WHEN exp_status='APPROVED' THEN 1 ELSE 0 END) OVER (PARTITION BY event_title, asset) as ever_app_exp
-        FROM candidates
-        WHERE outcome IN ('WIN', 'LOSS')
-          AND p_source != 'missing'
-          AND exp_status IS NOT NULL
+    # 2026-09-22:库内挑行,规则与原 Python 版一致 ——
+    #   选哪一行按 prod 视角(曾 APPROVED 取最早 APPROVED,否则取最新);
+    #   status / exp_status 改写为 EVER_APPROVED 视角(曾经过就算过)。
+    _rows = _cur3.execute("""
+        WITH g AS (
+            SELECT event_title AS et, asset AS a,
+                   MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) AS eap,
+                   MAX(CASE WHEN exp_status='APPROVED' THEN 1 ELSE 0 END) AS eae,
+                   CASE WHEN MAX(CASE WHEN status='APPROVED' THEN 1 ELSE 0 END) = 1
+                        THEN MIN(CASE WHEN status='APPROVED' THEN id END)
+                        ELSE MAX(id) END AS cid
+            FROM candidates
+            WHERE outcome IN ('WIN', 'LOSS')
+              AND p_source != 'missing'
+              AND exp_status IS NOT NULL
+            GROUP BY event_title, asset
+        )
+        SELECT c.price, c.outcome,
+               CASE WHEN g.eap = 1 THEN 'APPROVED' ELSE c.status END,
+               CASE WHEN g.eae = 1 THEN 'APPROVED' ELSE c.exp_status END,
+               c.tier, c.sport
+        FROM g JOIN candidates c ON c.id = g.cid
+        ORDER BY g.et, g.a
     """).fetchall()
-    
-    _cgroups = _dd_eva(list)
-    for r in cum_raw_exp:
-        _cgroups[(r[6], r[7])].append(r)
-    cum_exp_rows = []
-    for key, records in _cgroups.items():
-        ever_app_prod = records[0][9]
-        ever_app_exp  = records[0][10]
-        if ever_app_prod:
-            app_records = [x for x in records if x[2] == 'APPROVED']
-            chosen = min(app_records, key=lambda x: x[8])
-        else:
-            chosen = max(records, key=lambda x: x[8])
-        status_eva = 'APPROVED' if ever_app_prod else chosen[2]
-        exp_status_eva = 'APPROVED' if ever_app_exp else chosen[3]
-        cum_exp_rows.append((chosen[0], chosen[1], status_eva, exp_status_eva, chosen[4], chosen[5]))
+    cum_exp_rows = _rows
     _conn3.close()
     
     def _strat_stats(rows, use_exp=False):
@@ -399,42 +383,35 @@ def build_weekly():
     lines.append("")
     
     # 4.6 EV 兑现度诊断(校准准不准)
+    # 2026-09-22:原来把 53 万行整表 fetchall 进 Python 再分组,库涨到 85 万行后周报被 OOM 杀掉。
+    # 改为库内 GROUP BY 聚合,每个 (sport, tier) 只取回一行;算法与原逐行版等价(新旧报告已逐字比对)。
     _conn4 = _get_conn()
     _cur4 = _conn4.cursor()
-    
+
     # 查 v9 上线后(2026-05-18 起)所有结算的标的,prod 和 exp 视角各算一遍
-    ev_rows = _cur4.execute("""
-        SELECT 
-            sport, tier, price, outcome,
-            status, ev,
-            exp_status, exp_ev
+    _ev_where = """
         FROM candidates
         WHERE outcome IN ('WIN', 'LOSS')
           AND p_source != 'missing'
           AND tier IS NOT NULL
-          AND ev IS NOT NULL
-    """).fetchall()
-    _conn4.close()
-    
-    def _ev_calibration(rows, use_exp=False):
+          AND ev IS NOT NULL"""
+    has_ev_rows = _cur4.execute("SELECT EXISTS(SELECT 1" + _ev_where + ")").fetchone()[0]
+
+    def _ev_calibration(use_exp=False):
         """对每个 (sport, tier),算理论 EV vs 实际 ROI 偏差"""
-        from collections import defaultdict
-        status_col = 6 if use_exp else 4
-        ev_col = 7 if use_exp else 5
-        groups = defaultdict(list)
-        for r in rows:
-            if r[status_col] != 'APPROVED':
-                continue
-            groups[(r[0], r[1])].append((r[2], r[3], r[ev_col]))
-        
+        status_col = "exp_status" if use_exp else "status"
+        ev_col = "exp_ev" if use_exp else "ev"
+        agg = _cur4.execute(
+            "SELECT sport, tier, COUNT(*), SUM(" + ev_col + "),"
+            " SUM(CASE WHEN outcome = 'WIN' AND price > 0 THEN (1.0 - price) / price ELSE -1.0 END)"
+            + _ev_where + " AND " + status_col + " = 'APPROVED'"
+            " GROUP BY sport, tier ORDER BY sport, tier").fetchall()
         results = []
-        for (sport, tier), bucket in sorted(groups.items()):
-            n = len(bucket)
+        for sport, tier, n, sum_ev, sum_pnl in agg:
             if n < 5:  # 样本太少不显示
                 continue
-            avg_ev = sum(b[2] for b in bucket) / n * 100
-            wins = sum(1 for b in bucket if b[1] == 'WIN')
-            roi = sum(((1-b[0])/b[0] if b[1]=='WIN' and b[0]>0 else -1.0) for b in bucket) / n * 100
+            avg_ev = sum_ev / n * 100
+            roi = sum_pnl / n * 100
             diff = roi - avg_ev
             if abs(diff) < 5:
                 flag = "✅ 准"
@@ -444,10 +421,12 @@ def build_weekly():
                 flag = "📉 EV高估"
             results.append((sport, tier, n, avg_ev, roi, diff, flag))
         return results
-    
-    if ev_rows:
-        prod_cal = _ev_calibration(ev_rows, use_exp=False)
-        exp_cal  = _ev_calibration(ev_rows, use_exp=True)
+
+    prod_cal = _ev_calibration(use_exp=False) if has_ev_rows else []
+    exp_cal = _ev_calibration(use_exp=True) if has_ev_rows else []
+    _conn4.close()
+
+    if has_ev_rows:
         
         lines.append("═══ ④⁺⁺ 校准准不准 (EV 兑现度) ═══")
         lines.append("理论EV vs 实际ROI 的偏差。准 = 校准合适;高估 = 该再调严;低估 = 可放宽")
@@ -476,36 +455,36 @@ def build_weekly():
             lines.append("")
     
     # 4.7 Prod vs Exp 决策分歧表(看 4 周后能否升级 exp)
+    # 2026-09-22:同 4.6,改为库内聚合(原来整表 fetchall 进内存 -> OOM)。
+    # 注意 IS NOT:原 Python 版 r[4] != 'APPROVED' 会把 NULL 算作"没过",
+    # SQL 的 != 遇到 NULL 会把整行丢掉,必须用 IS NOT 才等价。
     _conn5 = _get_conn()
     _cur5 = _conn5.cursor()
-    split_rows = _cur5.execute("""
-        SELECT 
-            sport, tier, price, outcome,
-            status, exp_status
+    _split_where = """
         FROM candidates
         WHERE outcome IN ('WIN', 'LOSS')
           AND p_source != 'missing'
           AND tier IS NOT NULL
-          AND exp_status IS NOT NULL
-    """).fetchall()
+          AND exp_status IS NOT NULL"""
+    has_split = _cur5.execute("SELECT EXISTS(SELECT 1" + _split_where + ")").fetchone()[0]
+
+    def _calc_roi(cond):
+        n, wins, sum_pnl = _cur5.execute(
+            "SELECT COUNT(*),"
+            " SUM(CASE WHEN outcome = 'WIN' THEN 1 ELSE 0 END),"
+            " SUM(CASE WHEN outcome = 'WIN' AND price > 0 THEN (1.0 - price) / price ELSE -1.0 END)"
+            + _split_where + " AND " + cond).fetchone()
+        if not n:
+            return None
+        return {'n': n, 'wins': wins, 'roi': sum_pnl / n * 100}
+
+    # 三组:两线都过 / 只 prod 过 / 只 exp 过
+    s_both = _calc_roi("status = 'APPROVED' AND exp_status = 'APPROVED'")
+    s_prod = _calc_roi("status = 'APPROVED' AND exp_status IS NOT 'APPROVED'")
+    s_exp  = _calc_roi("status IS NOT 'APPROVED' AND exp_status = 'APPROVED'")
     _conn5.close()
-    
-    if split_rows:
-        # 三组:两线都过 / 只 prod 过 / 只 exp 过
-        both = [r for r in split_rows if r[4] == 'APPROVED' and r[5] == 'APPROVED']
-        only_prod = [r for r in split_rows if r[4] == 'APPROVED' and r[5] != 'APPROVED']
-        only_exp  = [r for r in split_rows if r[4] != 'APPROVED' and r[5] == 'APPROVED']
-        
-        def _calc_roi(rows):
-            if not rows: return None
-            n = len(rows)
-            wins = sum(1 for r in rows if r[3] == 'WIN')
-            roi = sum(((1-r[2])/r[2] if r[3]=='WIN' and r[2]>0 else -1.0) for r in rows) / n * 100
-            return {'n': n, 'wins': wins, 'roi': roi}
-        
-        s_both = _calc_roi(both)
-        s_prod = _calc_roi(only_prod)
-        s_exp  = _calc_roi(only_exp)
+
+    if has_split:
         
         lines.append("═══ ④⁺⁺⁺ Prod vs Exp 决策分歧 (v9 累计) ═══")
         lines.append("看实验组到底好不好:只有 4 周后这块数据才有价值")

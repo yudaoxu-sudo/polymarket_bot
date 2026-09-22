@@ -14,6 +14,10 @@
 #   历史上就是因为把 149MB 的库提交进 main,过了 GitHub 单文件 100MB 上限,
 #   备份才被静默放弃,还留下 1GB 的 .git 死重量。
 #   孤儿分支每次强推重建,远端只保留最新一份,不累积历史。
+#
+# 2026-09-22:压缩包 09-16 涨过 GitHub 单文件 100MB 上限(102M),此后每晚推送都被
+#   GitHub 拒收(pre-receive hook declined),连续 6 晚异地备份失败,且只写在日志里没人发现。
+#   现在:切成 45MB 一块再推,推完从远端拼回来校验 sha256;任何一步失败都推 Telegram。
 set -euo pipefail
 
 DB=/root/polymarket_data/shadow_book.db
@@ -27,12 +31,36 @@ DAY=$(date +%Y%m%d)
 mkdir -p "$DIR"
 SNAP="$DIR/.snap_$$.db"
 OUT="$DIR/shadow_book_${DAY}.sql.gz"
-trap 'rm -f "$SNAP" "$SNAP-wal" "$SNAP-shm"' EXIT
+WT=""; TMPBR=""; STEP="启动"
+cleanup() {
+  rm -f "$SNAP" "$SNAP-wal" "$SNAP-shm" "$DIR/.verify_$$.db"
+  if [ -n "$WT" ]; then
+    cd "$REPO" 2>/dev/null || true
+    git worktree remove --force "$WT" 2>/dev/null || true
+    rm -rf "$WT"
+  fi
+  if [ -n "$TMPBR" ]; then git -C "$REPO" branch -D "$TMPBR" >/dev/null 2>&1 || true; fi
+}
+notify_fail() {
+  /usr/bin/python3 - "$1" <<'PY' >/dev/null 2>&1 || true
+import sys
+sys.path.insert(0, "/root/polymarket_bot")
+from telegram_push import send
+send("🔴 *数据库异地备份失败*\n" + sys.argv[1] + "\n本地备份不受影响,详情看服务器上的 backup.log")
+PY
+}
+on_exit() {
+  rc=$?
+  cleanup
+  if [ $rc -ne 0 ]; then notify_fail "失败步骤: $STEP (退出码 $rc)"; fi
+  exit $rc
+}
+trap on_exit EXIT
 
-echo "[1/5] 在线一致快照..."
+STEP="1/5 在线快照"; echo "[1/5] 在线一致快照..."
 sqlite3 "$DB" ".backup '$SNAP'"
 
-echo "[2/5] 完整性校验..."
+STEP="2/5 完整性校验"; echo "[2/5] 完整性校验..."
 IC=$(sqlite3 "$SNAP" "PRAGMA integrity_check;" | head -1)
 if [ "$IC" != "ok" ]; then
   echo "  ❌ 快照完整性校验失败: $IC —— 中止,不生成备份"
@@ -40,12 +68,12 @@ if [ "$IC" != "ok" ]; then
 fi
 echo "  ok"
 
-echo "[3/5] 导出并压缩..."
+STEP="3/5 导出压缩"; echo "[3/5] 导出并压缩..."
 sqlite3 "$SNAP" .dump | gzip -9 > "$OUT.tmp"
 mv "$OUT.tmp" "$OUT"
 SZ=$(du -h "$OUT" | cut -f1)
 
-echo "[4/5] 回读验证(真的能恢复吗)..."
+STEP="4/5 回读验证"; echo "[4/5] 回读验证(真的能恢复吗)..."
 # 必须和【快照】比,不能和实时库比 —— 快照是某一刻拍的,而 cron 每小时还在往
 # 实时库写数据。2026-08-22 夜里就是因为拿还原库对实时库,差了 50 条被误判为失败,
 # 导致备份中止、异地推送没执行。快照才是这份备份真正的源。
@@ -68,7 +96,7 @@ if [ "$DST_C" -ne "$SRC_C" ] || [ "$DST_O" -ne "$SRC_O" ] || [ "$DST_F" -ne "$SR
 fi
 echo "  ✅ 可恢复,行数一致 ($SZ)"
 
-echo "[5/5] 本地滚动 + 推送远端..."
+STEP="5/5 本地滚动"; echo "[5/5] 本地滚动 + 推送远端..."
 ls -1t "$DIR"/shadow_book_*.sql.gz 2>/dev/null | tail -n +$((KEEP_DAILY+1)) | xargs -r rm -f
 echo "  本地保留 $(ls -1 "$DIR"/shadow_book_*.sql.gz 2>/dev/null | wc -l) 份,共 $(du -sh "$DIR" | cut -f1)"
 
@@ -83,9 +111,9 @@ for d in $(git -C "$REPO" worktree list --porcelain 2>/dev/null | awk '/^worktre
   git -C "$REPO" worktree remove --force "$d" 2>/dev/null || true
 done
 
+STEP="5/5 准备推送"
 WT=$(mktemp -d)
 TMPBR="bkpush-$$"
-trap 'rm -f "$SNAP" "$SNAP-wal" "$SNAP-shm"; cd "$REPO" 2>/dev/null; git worktree remove --force "$WT" 2>/dev/null; git branch -D "$TMPBR" 2>/dev/null; rm -rf "$WT"' EXIT
 
 cd "$REPO"
 git worktree add --detach "$WT" >/dev/null 2>&1
@@ -94,34 +122,46 @@ cd "$WT"
 # 导致第一次之后的所有异地推送静默失败(本地备份却正常,极难察觉)。
 git checkout --orphan "$TMPBR" >/dev/null 2>&1
 git rm -rf . >/dev/null 2>&1 || true
-cp "$OUT" "$WT/shadow_book.sql.gz"
+# 切成 45MB 一块:GitHub 单文件硬上限 100MB,超过 50MB 会警告
+SHA=$(sha256sum "$OUT" | cut -d' ' -f1)
+split -b 45M -d -a 2 "$OUT" "$WT/shadow_book.sql.gz.part"
+echo "$SHA  shadow_book.sql.gz" > "$WT/SHA256SUMS"
+NPARTS=$(ls -1 "$WT"/shadow_book.sql.gz.part* | wc -l)
 cat > "$WT/README.md" <<EOF
 # shadow_book 数据库备份
 
 孤儿分支,**每次强推重建,只保留最新一份**,不累积历史。不要合并进 main。
 
 - 备份时间: $(date -Is)
-- 文件: shadow_book.sql.gz ($SZ)
+- 文件: shadow_book.sql.gz ($SZ),切成 $NPARTS 块(shadow_book.sql.gz.part00、part01…),sha256 见 SHA256SUMS
 - 行数: candidates $SRC_C / auto_orders $SRC_O / real_fills $SRC_F
 
 ## 恢复
 \`\`\`bash
 git fetch origin $BRANCH
-git show origin/$BRANCH:shadow_book.sql.gz > /tmp/b.sql.gz
-gzip -dc /tmp/b.sql.gz | sqlite3 /path/to/restored.db
+mkdir -p /tmp/restore && git archive origin/$BRANCH | tar -x -C /tmp/restore
+cd /tmp/restore && cat shadow_book.sql.gz.part* > shadow_book.sql.gz && sha256sum -c SHA256SUMS
+gzip -dc shadow_book.sql.gz | sqlite3 /path/to/restored.db
 sqlite3 /path/to/restored.db "PRAGMA integrity_check;"
 \`\`\`
 EOF
 git add -A >/dev/null
 git -c user.name=backup -c user.email=backup@local commit -q -m "db backup $TS ($SZ)"
-echo "  推送到 origin/$BRANCH ..."
+STEP="5/5 推送 GitHub"
+echo "  推送到 origin/$BRANCH ($NPARTS 块)..."
 if git push -f origin "HEAD:refs/heads/$BRANCH" 2>&1 | tail -2 | sed 's/^/    /'; then
   cd "$REPO"
   git fetch -q origin "$BRANCH" 2>/dev/null
   REMOTE_TS=$(git log -1 --format=%ct "origin/$BRANCH" 2>/dev/null || echo 0)
   NOW=$(date +%s)
   if [ $((NOW - REMOTE_TS)) -lt 600 ]; then
-    echo "  ✅ 异地备份已更新(远端提交时间距今 $((NOW - REMOTE_TS)) 秒)"
+    STEP="5/5 远端校验"
+    RSHA=$(git archive "origin/$BRANCH" | tar -xO --wildcards 'shadow_book.sql.gz.part*' | sha256sum | cut -d' ' -f1)
+    if [ "$RSHA" != "$SHA" ]; then
+      echo "  ❌ 远端拼回来的文件校验不一致(远端 ${RSHA:0:12} / 本地 ${SHA:0:12})"
+      exit 1
+    fi
+    echo "  ✅ 异地备份已更新,$NPARTS 块从远端拼回校验一致(远端提交时间距今 $((NOW - REMOTE_TS)) 秒)"
   else
     echo "  ❌ 推送后远端未更新,异地备份可能失败 —— 请人工检查"
     exit 1
