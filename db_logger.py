@@ -113,6 +113,7 @@ def log_run(result, run_timestamp=None):
     
     try:
         conn = _get_conn()
+        _ensure_match_columns(conn)
         cur = conn.cursor()
         cur.executemany("""
             INSERT INTO candidates (
@@ -122,8 +123,9 @@ def log_run(result, run_timestamp=None):
                 best_bid, best_ask, spread, liquidity, slug,
                 exp_p_calibrated, exp_edge, exp_ev, exp_status, exp_gate,
                 exp_bet_amount, exp_fraction,
-                exp2_status, exp2_gate, exp2_ev, exp2_fraction, exp2_bet_amount
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                exp2_status, exp2_gate, exp2_ev, exp2_fraction, exp2_bet_amount,
+                matched_names, matched_tournament, matched_commence, matched_sim
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, rows)
         conn.commit()
         conn.close()
@@ -131,6 +133,26 @@ def log_run(result, run_timestamp=None):
     except Exception as e:
         print(f"[db_logger] 写入失败（不影响主流程）: {e}")
         return 0
+
+
+# 2026-09-29 新增:把"这条赔率到底配到了哪一场"记下来。
+# 起因:09-27 有一单赔率明显安在了对手头上(模型说 78.7%,市场说 33%),
+# 事后查不出原因 —— 因为库里只存了概率和源,没存配到的是哪场比赛。
+MATCH_COLUMNS = [
+    ("matched_names", "TEXT"),        # 配到的那场比赛的两个选手名
+    ("matched_tournament", "TEXT"),   # 配到的赛事
+    ("matched_commence", "TEXT"),     # 配到的那场比赛开赛时间
+    ("matched_sim", "REAL"),          # 名字相似度
+]
+
+
+def _ensure_match_columns(conn):
+    """老库自动补列,失败不影响主流程"""
+    for col, typ in MATCH_COLUMNS:
+        try:
+            conn.execute("ALTER TABLE candidates ADD COLUMN %s %s" % (col, typ))
+        except Exception:
+            pass   # 已存在
 
 
 def _build_row(s, run_timestamp, status):
@@ -181,6 +203,11 @@ def _build_row(s, run_timestamp, status):
         float(s["exp2_ev"]) if s.get("exp2_ev") is not None else None,
         float(s["exp2_fraction"]) if s.get("exp2_fraction") is not None else None,
         float(s["exp2_bet_amount"]) if s.get("exp2_bet_amount") is not None else None,
+        # 匹配溯源(2026-09-29)
+        s.get("matched_names"),
+        s.get("matched_tournament"),
+        s.get("matched_commence"),
+        float(s["matched_sim"]) if s.get("matched_sim") is not None else None,
     )
 
 

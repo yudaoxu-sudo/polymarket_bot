@@ -164,6 +164,27 @@ def _score_one(c, calibration_table=None, min_ev_override=None):
         "alpha": 0,
     }
 
+    # G0a 赔率疑似安在对手头上(2026-09-29 新增)
+    # 判据:源给的概率,离"对手的市场价"比离"我们这个人的市场价"更近。
+    # 实测 340 笔成交里 44 笔命中,那 44 笔投入 $430 亏 $221(胜率 24%,正常单 63%),
+    # 前后两段都亏;安慰剂检验:随机挡 44 笔跑 2 万次,只有 3 次能达到这个效果(P=0.0001);
+    # 而且它们按市场价算该赢 16.7 场、实际只赢 10 场(P=0.022)—— 是买在了错的一侧,不只是没优势。
+    # 代价:会误伤约 24% 的赢单(历史上少赚 $110),但省下 $327,净 +$221。
+    # FLIP_MARGIN 调大= 更保守(只挡最明显的):0.05 挡31笔净+167,0.25 挡5笔净+52。
+    if p_raw is not None and 0 < price < 1:
+        if abs(p_raw - (1 - price)) + FLIP_MARGIN < abs(p_raw - price):
+            return {**base, "status": "REJECTED", "gate": "G0",
+                    "reason": f"赔率疑似对手的(源{p_raw:.2f} vs 盘口{price:.2f})"}
+
+    # G0b 双打不碰(2026-09-29 新增)
+    # 赔率源故意跳过双打,池子里只有单打;而匹配器只比名字,
+    # 会把"两人的单打对决"配给"两人各自的双打组合"(2026-09-29 当场抓到一例)。
+    # 双打候选批准率 48.6%,单打只有 1.32% —— 它在批量制造假信号。
+    # 历史只成交过 1 笔(亏 $9.46),跳过的代价接近零。
+    if "doubles" in str(c.get("event_title", "")).lower() or "/" in str(c.get("asset", "")):
+        return {**base, "status": "REJECTED", "gate": "G0",
+                "reason": "双打盘,赔率源无双打数据"}
+
     # G1 价格范围
     if not (0.15 <= price < 0.82):
         return {**base, "status": "REJECTED", "gate": "G1",
@@ -197,6 +218,9 @@ def _score_one(c, calibration_table=None, min_ev_override=None):
 
     return {**base, "status": "APPROVED", "gate": None, "reason": None,
             "fraction": fraction, "alpha": alpha}
+
+
+FLIP_MARGIN = 0.0   # 见 G0a:0=最严(历史净+221),0.05=保守(净+167)
 
 
 def _get_tier(sport, price):

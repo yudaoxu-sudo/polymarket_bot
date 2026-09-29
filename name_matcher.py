@@ -84,7 +84,28 @@ def similarity(a, b):
     return 0
 
 
-def find_pinnacle_match(pm_asset_name, pinnacle_games, opponent_hint=None):
+MATCH_MAX_HOURS = 6   # 2026-09-29:匹配到的比赛,开赛时间和盘口差超过这个小时数就不认
+                      # 起因:一场双打盘被配上了同赛事的单打赔率(差 3 小时),
+                      # 原来的匹配器完全不看时间,只比名字。
+
+
+def _hours_apart(game, market_start):
+    """返回两场比赛开赛时间差几小时;任一方缺时间就返回 None(视为无法判断,放行)"""
+    ct = game.get("commence_time")
+    if not ct or not market_start:
+        return None
+    try:
+        import datetime as _dt
+        a, b = ct, market_start
+        if a.tzinfo is None: a = a.replace(tzinfo=_dt.timezone.utc)
+        if b.tzinfo is None: b = b.replace(tzinfo=_dt.timezone.utc)
+        return abs((a - b).total_seconds()) / 3600.0
+    except Exception:
+        return None
+
+
+def find_pinnacle_match(pm_asset_name, pinnacle_games, opponent_hint=None,
+                        market_start=None, max_hours=MATCH_MAX_HOURS):
     best_score = 0
     best_prob = None
     best_game = None
@@ -92,6 +113,11 @@ def find_pinnacle_match(pm_asset_name, pinnacle_games, opponent_hint=None):
     for game in pinnacle_games:
         outcomes = game.get("outcomes", {})
         outcome_names = list(outcomes.keys())
+
+        # 开赛时间对不上就不是同一场(时间缺失则放行,不误杀)
+        gap = _hours_apart(game, market_start)
+        if gap is not None and gap > max_hours:
+            continue
 
         if opponent_hint and len(outcome_names) >= 2:
             scores_self = [similarity(pm_asset_name, n) for n in outcome_names]

@@ -13,6 +13,8 @@ from api_tennis_fetcher import fetch_odds as fetch_tennis_odds, get_expiry_days_
 from pinnacle_fetcher import fetch_pinnacle_odds
 from name_matcher import find_pinnacle_match
 from engine import analyze
+from name_matcher import similarity as _name_sim
+from bankroll import live_bankroll
 from db_logger import log_run, init_db
 from telegram_push import send, send_error, format_report
 
@@ -140,13 +142,23 @@ def main():
             continue
 
         asset_a, asset_b = markets[0], markets[1]
-        p_a, game_a = find_pinnacle_match(asset_a["asset"], odds_pool, asset_b["asset"])
-        p_b, game_b = find_pinnacle_match(asset_b["asset"], odds_pool, asset_a["asset"])
+        # 2026-09-29:传入盘口开赛时间,匹配器据此排除时间对不上的比赛
+        _mkt_start = ev.get("start_time")
+        p_a, game_a = find_pinnacle_match(asset_a["asset"], odds_pool, asset_b["asset"], market_start=_mkt_start)
+        p_b, game_b = find_pinnacle_match(asset_b["asset"], odds_pool, asset_a["asset"], market_start=_mkt_start)
 
         for asset, p_pinn, matched_game in [(asset_a, p_a, game_a), (asset_b, p_b, game_b)]:
             src = "missing"
+            _mnames = _mtour = _mcom = None
+            _msim = None
             if p_pinn is not None and matched_game:
                 src = matched_game.get("source_bookmaker", "pinnacle") or "pinnacle"
+                _onames = list((matched_game.get("outcomes") or {}).keys())
+                _mnames = " vs ".join(_onames)
+                _mtour = matched_game.get("tournament")
+                _ct = matched_game.get("commence_time")
+                _mcom = _ct.isoformat() if hasattr(_ct, "isoformat") else (str(_ct) if _ct else None)
+                _msim = max([_name_sim(asset["asset"], n) for n in _onames] or [0])
             candidates.append({
                 "asset": asset["asset"],
                 "sport": ev["sport"],
@@ -161,6 +173,10 @@ def main():
                 "spread": asset.get("spread"),
                 "liquidity": asset.get("liquidity"),
                 "slug": ev.get("slug", ""),
+                "matched_names": _mnames,
+                "matched_tournament": _mtour,
+                "matched_commence": _mcom,
+                "matched_sim": _msim,
             })
 
     covered = sum(1 for c in candidates if c["p_source"] != "missing")
@@ -177,7 +193,10 @@ def main():
 
     # ========== Step 4: v7.2 引擎 ==========
     print("Step 4: v7.2 引擎分析...")
-    result = analyze(candidates, BANKROLL)
+    # 2026-09-29:本金改为按真实总资金(现金+持仓市值)动态取,不再用 config 里写死的 300。
+    # 账户跌到 181 时还按 300 下注 = 超额 1.7 倍,单笔曾押到本金的 16%。
+    BK = live_bankroll(BANKROLL)
+    result = analyze(candidates, BK)
 
     # ========== Step 4.5: 写入影子账本 ==========
     try:
@@ -206,7 +225,7 @@ def main():
                 _new.append(_a)
         _result_new = dict(result); _result_new["approved"] = _new
         if _new:
-            report = format_report(_result_new, BANKROLL, odds_quota, health=health)
+            report = format_report(_result_new, BK, odds_quota, health=health)
             if _supp:
                 report += f"\n\n(\u53e6\u6709 {len(_supp)} \u4e2a\u4eca\u65e5\u5df2\u63a8\u9001, \u4e0d\u91cd\u590d)"
             _cand_send(report)
@@ -254,7 +273,7 @@ def main():
         _db.close()
     except Exception as _e:
         print(f"  \u26a0\ufe0f \u63a8\u9001\u53bb\u91cd\u5f02\u5e38\uff0c\u56de\u9000\u6574\u4efd\u63a8\u9001: {_e}")
-        report = format_report(result, BANKROLL, odds_quota, health=health)
+        report = format_report(result, BK, odds_quota, health=health)
         _cand_send(report)
 
     elapsed = (datetime.now() - start_time).total_seconds()
